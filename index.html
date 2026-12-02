@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10382e">
+  <title>Nuestra Navidad ♡</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #255344, #102e28 55%, #081d19);
+      color: #fff4db;
+      font-family: Georgia, serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      text-align: center;
+    }
+    main {
+      max-width: 780px;
+      margin: auto;
+      padding: 38px 18px 50px;
+      position: relative;
+    }
+    header { padding: 22px 8px 28px; }
+    .eyebrow {
+      font: 11px system-ui, -apple-system, sans-serif;
+      letter-spacing: .24em;
+      color: #e8c88e;
+    }
+    h1 {
+      font-size: clamp(40px, 9vw, 74px);
+      font-weight: normal;
+      margin: 12px 0;
+      color: #ffe6b4;
+    }
+    header p {
+      font-size: 19px;
+      line-height: 1.6;
+      max-width: 510px;
+      margin: 10px auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    button.door {
+      position: relative;
+      min-height: 94px;
+      padding: 8px 4px;
+      border: 1px solid #d0ac6c88;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #234a3f, #17352e);
+      color: #e9d3a8;
+      font: 30px Georgia, serif;
+      cursor: pointer;
+      box-shadow: 0 5px 14px #0003;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .18s ease;
+    }
+    button.door span {
+      display: block;
+      font: 12px system-ui, -apple-system, sans-serif;
+      margin-top: 6px;
+    }
+    button.ready {
+      background: linear-gradient(145deg, #a12c3d, #641d2c);
+      border: 2px solid #efce8d;
+      color: #fff3d1;
+    }
+    button.ready:hover { transform: translateY(-3px); }
+    button:focus-visible { outline: 3px solid white; }
+    footer {
+      margin-top: 30px;
+      font-size: 15px;
+      color: #d9c8a7;
+    }
+    dialog {
+      width: min(92vw, 460px);
+      max-height: 85vh;
+      max-height: 85dvh;
+      overflow-y: auto;
+      border: 1px solid #b59457;
+      border-radius: 20px;
+      padding: 34px 25px;
+      color: #492b2e;
+      background: #fff5df;
+      box-shadow: 0 20px 90px #0008;
+    }
+    dialog::backdrop {
+      background: #041812cc;
+      backdrop-filter: blur(5px);
+    }
+    dialog h2 {
+      font-size: clamp(24px, 6vw, 30px);
+      margin: 12px 0;
+    }
+    dialog p {
+      line-height: 1.8;
+      font-size: 18px;
+      white-space: pre-line;
+    }
+    #close {
+      background: #8a293c;
+      color: white;
+      border: 0;
+      padding: 12px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font: 15px system-ui, -apple-system, sans-serif;
+      touch-action: manipulation;
+    }
+    .snow {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      color: white;
+      animation: fall linear infinite;
+      opacity: .6;
+    }
+    @keyframes fall {
+      to { transform: translate(35px, 110vh); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow { display: none; }
+    }
+    @media (max-width: 380px) {
+      .grid { gap: 7px; }
+      button.door { min-height: 78px; font-size: 26px; }
+      dialog { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">✦ DICIEMBRE 2026 ✦</div>
+      <h1>Nuestra Navidad</h1>
+      <div style="font-size:32px">🎄 ♡ ✨</div>
+      <p>24 pequeñas sorpresas para sentirnos un poquito más cerca, incluso cuando no podemos estar juntos.</p>
+      <p style="font-size:15px;color:#e8c88e">Abre una casita cada día, mi amor.</p>
+    </header>
+    <div class="grid" id="grid"></div>
+    <footer>Hecho con amor, especialmente para ti. ♡</footer>
+  </main>
+
+  <dialog id="modal">
+    <div style="font-size:38px" id="icon">💌</div>
+    <h2 id="title"></h2>
+    <p id="message"></p>
+    <button type="button" id="close">Cerrar ♡</button>
+  </dialog>
+
+  <script>
+    // Agrega las sorpresas aquí. Cada número corresponde a un día de diciembre.
+    const regalos = {
+      1: {
+        titulo: 'El comienzo de nuestra Navidad',
+        texto: 'Mi amor, sé cuánto te gusta la Navidad y cuánto me gustaría poder compartir cada uno de estos días contigo.\n\nAunque no siempre pueda estar a tu lado, quiero que tengas un pedacito de mí acompañándote cada día de diciembre.\n\nEste calendario es para ti. Hoy empieza nuestra pequeña tradición. Espero que cada sorpresa te saque una sonrisa y te recuerde cuánto te quiero.\n\nFeliz inicio de diciembre, mi amor. ❤️'
+      },
+      // 2: {
+      //   titulo: 'Título del día 2',
+      //   texto: 'Tu mensaje romántico aquí...'
+      // },
+    };
+
+    const fecha = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Guayaquil',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date());
+    const f = Object.fromEntries(fecha.map(x => [x.type, x.value]));
+    const hoy = Number(f.year) * 10000 + Number(f.month) * 100 + Number(f.day);
+
+    const modal = document.getElementById('modal');
+    function mostrar(t, m, i) {
+      document.getElementById('title').textContent = t;
+      document.getElementById('message').textContent = m;
+      document.getElementById('icon').textContent = i;
+      modal.showModal();
+    }
+
+    const grid = document.getElementById('grid');
+    for (let d = 1; d <= 24; d++) {
+      const abierto = hoy >= 20261200 + d;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'door' + (abierto ? ' ready' : '');
+      b.innerHTML = d + '<span>' + (abierto ? '✦ Abrir' : '🔒') + '</span>';
+      b.setAttribute('aria-label', 'Día ' + d + (abierto ? ', abrir sorpresa' : ', aún cerrado'));
+      b.onclick = () => {
+        if (!abierto) {
+          return mostrar('Todavía no, mi amor', 'Esta sorpresa se abre el ' + d + ' de diciembre. ♡', '🎁');
+        }
+        const r = regalos[d];
+        mostrar(
+          r ? r.titulo : 'Una sorpresa en camino',
+          r ? r.texto : 'Estoy preparando algo especial para ti. ♡',
+          '💌'
+        );
+      };
+      grid.append(b);
+    }
+
+    document.getElementById('close').onclick = () => modal.close();
+    modal.addEventListener('click', e => {
+      const r = modal.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        modal.close();
+      }
+    });
+
+    for (let i = 0; i < 23; i++) {
+      const s = document.createElement('span');
+      s.className = 'snow';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = '✦';
+      s.style.left = Math.random() * 96 + 'vw';
+      s.style.fontSize = (5 + Math.random() * 9) + 'px';
+      s.style.animationDuration = (7 + Math.random() * 10) + 's';
+      s.style.animationDelay = (-Math.random() * 15) + 's';
+      document.body.append(s);
+    }
+  </script>
+</body>
+</html>
