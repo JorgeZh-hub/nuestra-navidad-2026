@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10382e">
   <title>Nuestra Navidad ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
   <style>
     * { box-sizing: border-box; }
     html, body { overflow-x: hidden; }
@@ -434,6 +437,230 @@
       font: 15px system-ui, -apple-system, sans-serif;
       touch-action: manipulation;
     }
+
+    /* ================= PLANTILLA DÍA 2: RECUERDO DE ESCUELA ================= */
+    dialog.modal--recuerdo {
+      width: min(94vw, 500px);
+      max-height: 88vh;
+      max-height: 88dvh;
+      padding: 0;
+      border: 1.5px solid #d4ae6a;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at top, rgba(64, 42, 24, .96), rgba(32, 24, 18, .98) 58%, rgba(16, 30, 24, .99));
+      color: #fff4db;
+      box-shadow: 0 26px 85px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 232, 184, .22);
+      -webkit-overflow-scrolling: touch;
+    }
+    dialog.modal--recuerdo #close {
+      margin: 4px 0 26px;
+      padding: 12px 28px;
+      border: 1.5px solid #efce8d;
+      background: linear-gradient(145deg, #a12c3d, #641d2c);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+    }
+    .recuerdo-wrap {
+      padding: 24px 18px 10px;
+    }
+    .recuerdo-intro {
+      animation: fadeSlideIn .65s ease both;
+    }
+    .recuerdo-badge {
+      display: inline-block;
+      font: 600 11px system-ui, -apple-system, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #e8c88e;
+      margin-bottom: 10px;
+    }
+    .recuerdo-prologo {
+      font: italic 22px/1.35 Georgia, serif;
+      color: #ffe6b4;
+      margin: 0 0 6px;
+      text-shadow: 0 2px 14px rgba(255, 224, 160, .3);
+    }
+    .recuerdo-titulo {
+      font-size: clamp(23px, 6.2vw, 30px);
+      font-weight: normal;
+      line-height: 1.28;
+      color: #fff5de;
+      margin: 0 0 18px;
+    }
+
+    /* Superficie de madera con iniciales K + J talladas */
+    .wood-plaque {
+      position: relative;
+      margin: 0 auto 24px;
+      max-width: 340px;
+      padding: 14px 12px 12px;
+      border-radius: 14px;
+      border: 2px solid #59371e;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(38, 18, 7, .16) 0 1.5px,
+          transparent 1.5px 9px,
+          rgba(255, 214, 156, .06) 9px 11px,
+          transparent 11px 22px
+        ),
+        linear-gradient(175deg, #986338 0%, #7d4c26 36%, #663b1c 72%, #522d14 100%);
+      box-shadow:
+        inset 0 2px 8px rgba(255, 222, 168, .22),
+        inset 0 -8px 18px rgba(24, 10, 4, .58),
+        0 12px 26px rgba(0, 0, 0, .46);
+      animation: fadeSlideIn .7s ease .35s both;
+    }
+    .wood-plaque::before,
+    .wood-plaque::after {
+      content: '✦';
+      position: absolute;
+      top: 8px;
+      font-size: 11px;
+      color: rgba(255, 230, 178, .55);
+      pointer-events: none;
+    }
+    .wood-plaque::before { left: 11px; }
+    .wood-plaque::after { right: 11px; }
+    .wood-svg {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .carve-heart-glow {
+      stroke-dasharray: 390;
+      stroke-dashoffset: 390;
+      animation: carveStroke 1.6s ease-out .55s forwards;
+    }
+    .carve-heart-groove {
+      stroke-dasharray: 390;
+      stroke-dashoffset: 390;
+      animation: carveStroke 1.6s ease-out .55s forwards;
+    }
+    .carve-initials {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: carveReveal 1.15s ease-out 1.3s forwards;
+    }
+    .wood-caption {
+      font: italic 12px/1.3 Georgia, serif;
+      color: rgba(255, 232, 194, .75);
+      margin: 4px 0 0;
+      letter-spacing: .04em;
+    }
+    @keyframes carveStroke {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes carveReveal {
+      0% { opacity: 0; transform: scale(.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Hoja de cuaderno antiguo */
+    .notebook-sheet {
+      position: relative;
+      margin: 0 auto 20px;
+      padding: 28px 18px 24px 46px;
+      border-radius: 6px 10px 10px 6px;
+      text-align: left;
+      color: #3a2618;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0 29px,
+          rgba(104, 128, 158, .24) 29px 30px
+        ),
+        linear-gradient(170deg, #fcf4df 0%, #f5e5c2 55%, #ecd6a8 100%);
+      background-position: 0 27px, 0 0;
+      box-shadow:
+        inset 0 0 28px rgba(148, 106, 48, .24),
+        inset 3px 0 0 rgba(162, 122, 64, .18),
+        0 12px 30px rgba(0, 0, 0, .42);
+      animation: fadeSlideIn .75s ease .75s both;
+    }
+    .notebook-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34px;
+      width: 1.5px;
+      background: rgba(186, 68, 72, .38);
+      pointer-events: none;
+    }
+    .notebook-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 82px;
+      height: 22px;
+      transform: translateX(-50%) rotate(-1.8deg);
+      background: rgba(246, 231, 189, .78);
+      border: 1px solid rgba(190, 160, 108, .35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+      pointer-events: none;
+    }
+    .notebook-holes {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      pointer-events: none;
+    }
+    .notebook-holes span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #231912;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 245, 224, .5);
+    }
+    .notebook-letter {
+      position: relative;
+      z-index: 1;
+      font-family: 'Kalam', 'Bradley Hand', 'Segoe Print', 'Apple Chancery', Georgia, cursive;
+      font-size: 17px;
+      line-height: 30px;
+      color: #3a2618;
+    }
+    .notebook-letter p {
+      margin: 0 0 30px;
+      font-size: inherit;
+      line-height: 30px;
+      white-space: normal;
+    }
+    .notebook-letter p:first-child {
+      font-weight: 700;
+      color: #6b2f24;
+    }
+    .notebook-letter p:last-child {
+      margin-bottom: 0;
+      font-weight: 700;
+      font-size: 19px;
+      color: #8a2434;
+    }
+
+    .recuerdo-cierre {
+      margin: 0 auto 18px;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(239, 206, 141, .26);
+      border-bottom: 1px solid rgba(239, 206, 141, .26);
+      font: italic 17px/1.55 Georgia, serif;
+      color: #ffe6b4;
+      animation: fadeSlideIn .7s ease 1.05s both;
+    }
+    .recuerdo-cierre::before,
+    .recuerdo-cierre::after {
+      content: ' ✦ ';
+      color: #e8c88e;
+      font-style: normal;
+      font-size: 12px;
+    }
+
     .snow {
       position: fixed;
       top: -20px;
@@ -448,13 +675,22 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .snow, .float-heart, .burst-item { display: none; }
-      .lock-svg, .gate-card, .gate-view, .question-stage, main { animation: none; }
+      .lock-svg, .gate-card, .gate-view, .question-stage, main,
+      .recuerdo-intro, .wood-plaque, .notebook-sheet, .recuerdo-cierre { animation: none; }
+      .carve-heart-glow, .carve-heart-groove { animation: none; stroke-dashoffset: 0; }
+      .carve-initials { animation: none; opacity: 1; }
     }
     @media (max-width: 380px) {
       .gate-card { padding: 24px 16px 26px; }
       .grid { gap: 7px; }
       button.door { min-height: 78px; font-size: 26px; }
       dialog { padding: 26px 20px; }
+      dialog.modal--recuerdo { padding: 0; }
+      .recuerdo-wrap { padding: 20px 12px 8px; }
+      .notebook-sheet { padding: 26px 14px 22px 40px; }
+      .notebook-sheet::before { left: 30px; }
+      .notebook-holes { left: 8px; }
+      .notebook-letter { font-size: 16px; }
     }
   </style>
 </head>
@@ -544,9 +780,12 @@ Todas estas sorpresas son para ti.</p>
   </main>
 
   <dialog id="modal">
-    <div style="font-size:38px" id="icon">💌</div>
-    <h2 id="title"></h2>
-    <p id="message"></p>
+    <div id="modal-classic">
+      <div style="font-size:38px" id="icon">💌</div>
+      <h2 id="title"></h2>
+      <p id="message"></p>
+    </div>
+    <div id="modal-custom" hidden></div>
     <button type="button" id="close">Cerrar ♡</button>
   </dialog>
 
@@ -554,14 +793,36 @@ Todas estas sorpresas son para ti.</p>
     // ================================================================
     // 1. SORPRESAS DIARIAS DEL CALENDARIO
     // Agrega las sorpresas aquí. Cada número corresponde a un día de diciembre.
+    // Puedes usar el formato clásico ({ titulo, texto }) o una plantilla especial
+    // definida en PLANTILLAS_SORPRESA ({ plantilla, tema, ... }).
     // ================================================================
     const regalos = {
       1: {
         titulo: 'El comienzo de nuestra Navidad',
         texto: 'Mi amor, sé cuánto te gusta la Navidad y cuánto me gustaría poder compartir cada uno de estos días contigo.\n\nAunque no siempre pueda estar a tu lado, quiero que tengas un pedacito de mí acompañándote cada día de diciembre.\n\nEste calendario es para ti. Hoy empieza nuestra pequeña tradición. Espero que cada sorpresa te saque una sonrisa y te recuerde cuánto te quiero.\n\nFeliz inicio de diciembre, mi amor. ❤️'
       },
-      // 2: {
-      //   titulo: 'Título del día 2',
+      2: {
+        plantilla: 'recuerdo-escuela',
+        tema: 'modal--recuerdo',
+        capitulo: '🎄 Capítulo I · 2 de diciembre 🎄',
+        prologo: 'Hace 12 años...',
+        titulo: 'Donde comenzó nuestra historia',
+        iniciales: 'K + J',
+        pieMadera: 'Grabado en madera, guardado en el alma',
+        carta: [
+          'Hace 12 años...',
+          'Cuando llegué a aquella escuela, nunca imaginé que conocería a la niña más linda del mundo.',
+          'No fuimos amigos muy cercanos, pero siempre te respeté y admiré. Aunque no me dejabas copiar los deberes, pero bueno, eso me ayudaba a hacerlos por mi cuenta, jjjj.',
+          'Nunca te lo conté, pero el día que te volví a ver en la 16, recordé que en mi puerta había una pequeña marca que decía «K y J», escrita hace más de diez años por un niño que había quedado encantado con la chica más linda e inteligente de la escuela.',
+          'Aunque aquella marca ya no está, el amor que te tengo ha quedado marcado en mi alma para siempre.',
+          'Quién diría que, tantos años después, aquel niño tendría la dicha de llamar mi amor a esa niña que tanto admiraba.',
+          'Mi Karina, eres mi sueño hecho realidad, la niña de mis ojos, aquella que siempre llevaré en mi corazón.',
+          'Te amo. <3'
+        ],
+        cierre: '"Sin saberlo, nuestra historia ya había comenzado".'
+      },
+      // 3: {
+      //   titulo: 'Título del día 3',
       //   texto: 'Tu mensaje romántico aquí...'
       // },
     };
@@ -984,11 +1245,116 @@ Todas estas sorpresas son para ti.</p>
     const hoy = Number(f.year) * 10000 + Number(f.month) * 100 + Number(f.day);
 
     const modal = document.getElementById('modal');
+    const modalClassic = document.getElementById('modal-classic');
+    const modalCustom = document.getElementById('modal-custom');
+
+    // Registro reutilizable de plantillas para que cada día pueda tener su propio diseño
+    const PLANTILLAS_SORPRESA = {
+      'recuerdo-escuela'(regalo, contenedor) {
+        const wrap = document.createElement('div');
+        wrap.className = 'recuerdo-wrap';
+
+        const intro = document.createElement('div');
+        intro.className = 'recuerdo-intro';
+
+        const badge = document.createElement('div');
+        badge.className = 'recuerdo-badge';
+        badge.textContent = regalo.capitulo;
+
+        const prologo = document.createElement('p');
+        prologo.className = 'recuerdo-prologo';
+        prologo.textContent = regalo.prologo;
+
+        const titulo = document.createElement('h2');
+        titulo.className = 'recuerdo-titulo';
+        titulo.textContent = regalo.titulo;
+
+        intro.append(badge, prologo, titulo);
+
+        const plaque = document.createElement('div');
+        plaque.className = 'wood-plaque';
+        plaque.innerHTML =
+          '<svg class="wood-svg" viewBox="0 0 240 132" role="img" aria-label="Iniciales K + J grabadas dentro de un corazón en madera">' +
+            '<path d="M8 24 Q70 16 130 24 T232 22" fill="none" stroke="rgba(34,15,5,.22)" stroke-width="1.6"/>' +
+            '<path d="M10 108 Q80 116 150 106 T232 110" fill="none" stroke="rgba(34,15,5,.2)" stroke-width="1.5"/>' +
+            '<path class="carve-heart-glow" transform="translate(0,1.6)" d="M120 114 C120 114 58 80 58 45 C58 24 74 14 91 14 C105 14 115 22 120 33 C125 22 135 14 149 14 C166 14 182 24 182 45 C182 80 120 114 120 114 Z" fill="none" stroke="rgba(235,186,126,.48)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path class="carve-heart-groove" d="M120 114 C120 114 58 80 58 45 C58 24 74 14 91 14 C105 14 115 22 120 33 C125 22 135 14 149 14 C166 14 182 24 182 45 C182 80 120 114 120 114 Z" fill="rgba(42,19,8,.16)" stroke="#2b1307" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<g class="carve-initials">' +
+              '<text x="120" y="68" text-anchor="middle" font-family="Kalam, Georgia, serif" font-size="27" font-weight="700" letter-spacing="2" fill="rgba(238,190,132,.5)" dy="1.4"></text>' +
+              '<text x="120" y="68" text-anchor="middle" font-family="Kalam, Georgia, serif" font-size="27" font-weight="700" letter-spacing="2" fill="#291206"></text>' +
+            '</g>' +
+          '</svg>';
+        plaque.querySelectorAll('text').forEach(t => { t.textContent = regalo.iniciales; });
+
+        if (regalo.pieMadera) {
+          const cap = document.createElement('div');
+          cap.className = 'wood-caption';
+          cap.textContent = regalo.pieMadera;
+          plaque.append(cap);
+        }
+
+        const sheet = document.createElement('article');
+        sheet.className = 'notebook-sheet';
+
+        const tape = document.createElement('div');
+        tape.className = 'notebook-tape';
+        tape.setAttribute('aria-hidden', 'true');
+
+        const holes = document.createElement('div');
+        holes.className = 'notebook-holes';
+        holes.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 4; i++) holes.append(document.createElement('span'));
+
+        const letter = document.createElement('div');
+        letter.className = 'notebook-letter';
+        regalo.carta.forEach(textoParrafo => {
+          const p = document.createElement('p');
+          p.textContent = textoParrafo;
+          letter.append(p);
+        });
+
+        sheet.append(tape, holes, letter);
+
+        const cierre = document.createElement('p');
+        cierre.className = 'recuerdo-cierre';
+        cierre.textContent = regalo.cierre;
+
+        wrap.append(intro, plaque, sheet, cierre);
+        contenedor.append(wrap);
+      }
+    };
+
+    function limpiarModalTema() {
+      modal.className = '';
+      modalCustom.innerHTML = '';
+      modalCustom.hidden = true;
+      modalClassic.hidden = false;
+    }
+
     function mostrar(t, m, i) {
+      limpiarModalTema();
       document.getElementById('title').textContent = t;
       document.getElementById('message').textContent = m;
       document.getElementById('icon').textContent = i;
       modal.showModal();
+      modal.scrollTop = 0;
+    }
+
+    function mostrarSorpresa(regalo) {
+      if (!regalo) {
+        return mostrar('Una sorpresa en camino', 'Estoy preparando algo especial para ti. ♡', '💌');
+      }
+      const renderizador = regalo.plantilla && PLANTILLAS_SORPRESA[regalo.plantilla];
+      if (!renderizador) {
+        return mostrar(regalo.titulo, regalo.texto, regalo.icono || '💌');
+      }
+      limpiarModalTema();
+      modalClassic.hidden = true;
+      modalCustom.hidden = false;
+      if (regalo.tema) modal.classList.add(regalo.tema);
+      renderizador(regalo, modalCustom);
+      modal.showModal();
+      modal.scrollTop = 0;
     }
 
     const grid = document.getElementById('grid');
@@ -1003,18 +1369,14 @@ Todas estas sorpresas son para ti.</p>
         if (!abierto) {
           return mostrar('Todavía no, mi amor', 'Esta sorpresa se abre el ' + d + ' de diciembre. ♡', '🎁');
         }
-        const r = regalos[d];
-        mostrar(
-          r ? r.titulo : 'Una sorpresa en camino',
-          r ? r.texto : 'Estoy preparando algo especial para ti. ♡',
-          '💌'
-        );
+        mostrarSorpresa(regalos[d]);
       };
       grid.append(b);
     }
 
     document.getElementById('close').onclick = () => modal.close();
     modal.addEventListener('click', e => {
+      if (e.clientX === 0 && e.clientY === 0) return;
       const r = modal.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
         modal.close();
