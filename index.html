@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10382e">
   <title>Nuestra Navidad ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
   <style>
     * { box-sizing: border-box; }
     html, body { overflow-x: hidden; }
+    html { background: #081d19; }
     body {
       margin: 0;
       background: radial-gradient(ellipse at top, #255344, #102e28 55%, #081d19);
@@ -17,11 +21,313 @@
       min-height: 100dvh;
       text-align: center;
     }
+    [hidden] { display: none !important; }
+
+    /* ================= PANTALLA DE ACCESO ================= */
+    .gate {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .gate-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .float-heart {
+      position: absolute;
+      bottom: -24px;
+      color: #f3a6b1;
+      opacity: 0;
+      animation: floatHeart linear infinite;
+    }
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(.85); opacity: 0; }
+      15% { opacity: .28; }
+      85% { opacity: .22; }
+      100% { transform: translateY(-108vh) translateX(18px) scale(1.1); opacity: 0; }
+    }
+
+    .gate-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 440px);
+      background: linear-gradient(160deg, rgba(24, 62, 52, .94), rgba(11, 34, 29, .96));
+      border: 1px solid #d8b57488;
+      border-radius: 24px;
+      padding: 28px 22px 30px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 236, 194, .18);
+      backdrop-filter: blur(8px);
+      animation: fadeSlideIn .5s ease both;
+    }
+    .gate-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 18px;
+      border: 1px dashed rgba(239, 206, 141, .22);
+      pointer-events: none;
+    }
+    .gate-ornament {
+      font: 11px system-ui, -apple-system, sans-serif;
+      letter-spacing: .24em;
+      color: #e8c88e;
+      margin-bottom: 14px;
+    }
+
+    /* Candado animado */
+    .lock-wrap {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 206, 141, .16), rgba(161, 44, 61, .12) 65%, transparent);
+      transition: transform .4s ease, box-shadow .5s ease;
+    }
+    .lock-svg {
+      width: 62px;
+      height: 62px;
+      overflow: visible;
+      animation: lockFloat 3.4s ease-in-out infinite;
+    }
+    .lock-shackle {
+      transform-origin: 43px 28px;
+      transition: transform .75s cubic-bezier(.22, 1.35, .36, 1);
+    }
+    .lock-wrap.is-shaking {
+      animation: lockShake .44s ease;
+    }
+    .lock-wrap.is-unlocked {
+      box-shadow: 0 0 34px rgba(239, 206, 141, .45);
+      transform: scale(1.08);
+    }
+    .lock-wrap.is-unlocked .lock-svg {
+      animation: none;
+    }
+    .lock-wrap.is-unlocked .lock-shackle {
+      transform: translateY(-9px) rotate(28deg);
+    }
+    @keyframes lockFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-4deg); }
+      40% { transform: translateX(8px) rotate(4deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(5px) rotate(2deg); }
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gate-view { animation: fadeSlideIn .38s ease both; }
+    .gate-title {
+      font-size: clamp(30px, 8vw, 40px);
+      font-weight: normal;
+      margin: 4px 0 10px;
+      color: #ffe6b4;
+      letter-spacing: .02em;
+    }
+    .gate-subtitle {
+      font-size: 19px;
+      line-height: 1.5;
+      color: #fff4db;
+      margin: 0 0 10px;
+    }
+    .gate-copy {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #e8c88e;
+      margin: 0 auto 20px;
+      max-width: 340px;
+    }
+    .gate-divider {
+      font-size: 18px;
+      letter-spacing: .3em;
+      color: #efce8d;
+      margin: 0 0 22px;
+      opacity: .9;
+    }
+
+    .gate-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 2px solid #efce8d;
+      background: linear-gradient(145deg, #a92e40, #691d2d);
+      color: #fff5dc;
+      font: 600 16px system-ui, -apple-system, sans-serif;
+      letter-spacing: .02em;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .gate-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .42);
+    }
+    .gate-btn:active:not(:disabled) { transform: translateY(0); }
+    .gate-btn:disabled { opacity: .68; cursor: default; }
+
+    /* Progreso del cuestionario */
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font: 600 13px system-ui, -apple-system, sans-serif;
+      color: #e8c88e;
+    }
+    .progress-hearts {
+      letter-spacing: .16em;
+      font-size: 13px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 244, 219, .12);
+      border: 1px solid rgba(239, 206, 141, .28);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b83346, #efce8d);
+      transition: width .45s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .question-stage { animation: fadeSlideIn .35s ease both; }
+    .question-title {
+      font-size: clamp(21px, 5.5vw, 25px);
+      font-weight: normal;
+      line-height: 1.4;
+      color: #ffe6b4;
+      margin: 0 0 10px;
+    }
+    .question-help {
+      font: 14px/1.5 system-ui, -apple-system, sans-serif;
+      color: #dfcba3;
+      margin: 0 0 16px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      border: 1.5px solid #d0ac6caa;
+      background: rgba(8, 29, 25, .72);
+      color: #fff4db;
+      font: 16px system-ui, -apple-system, sans-serif;
+      text-align: center;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .text-input::placeholder { color: #c7b89a88; }
+    .text-input:focus {
+      border-color: #efce8d;
+      box-shadow: 0 0 0 3px rgba(239, 206, 141, .24);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid #d0ac6c88;
+      background: linear-gradient(145deg, #21493e, #14302a);
+      color: #fff4db;
+      font: 16px/1.35 system-ui, -apple-system, sans-serif;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .16s ease, border-color .2s ease, background .2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #efce8d;
+      background: linear-gradient(145deg, #2b5c4f, #1a3d35);
+    }
+    .option-btn.is-wrong {
+      border-color: #e67e8c;
+      background: linear-gradient(145deg, #6e2330, #481620);
+      animation: lockShake .36s ease;
+    }
+    .option-btn.is-correct {
+      border-color: #efce8d;
+      background: linear-gradient(145deg, #2b6b50, #1a4734);
+      color: #fff8e6;
+    }
+
+    .feedback {
+      min-height: 26px;
+      margin: 16px 0 0;
+      font: 600 15px/1.45 system-ui, -apple-system, sans-serif;
+      transition: opacity .25s ease;
+    }
+    .feedback.is-error { color: #ffb3be; }
+    .feedback.is-success { color: #ffe39c; }
+
+    /* Éxito y celebración */
+    .success-message {
+      font-size: clamp(19px, 5vw, 22px);
+      line-height: 1.65;
+      color: #fff4db;
+      white-space: pre-line;
+      margin: 8px 0 24px;
+    }
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .burst-item {
+      position: fixed;
+      font-size: 22px;
+      animation: burstFly 2.2s ease-out forwards;
+    }
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(.4) rotate(0deg); opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* ================= CALENDARIO ORIGINAL ================= */
     main {
       max-width: 780px;
       margin: auto;
       padding: 38px 18px 50px;
       position: relative;
+      z-index: 2;
+      animation: fadeSlideIn .5s ease both;
     }
     header { padding: 22px 8px 28px; }
     .eyebrow {
@@ -72,12 +378,30 @@
       color: #fff3d1;
     }
     button.ready:hover { transform: translateY(-3px); }
-    button:focus-visible { outline: 3px solid white; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
     footer {
       margin-top: 30px;
       font-size: 15px;
       color: #d9c8a7;
     }
+    .logout-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 12px;
+      border: 1px solid rgba(232, 200, 142, .25);
+      border-radius: 999px;
+      background: transparent;
+      color: #c8b896aa;
+      font: 12px system-ui, -apple-system, sans-serif;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .logout-btn:hover {
+      color: #ffe6b4;
+      border-color: rgba(232, 200, 142, .6);
+    }
+
     dialog {
       width: min(92vw, 460px);
       max-height: 85vh;
@@ -113,6 +437,230 @@
       font: 15px system-ui, -apple-system, sans-serif;
       touch-action: manipulation;
     }
+
+    /* ================= PLANTILLA DÍA 2: RECUERDO DE ESCUELA ================= */
+    dialog.modal--recuerdo {
+      width: min(94vw, 500px);
+      max-height: 88vh;
+      max-height: 88dvh;
+      padding: 0;
+      border: 1.5px solid #d4ae6a;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at top, rgba(64, 42, 24, .96), rgba(32, 24, 18, .98) 58%, rgba(16, 30, 24, .99));
+      color: #fff4db;
+      box-shadow: 0 26px 85px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 232, 184, .22);
+      -webkit-overflow-scrolling: touch;
+    }
+    dialog.modal--recuerdo #close {
+      margin: 4px 0 26px;
+      padding: 12px 28px;
+      border: 1.5px solid #efce8d;
+      background: linear-gradient(145deg, #a12c3d, #641d2c);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+    }
+    .recuerdo-wrap {
+      padding: 24px 18px 10px;
+    }
+    .recuerdo-intro {
+      animation: fadeSlideIn .65s ease both;
+    }
+    .recuerdo-badge {
+      display: inline-block;
+      font: 600 11px system-ui, -apple-system, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #e8c88e;
+      margin-bottom: 10px;
+    }
+    .recuerdo-prologo {
+      font: italic 22px/1.35 Georgia, serif;
+      color: #ffe6b4;
+      margin: 0 0 6px;
+      text-shadow: 0 2px 14px rgba(255, 224, 160, .3);
+    }
+    .recuerdo-titulo {
+      font-size: clamp(23px, 6.2vw, 30px);
+      font-weight: normal;
+      line-height: 1.28;
+      color: #fff5de;
+      margin: 0 0 18px;
+    }
+
+    /* Superficie de madera con iniciales K + J talladas */
+    .wood-plaque {
+      position: relative;
+      margin: 0 auto 24px;
+      max-width: 340px;
+      padding: 14px 12px 12px;
+      border-radius: 14px;
+      border: 2px solid #59371e;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(38, 18, 7, .16) 0 1.5px,
+          transparent 1.5px 9px,
+          rgba(255, 214, 156, .06) 9px 11px,
+          transparent 11px 22px
+        ),
+        linear-gradient(175deg, #986338 0%, #7d4c26 36%, #663b1c 72%, #522d14 100%);
+      box-shadow:
+        inset 0 2px 8px rgba(255, 222, 168, .22),
+        inset 0 -8px 18px rgba(24, 10, 4, .58),
+        0 12px 26px rgba(0, 0, 0, .46);
+      animation: fadeSlideIn .7s ease .35s both;
+    }
+    .wood-plaque::before,
+    .wood-plaque::after {
+      content: '✦';
+      position: absolute;
+      top: 8px;
+      font-size: 11px;
+      color: rgba(255, 230, 178, .55);
+      pointer-events: none;
+    }
+    .wood-plaque::before { left: 11px; }
+    .wood-plaque::after { right: 11px; }
+    .wood-svg {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .carve-heart-glow {
+      stroke-dasharray: 390;
+      stroke-dashoffset: 390;
+      animation: carveStroke 1.6s ease-out .55s forwards;
+    }
+    .carve-heart-groove {
+      stroke-dasharray: 390;
+      stroke-dashoffset: 390;
+      animation: carveStroke 1.6s ease-out .55s forwards;
+    }
+    .carve-initials {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: carveReveal 1.15s ease-out 1.3s forwards;
+    }
+    .wood-caption {
+      font: italic 12px/1.3 Georgia, serif;
+      color: rgba(255, 232, 194, .75);
+      margin: 4px 0 0;
+      letter-spacing: .04em;
+    }
+    @keyframes carveStroke {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes carveReveal {
+      0% { opacity: 0; transform: scale(.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Hoja de cuaderno antiguo */
+    .notebook-sheet {
+      position: relative;
+      margin: 0 auto 20px;
+      padding: 28px 18px 24px 46px;
+      border-radius: 6px 10px 10px 6px;
+      text-align: left;
+      color: #3a2618;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0 29px,
+          rgba(104, 128, 158, .24) 29px 30px
+        ),
+        linear-gradient(170deg, #fcf4df 0%, #f5e5c2 55%, #ecd6a8 100%);
+      background-position: 0 27px, 0 0;
+      box-shadow:
+        inset 0 0 28px rgba(148, 106, 48, .24),
+        inset 3px 0 0 rgba(162, 122, 64, .18),
+        0 12px 30px rgba(0, 0, 0, .42);
+      animation: fadeSlideIn .75s ease .75s both;
+    }
+    .notebook-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34px;
+      width: 1.5px;
+      background: rgba(186, 68, 72, .38);
+      pointer-events: none;
+    }
+    .notebook-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 82px;
+      height: 22px;
+      transform: translateX(-50%) rotate(-1.8deg);
+      background: rgba(246, 231, 189, .78);
+      border: 1px solid rgba(190, 160, 108, .35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+      pointer-events: none;
+    }
+    .notebook-holes {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      pointer-events: none;
+    }
+    .notebook-holes span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #231912;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 245, 224, .5);
+    }
+    .notebook-letter {
+      position: relative;
+      z-index: 1;
+      font-family: 'Kalam', 'Bradley Hand', 'Segoe Print', 'Apple Chancery', Georgia, cursive;
+      font-size: 17px;
+      line-height: 30px;
+      color: #3a2618;
+    }
+    .notebook-letter p {
+      margin: 0 0 30px;
+      font-size: inherit;
+      line-height: 30px;
+      white-space: normal;
+    }
+    .notebook-letter p:first-child {
+      font-weight: 700;
+      color: #6b2f24;
+    }
+    .notebook-letter p:last-child {
+      margin-bottom: 0;
+      font-weight: 700;
+      font-size: 19px;
+      color: #8a2434;
+    }
+
+    .recuerdo-cierre {
+      margin: 0 auto 18px;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(239, 206, 141, .26);
+      border-bottom: 1px solid rgba(239, 206, 141, .26);
+      font: italic 17px/1.55 Georgia, serif;
+      color: #ffe6b4;
+      animation: fadeSlideIn .7s ease 1.05s both;
+    }
+    .recuerdo-cierre::before,
+    .recuerdo-cierre::after {
+      content: ' ✦ ';
+      color: #e8c88e;
+      font-style: normal;
+      font-size: 12px;
+    }
+
     .snow {
       position: fixed;
       top: -20px;
@@ -120,22 +668,103 @@
       color: white;
       animation: fall linear infinite;
       opacity: .6;
+      z-index: 1;
     }
     @keyframes fall {
       to { transform: translate(35px, 110vh); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .snow { display: none; }
+      .snow, .float-heart, .burst-item { display: none; }
+      .lock-svg, .gate-card, .gate-view, .question-stage, main,
+      .recuerdo-intro, .wood-plaque, .notebook-sheet, .recuerdo-cierre { animation: none; }
+      .carve-heart-glow, .carve-heart-groove { animation: none; stroke-dashoffset: 0; }
+      .carve-initials { animation: none; opacity: 1; }
     }
     @media (max-width: 380px) {
+      .gate-card { padding: 24px 16px 26px; }
       .grid { gap: 7px; }
       button.door { min-height: 78px; font-size: 26px; }
       dialog { padding: 26px 20px; }
+      dialog.modal--recuerdo { padding: 0; }
+      .recuerdo-wrap { padding: 20px 12px 8px; }
+      .notebook-sheet { padding: 26px 14px 22px 40px; }
+      .notebook-sheet::before { left: 30px; }
+      .notebook-holes { left: 8px; }
+      .notebook-letter { font-size: 16px; }
     }
   </style>
 </head>
 <body>
-  <main>
+  <!-- ================= PANTALLA DE ACCESO ROMÁNTICA ================= -->
+  <div class="gate-hearts" id="gate-hearts" aria-hidden="true"></div>
+  <div class="celebration-layer" id="celebration-layer" aria-hidden="true"></div>
+
+  <section class="gate" id="gate" aria-label="Validación de acceso">
+    <div class="gate-card">
+      <div class="gate-ornament">🎄 ✦ DICIEMBRE 2026 ✦ 🎄</div>
+
+      <div class="lock-wrap" id="lock-wrap" aria-hidden="true">
+        <svg class="lock-svg" viewBox="0 0 64 64" fill="none">
+          <path class="lock-shackle" d="M21 28V20C21 13.9 25.9 9 32 9C38.1 9 43 13.9 43 20V28" stroke="#efce8d" stroke-width="5" stroke-linecap="round"/>
+          <rect x="13" y="27" width="38" height="29" rx="9" fill="url(#lockBody)" stroke="#efce8d" stroke-width="2.4"/>
+          <path d="M32 47.5C32 47.5 24.5 42.9 24.5 38.2C24.5 35.9 26.3 34.2 28.4 34.2C29.9 34.2 31.2 35 32 36.2C32.8 35 34.1 34.2 35.6 34.2C37.7 34.2 39.5 35.9 39.5 38.2C39.5 42.9 32 47.5 32 47.5Z" fill="#ffe6b4"/>
+          <defs>
+            <linearGradient id="lockBody" x1="13" y1="27" x2="51" y2="56" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a82d3f"/>
+              <stop offset="1" stop-color="#601928"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Vista 1: Bienvenida -->
+      <div class="gate-view" id="gate-intro">
+        <h1 class="gate-title">¡ALTO AHÍ! ❤️</h1>
+        <p class="gate-subtitle">Solo puede pasar el amor de mi vida.</p>
+        <p class="gate-copy">Se requiere validación. Demuestra que eres mi niña hermosa.</p>
+        <div class="gate-divider" aria-hidden="true">✨ ♡ 🎄 ♡ ✨</div>
+        <button type="button" class="gate-btn" id="start-quiz">Demostrar que soy yo</button>
+      </div>
+
+      <!-- Vista 2: Preguntas (una a la vez) -->
+      <div class="gate-view" id="gate-quiz" hidden>
+        <div class="progress-head">
+          <span id="progress-label">Pregunta 1 de 5</span>
+          <span class="progress-hearts" id="progress-hearts" aria-hidden="true">♡ ♡ ♡ ♡ ♡</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <form id="quiz-form" novalidate>
+          <div class="question-stage" id="question-stage">
+            <h2 class="question-title" id="question-text"></h2>
+            <p class="question-help" id="question-help" hidden></p>
+
+            <div id="text-answer-wrap" hidden>
+              <input class="text-input" id="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <button type="submit" class="gate-btn" id="submit-btn">Responder ♡</button>
+            </div>
+
+            <div class="options-list" id="options-list" hidden></div>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Vista 3: Validación exitosa -->
+      <div class="gate-view" id="gate-success" hidden>
+        <p class="success-message">¡Identidad confirmada! ❤️
+Bienvenida, amor de mi vida.
+Todas estas sorpresas son para ti.</p>
+        <div class="gate-divider" aria-hidden="true">💖 ✨ 🎄 ✨ 💖</div>
+        <button type="button" class="gate-btn" id="enter-calendar">Entrar a nuestra Navidad</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALENDARIO DE ADVIENTO ================= -->
+  <main id="calendar-app" hidden>
     <header>
       <div class="eyebrow">✦ DICIEMBRE 2026 ✦</div>
       <h1>Nuestra Navidad</h1>
@@ -144,29 +773,468 @@
       <p style="font-size:15px;color:#e8c88e">Abre una casita cada día, mi amor.</p>
     </header>
     <div class="grid" id="grid"></div>
-    <footer>Hecho con amor, especialmente para ti. ♡</footer>
+    <footer>
+      <div>Hecho con amor, especialmente para ti. ♡</div>
+      <button type="button" class="logout-btn" id="logout-btn">Cerrar sesión</button>
+    </footer>
   </main>
 
   <dialog id="modal">
-    <div style="font-size:38px" id="icon">💌</div>
-    <h2 id="title"></h2>
-    <p id="message"></p>
+    <div id="modal-classic">
+      <div style="font-size:38px" id="icon">💌</div>
+      <h2 id="title"></h2>
+      <p id="message"></p>
+    </div>
+    <div id="modal-custom" hidden></div>
     <button type="button" id="close">Cerrar ♡</button>
   </dialog>
 
   <script>
+    // ================================================================
+    // 1. SORPRESAS DIARIAS DEL CALENDARIO
     // Agrega las sorpresas aquí. Cada número corresponde a un día de diciembre.
+    // Puedes usar el formato clásico ({ titulo, texto }) o una plantilla especial
+    // definida en PLANTILLAS_SORPRESA ({ plantilla, tema, ... }).
+    // ================================================================
     const regalos = {
       1: {
         titulo: 'El comienzo de nuestra Navidad',
         texto: 'Mi amor, sé cuánto te gusta la Navidad y cuánto me gustaría poder compartir cada uno de estos días contigo.\n\nAunque no siempre pueda estar a tu lado, quiero que tengas un pedacito de mí acompañándote cada día de diciembre.\n\nEste calendario es para ti. Hoy empieza nuestra pequeña tradición. Espero que cada sorpresa te saque una sonrisa y te recuerde cuánto te quiero.\n\nFeliz inicio de diciembre, mi amor. ❤️'
       },
-      // 2: {
-      //   titulo: 'Título del día 2',
+      2: {
+        plantilla: 'recuerdo-escuela',
+        tema: 'modal--recuerdo',
+        capitulo: '🎄 Capítulo I · 2 de diciembre 🎄',
+        prologo: 'Hace 12 años...',
+        titulo: 'Donde comenzó nuestra historia',
+        iniciales: 'K + J',
+        pieMadera: 'Grabado en madera, guardado en el alma',
+        carta: [
+          'Hace 12 años...',
+          'Cuando llegué a aquella escuela, nunca imaginé que conocería a la niña más linda del mundo.',
+          'No fuimos amigos muy cercanos, pero siempre te respeté y admiré. Aunque no me dejabas copiar los deberes, pero bueno, eso me ayudaba a hacerlos por mi cuenta, jjjj.',
+          'Nunca te lo conté, pero el día que te volví a ver en la 16, recordé que en mi puerta había una pequeña marca que decía «K y J», escrita hace más de diez años por un niño que había quedado encantado con la chica más linda e inteligente de la escuela.',
+          'Aunque aquella marca ya no está, el amor que te tengo ha quedado marcado en mi alma para siempre.',
+          'Quién diría que, tantos años después, aquel niño tendría la dicha de llamar mi amor a esa niña que tanto admiraba.',
+          'Mi Karina, eres mi sueño hecho realidad, la niña de mis ojos, aquella que siempre llevaré en mi corazón.',
+          'Te amo. <3'
+        ],
+        cierre: '"Sin saberlo, nuestra historia ya había comenzado".'
+      },
+      // 3: {
+      //   titulo: 'Título del día 3',
       //   texto: 'Tu mensaje romántico aquí...'
       // },
     };
 
+    // ================================================================
+    // 2. VALIDACIÓN ROMÁNTICA DE ACCESO (SHA-256 CON SAL)
+    // ================================================================
+    const STORAGE_KEY = 'nuestra_navidad_2026_acceso';
+    const STORAGE_VALUE = 'confirmada_v1';
+
+    const MENSAJES_ERROR = [
+      '¿Segura que eres mi niña? 👀',
+      'Mmm... piensa un poquito más.',
+      'Intentemos otra vez, mi amor.'
+    ];
+
+    const MENSAJES_ACIERTO = [
+      '¡Muy bien, preciosa!',
+      '¡Sabía que eras tú!',
+      'Cada vez estás más cerca de tu sorpresa.'
+    ];
+
+    const PREGUNTAS = [
+      {
+        pregunta: '¿Cuál es la fecha de tu cumpleaños?',
+        tipo: 'text',
+        placeholder: 'DD-MM-AAAA',
+        ayuda: 'Formato: DD-MM-AAAA (también puedes usar /).',
+        normalizar: 'date',
+        salt: 'nn26:q1:8d4a2f91c3',
+        hash: '4bd5a049565f7346a97c526b9c8021b6a6695a030d042bb398b70a660c81ac1d'
+      },
+      {
+        pregunta: '¿Qué fecha te escribí por primera vez?',
+        tipo: 'choice',
+        opciones: [
+          '18 de septiembre de 2023',
+          '28 de septiembre de 2023',
+          '28 de octubre de 2023',
+          '19 de septiembre de 2023'
+        ],
+        normalizar: 'text',
+        salt: 'nn26:q2:e19b7c40a5',
+        hash: '4ad4b03b53c39ca5abe82c3f77c4607d742285de261d7109901f12a7ab9d79e1'
+      },
+      {
+        pregunta: '¿Qué día nos hicimos novios?',
+        tipo: 'choice',
+        opciones: [
+          '19 de agosto de 2026',
+          '28 de septiembre de 2026',
+          '19 de septiembre de 2026',
+          '19 de octubre de 2026'
+        ],
+        normalizar: 'text',
+        salt: 'nn26:q3:3f6c1e82b9',
+        hash: '778b2581d4c3725d426a2d08b4bc1c4df74fd26c7e4cfbd28fc5309fae4f4e63'
+      },
+      {
+        pregunta: '¿Cómo me tienes registrado en tus contactos?',
+        tipo: 'text',
+        placeholder: 'Escribe tu respuesta...',
+        ayuda: 'Escribe únicamente el nombre, sin emojis ni corazones.',
+        normalizar: 'text',
+        salt: 'nn26:q4:4c8f1b63e7',
+        hash: 'e07fb37eb29d1770f0d9faf987e67dabdcac6bdaad9bc97d206f40eeab84663a'
+      },
+      {
+        pregunta: '¿En dónde fue nuestra primera salida?',
+        tipo: 'choice',
+        opciones: [
+          'Parque El Paraíso',
+          'Laguna Guabizhún',
+          'Tres Lagunas',
+          'Centro histórico'
+        ],
+        normalizar: 'text',
+        salt: 'nn26:q5:c71f8b36e4',
+        hash: 'db34c9ea51bbdf04b2c9769ab7843dd66faa3036360cf3eb570c88cff79cd5f2'
+      }
+    ];
+
+    function normalizarRespuesta(valor, modo) {
+      if (modo === 'date') {
+        const limpio = String(valor || '').trim().replace(/\s*[-/.]\s*/g, '-');
+        const partes = limpio.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+        if (!partes) return limpio.toLowerCase();
+        return partes[1].padStart(2, '0') + '-' + partes[2].padStart(2, '0') + '-' + partes[3];
+      }
+      return String(valor || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    // Respaldo SHA-256 en JS puro solo si se abre localmente por file:// sin contexto seguro
+    function sha256Fallback(bytes) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const bitLen = bytes.length * 8;
+      const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+      const buf = new Uint8Array(paddedLen);
+      buf.set(bytes);
+      buf[bytes.length] = 0x80;
+      const view = new DataView(buf.buffer);
+      view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+      const W = new Uint32Array(64);
+      const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < paddedLen; i += 64) {
+        for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+          const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+          const ch = (e & f) ^ (~e & g);
+          const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+        H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+      }
+      return H.map(x => x.toString(16).padStart(8, '0')).join('');
+    }
+
+    async function sha256Hex(texto) {
+      const bytes = new TextEncoder().encode(texto);
+      if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return sha256Fallback(bytes);
+    }
+
+    async function validarPregunta(preguntaObj, respuestaUsuario) {
+      const normalizada = normalizarRespuesta(respuestaUsuario, preguntaObj.normalizar);
+      if (!normalizada) return false;
+      const hashCalculado = await sha256Hex(preguntaObj.salt + ':' + normalizada);
+      return hashCalculado === preguntaObj.hash;
+    }
+
+    function mezclar(lista) {
+      const copia = lista.slice();
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function guardarAcceso(autorizado) {
+      try {
+        if (autorizado) localStorage.setItem(STORAGE_KEY, STORAGE_VALUE);
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+    }
+
+    function tieneAccesoGuardado() {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === STORAGE_VALUE;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    // Elementos de la pantalla de acceso
+    const gate = document.getElementById('gate');
+    const gateHearts = document.getElementById('gate-hearts');
+    const celebrationLayer = document.getElementById('celebration-layer');
+    const lockWrap = document.getElementById('lock-wrap');
+    const gateIntro = document.getElementById('gate-intro');
+    const gateQuiz = document.getElementById('gate-quiz');
+    const gateSuccess = document.getElementById('gate-success');
+    const calendarApp = document.getElementById('calendar-app');
+    const progressLabel = document.getElementById('progress-label');
+    const progressHearts = document.getElementById('progress-hearts');
+    const progressBar = document.getElementById('progress-bar');
+    const progressFill = document.getElementById('progress-fill');
+    const questionStage = document.getElementById('question-stage');
+    const questionText = document.getElementById('question-text');
+    const questionHelp = document.getElementById('question-help');
+    const textAnswerWrap = document.getElementById('text-answer-wrap');
+    const answerInput = document.getElementById('answer-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const optionsList = document.getElementById('options-list');
+    const feedback = document.getElementById('feedback');
+    const quizForm = document.getElementById('quiz-form');
+
+    let indicePregunta = 0;
+    let bloqueadoTransicion = false;
+    let indiceError = 0;
+    let indiceAcierto = 0;
+
+    function siguienteMensaje(lista, tipo) {
+      if (tipo === 'error') {
+        const msg = lista[indiceError % lista.length];
+        indiceError++;
+        return msg;
+      }
+      const msg = lista[indiceAcierto % lista.length];
+      indiceAcierto++;
+      return msg;
+    }
+
+    function actualizarProgreso(resueltas) {
+      const total = PREGUNTAS.length;
+      const numeroVisible = Math.min(indicePregunta + 1, total);
+      progressLabel.textContent = 'Pregunta ' + numeroVisible + ' de ' + total;
+      progressBar.setAttribute('aria-valuenow', String(resueltas));
+      progressFill.style.width = ((resueltas / total) * 100) + '%';
+      progressHearts.textContent = Array.from({ length: total }, (_, i) => i < resueltas ? '❤️' : '♡').join(' ');
+    }
+
+    function sacudirCandado() {
+      lockWrap.classList.remove('is-shaking');
+      void lockWrap.offsetWidth;
+      lockWrap.classList.add('is-shaking');
+    }
+
+    function mostrarFeedback(texto, tipo) {
+      feedback.textContent = texto;
+      feedback.className = 'feedback ' + (tipo === 'success' ? 'is-success' : tipo === 'error' ? 'is-error' : '');
+    }
+
+    function renderizarPregunta() {
+      const p = PREGUNTAS[indicePregunta];
+      bloqueadoTransicion = false;
+      actualizarProgreso(indicePregunta);
+      mostrarFeedback('', '');
+
+      questionStage.style.animation = 'none';
+      void questionStage.offsetWidth;
+      questionStage.style.animation = '';
+
+      questionText.textContent = p.pregunta;
+      if (p.ayuda) {
+        questionHelp.textContent = p.ayuda;
+        questionHelp.hidden = false;
+      } else {
+        questionHelp.textContent = '';
+        questionHelp.hidden = true;
+      }
+
+      if (p.tipo === 'text') {
+        optionsList.hidden = true;
+        optionsList.innerHTML = '';
+        textAnswerWrap.hidden = false;
+        answerInput.value = '';
+        answerInput.disabled = false;
+        answerInput.placeholder = p.placeholder || '';
+        submitBtn.disabled = false;
+        setTimeout(() => answerInput.focus(), 60);
+      } else {
+        textAnswerWrap.hidden = true;
+        optionsList.hidden = false;
+        optionsList.innerHTML = '';
+        mezclar(p.opciones).forEach(opcion => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.textContent = opcion;
+          btn.onclick = () => procesarIntento(opcion, btn);
+          optionsList.append(btn);
+        });
+      }
+    }
+
+    function lanzarCelebracion() {
+      celebrationLayer.innerHTML = '';
+      const simbolos = ['❤️', '✨', '💖', '⭐', '♡', '🎄'];
+      for (let i = 0; i < 34; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-item';
+        el.textContent = simbolos[i % simbolos.length];
+        el.style.left = (25 + Math.random() * 50) + 'vw';
+        el.style.top = (28 + Math.random() * 34) + 'vh';
+        el.style.setProperty('--dx', ((Math.random() - 0.5) * 260) + 'px');
+        el.style.setProperty('--dy', (-90 - Math.random() * 220) + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 140) + 'deg');
+        el.style.animationDelay = (Math.random() * 0.45) + 's';
+        celebrationLayer.append(el);
+      }
+      setTimeout(() => { celebrationLayer.innerHTML = ''; }, 3000);
+    }
+
+    function mostrarExito() {
+      guardarAcceso(true);
+      gateQuiz.hidden = true;
+      gateSuccess.hidden = false;
+      lockWrap.classList.add('is-unlocked');
+      lanzarCelebracion();
+    }
+
+    async function procesarIntento(respuesta, botonOpcion) {
+      if (bloqueadoTransicion) return;
+      const p = PREGUNTAS[indicePregunta];
+      const esCorrecta = await validarPregunta(p, respuesta);
+
+      if (!esCorrecta) {
+        sacudirCandado();
+        mostrarFeedback(siguienteMensaje(MENSAJES_ERROR, 'error'), 'error');
+        if (botonOpcion) {
+          botonOpcion.classList.remove('is-wrong');
+          void botonOpcion.offsetWidth;
+          botonOpcion.classList.add('is-wrong');
+        } else {
+          answerInput.focus();
+        }
+        return;
+      }
+
+      bloqueadoTransicion = true;
+      if (botonOpcion) {
+        botonOpcion.classList.remove('is-wrong');
+        botonOpcion.classList.add('is-correct');
+        Array.from(optionsList.children).forEach(b => { b.disabled = true; });
+      } else {
+        answerInput.disabled = true;
+        submitBtn.disabled = true;
+      }
+
+      const resueltas = indicePregunta + 1;
+      actualizarProgreso(resueltas);
+      mostrarFeedback(siguienteMensaje(MENSAJES_ACIERTO, 'success'), 'success');
+
+      setTimeout(() => {
+        indicePregunta++;
+        if (indicePregunta >= PREGUNTAS.length) {
+          mostrarExito();
+        } else {
+          renderizarPregunta();
+        }
+      }, 900);
+    }
+
+    function abrirCalendario() {
+      gate.hidden = true;
+      gateHearts.hidden = true;
+      calendarApp.hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    function reiniciarAcceso() {
+      guardarAcceso(false);
+      indicePregunta = 0;
+      bloqueadoTransicion = false;
+      lockWrap.classList.remove('is-unlocked', 'is-shaking');
+      gateSuccess.hidden = true;
+      gateQuiz.hidden = true;
+      gateIntro.hidden = false;
+      calendarApp.hidden = true;
+      gate.hidden = false;
+      gateHearts.hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById('start-quiz').onclick = () => {
+      gateIntro.hidden = true;
+      gateQuiz.hidden = false;
+      indicePregunta = 0;
+      renderizarPregunta();
+    };
+
+    quizForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (PREGUNTAS[indicePregunta] && PREGUNTAS[indicePregunta].tipo === 'text') {
+        procesarIntento(answerInput.value, null);
+      }
+    });
+
+    document.getElementById('enter-calendar').onclick = () => {
+      abrirCalendario();
+    };
+
+    document.getElementById('logout-btn').onclick = () => {
+      reiniciarAcceso();
+    };
+
+    // Corazones sutiles en la pantalla de acceso
+    for (let i = 0; i < 12; i++) {
+      const h = document.createElement('span');
+      h.className = 'float-heart';
+      h.textContent = i % 3 === 0 ? '♡' : '❤';
+      h.style.left = (4 + Math.random() * 92) + 'vw';
+      h.style.fontSize = (10 + Math.random() * 10) + 'px';
+      h.style.animationDuration = (9 + Math.random() * 10) + 's';
+      h.style.animationDelay = (-Math.random() * 14) + 's';
+      gateHearts.append(h);
+    }
+
+    // Si ya validó anteriormente, entrar directo al calendario
+    if (tieneAccesoGuardado()) {
+      abrirCalendario();
+    }
+
+    // ================================================================
+    // 3. LÓGICA ORIGINAL DEL CALENDARIO (ZONA HORARIA DE ECUADOR)
+    // ================================================================
     const fecha = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'America/Guayaquil',
       year: 'numeric',
@@ -177,11 +1245,116 @@
     const hoy = Number(f.year) * 10000 + Number(f.month) * 100 + Number(f.day);
 
     const modal = document.getElementById('modal');
+    const modalClassic = document.getElementById('modal-classic');
+    const modalCustom = document.getElementById('modal-custom');
+
+    // Registro reutilizable de plantillas para que cada día pueda tener su propio diseño
+    const PLANTILLAS_SORPRESA = {
+      'recuerdo-escuela'(regalo, contenedor) {
+        const wrap = document.createElement('div');
+        wrap.className = 'recuerdo-wrap';
+
+        const intro = document.createElement('div');
+        intro.className = 'recuerdo-intro';
+
+        const badge = document.createElement('div');
+        badge.className = 'recuerdo-badge';
+        badge.textContent = regalo.capitulo;
+
+        const prologo = document.createElement('p');
+        prologo.className = 'recuerdo-prologo';
+        prologo.textContent = regalo.prologo;
+
+        const titulo = document.createElement('h2');
+        titulo.className = 'recuerdo-titulo';
+        titulo.textContent = regalo.titulo;
+
+        intro.append(badge, prologo, titulo);
+
+        const plaque = document.createElement('div');
+        plaque.className = 'wood-plaque';
+        plaque.innerHTML =
+          '<svg class="wood-svg" viewBox="0 0 240 132" role="img" aria-label="Iniciales K + J grabadas dentro de un corazón en madera">' +
+            '<path d="M8 24 Q70 16 130 24 T232 22" fill="none" stroke="rgba(34,15,5,.22)" stroke-width="1.6"/>' +
+            '<path d="M10 108 Q80 116 150 106 T232 110" fill="none" stroke="rgba(34,15,5,.2)" stroke-width="1.5"/>' +
+            '<path class="carve-heart-glow" transform="translate(0,1.6)" d="M120 114 C120 114 58 80 58 45 C58 24 74 14 91 14 C105 14 115 22 120 33 C125 22 135 14 149 14 C166 14 182 24 182 45 C182 80 120 114 120 114 Z" fill="none" stroke="rgba(235,186,126,.48)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path class="carve-heart-groove" d="M120 114 C120 114 58 80 58 45 C58 24 74 14 91 14 C105 14 115 22 120 33 C125 22 135 14 149 14 C166 14 182 24 182 45 C182 80 120 114 120 114 Z" fill="rgba(42,19,8,.16)" stroke="#2b1307" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<g class="carve-initials">' +
+              '<text x="120" y="68" text-anchor="middle" font-family="Kalam, Georgia, serif" font-size="27" font-weight="700" letter-spacing="2" fill="rgba(238,190,132,.5)" dy="1.4"></text>' +
+              '<text x="120" y="68" text-anchor="middle" font-family="Kalam, Georgia, serif" font-size="27" font-weight="700" letter-spacing="2" fill="#291206"></text>' +
+            '</g>' +
+          '</svg>';
+        plaque.querySelectorAll('text').forEach(t => { t.textContent = regalo.iniciales; });
+
+        if (regalo.pieMadera) {
+          const cap = document.createElement('div');
+          cap.className = 'wood-caption';
+          cap.textContent = regalo.pieMadera;
+          plaque.append(cap);
+        }
+
+        const sheet = document.createElement('article');
+        sheet.className = 'notebook-sheet';
+
+        const tape = document.createElement('div');
+        tape.className = 'notebook-tape';
+        tape.setAttribute('aria-hidden', 'true');
+
+        const holes = document.createElement('div');
+        holes.className = 'notebook-holes';
+        holes.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 4; i++) holes.append(document.createElement('span'));
+
+        const letter = document.createElement('div');
+        letter.className = 'notebook-letter';
+        regalo.carta.forEach(textoParrafo => {
+          const p = document.createElement('p');
+          p.textContent = textoParrafo;
+          letter.append(p);
+        });
+
+        sheet.append(tape, holes, letter);
+
+        const cierre = document.createElement('p');
+        cierre.className = 'recuerdo-cierre';
+        cierre.textContent = regalo.cierre;
+
+        wrap.append(intro, plaque, sheet, cierre);
+        contenedor.append(wrap);
+      }
+    };
+
+    function limpiarModalTema() {
+      modal.className = '';
+      modalCustom.innerHTML = '';
+      modalCustom.hidden = true;
+      modalClassic.hidden = false;
+    }
+
     function mostrar(t, m, i) {
+      limpiarModalTema();
       document.getElementById('title').textContent = t;
       document.getElementById('message').textContent = m;
       document.getElementById('icon').textContent = i;
       modal.showModal();
+      modal.scrollTop = 0;
+    }
+
+    function mostrarSorpresa(regalo) {
+      if (!regalo) {
+        return mostrar('Una sorpresa en camino', 'Estoy preparando algo especial para ti. ♡', '💌');
+      }
+      const renderizador = regalo.plantilla && PLANTILLAS_SORPRESA[regalo.plantilla];
+      if (!renderizador) {
+        return mostrar(regalo.titulo, regalo.texto, regalo.icono || '💌');
+      }
+      limpiarModalTema();
+      modalClassic.hidden = true;
+      modalCustom.hidden = false;
+      if (regalo.tema) modal.classList.add(regalo.tema);
+      renderizador(regalo, modalCustom);
+      modal.showModal();
+      modal.scrollTop = 0;
     }
 
     const grid = document.getElementById('grid');
@@ -196,18 +1369,14 @@
         if (!abierto) {
           return mostrar('Todavía no, mi amor', 'Esta sorpresa se abre el ' + d + ' de diciembre. ♡', '🎁');
         }
-        const r = regalos[d];
-        mostrar(
-          r ? r.titulo : 'Una sorpresa en camino',
-          r ? r.texto : 'Estoy preparando algo especial para ti. ♡',
-          '💌'
-        );
+        mostrarSorpresa(regalos[d]);
       };
       grid.append(b);
     }
 
     document.getElementById('close').onclick = () => modal.close();
     modal.addEventListener('click', e => {
+      if (e.clientX === 0 && e.clientY === 0) return;
       const r = modal.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
         modal.close();
