@@ -33,6 +33,14 @@ export const SURPRISES = {
     html: 'days/day-03/content.html',
     css: 'days/day-03/style.css',
     script: 'days/day-03/script.js'
+  },
+  4: {
+    id: 'day-04',
+    title: 'Te buscaba entre la gente',
+    theme: 'modal--day-04',
+    html: 'days/day-04/content.html',
+    css: 'days/day-04/style.css',
+    script: 'days/day-04/script.js'
   }
 };
 
