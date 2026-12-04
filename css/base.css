@@ -1,0 +1,62 @@
+/* ==========================================================================
+   BASE.CSS — Estilos globales, paleta navideña, nieve y accesibilidad
+   ========================================================================== */
+
+:root {
+  --bg-top: #255344;
+  --bg-mid: #102e28;
+  --bg-deep: #081d19;
+  --cream: #fff4db;
+  --gold-soft: #e8c88e;
+  --gold-bright: #ffe6b4;
+  --gold-border: #efce8d;
+  --crimson-light: #a12c3d;
+  --crimson-dark: #641d2c;
+  --font-serif: Georgia, serif;
+  --font-ui: system-ui, -apple-system, sans-serif;
+  --font-hand: 'Kalam', 'Bradley Hand', 'Segoe Print', 'Apple Chancery', Georgia, cursive;
+}
+
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+html { background: var(--bg-deep); }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, var(--bg-top), var(--bg-mid) 55%, var(--bg-deep));
+  color: var(--cream);
+  font-family: var(--font-serif);
+  min-height: 100vh;
+  min-height: 100dvh;
+  text-align: center;
+}
+
+[hidden] { display: none !important; }
+button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+
+/* Nieve animada de fondo */
+.snow {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  color: white;
+  animation: fall linear infinite;
+  opacity: .6;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow,
+  .float-heart,
+  .burst-item {
+    display: none;
+  }
+
+  .lock-svg,
+  .gate-card,
+  .gate-view,
+  .question-stage,
+  main {
+    animation: none;
+  }
+}

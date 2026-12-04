@@ -1,0 +1,227 @@
+// ==========================================================================
+// SURPRISES.JS — Registro central, carga diferida y aislamiento por día
+// ==========================================================================
+
+/**
+ * Registro central de sorpresas implementadas.
+ * Para agregar un nuevo día (ej. día 4):
+ *   1. Crear days/day-04/content.html (y opcionalmente style.css y/o script.js).
+ *   2. Registrar la entrada correspondiente en SURPRISES.
+ *
+ * Cada módulo script.js opcional debe exportar:
+ *   export function init({ container, modal, day, onCleanup }) { ... }
+ * y puede devolver una función de limpieza o registrar callbacks vía onCleanup(fn).
+ */
+export const SURPRISES = {
+  1: {
+    id: 'day-01',
+    title: 'El comienzo de nuestra Navidad',
+    theme: '',
+    html: 'days/day-01/content.html'
+  },
+  2: {
+    id: 'day-02',
+    title: 'Donde comenzó nuestra historia',
+    theme: 'modal--day-02',
+    html: 'days/day-02/content.html',
+    css: 'days/day-02/style.css'
+  },
+  3: {
+    id: 'day-03',
+    title: 'El día que el destino volvió a cruzarnos',
+    theme: 'modal--day-03',
+    html: 'days/day-03/content.html',
+    css: 'days/day-03/style.css',
+    script: 'days/day-03/script.js'
+  }
+};
+
+export const SURPRISE_STATES = {
+  LOCKED: 'locked',
+  AVAILABLE: 'available',
+  PENDING: 'pending'
+};
+
+export function getSurpriseState(day, isUnlocked) {
+  if (!isUnlocked) return SURPRISE_STATES.LOCKED;
+  return SURPRISES[day] ? SURPRISE_STATES.AVAILABLE : SURPRISE_STATES.PENDING;
+}
+
+function resolveProjectUrl(relativePath) {
+  return new URL('../' + relativePath, import.meta.url).href;
+}
+
+const htmlCache = new Map();
+const cssLinks = new Map();
+
+function disableAllDayStyles() {
+  cssLinks.forEach(link => { link.disabled = true; });
+}
+
+function activateDayStyle(id, cssPath) {
+  disableAllDayStyles();
+  if (!cssPath) return Promise.resolve();
+
+  const existing = cssLinks.get(id);
+  if (existing) {
+    existing.disabled = false;
+    return Promise.resolve();
+  }
+
+  return new Promise(resolve => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = resolveProjectUrl(cssPath);
+    link.dataset.dayStyle = id;
+    link.onload = () => resolve();
+    link.onerror = () => resolve();
+    document.head.append(link);
+    cssLinks.set(id, link);
+  });
+}
+
+async function fetchDayHtml(htmlPath) {
+  const url = resolveProjectUrl(htmlPath);
+  if (htmlCache.has(url)) return htmlCache.get(url);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' al cargar ' + htmlPath);
+  const text = await res.text();
+  htmlCache.set(url, text);
+  return text;
+}
+
+function stopEmbeddedMedia(container) {
+  container.querySelectorAll('audio, video').forEach(media => {
+    try {
+      media.pause();
+      media.currentTime = 0;
+    } catch (_) {}
+  });
+  container.querySelectorAll('iframe').forEach(frame => {
+    frame.src = 'about:blank';
+  });
+}
+
+export function createSurpriseController() {
+  const modal = document.getElementById('modal');
+  const modalClassic = document.getElementById('modal-classic');
+  const modalCustom = document.getElementById('modal-custom');
+  const iconEl = document.getElementById('icon');
+  const titleEl = document.getElementById('title');
+  const messageEl = document.getElementById('message');
+  const closeBtn = document.getElementById('close');
+
+  let cleanups = [];
+  let activeRequestId = 0;
+
+  function registerCleanup(fn) {
+    if (typeof fn === 'function') cleanups.push(fn);
+  }
+
+  function cleanupActiveSurprise() {
+    activeRequestId++;
+    const fns = cleanups.splice(0, cleanups.length);
+    fns.forEach(fn => {
+      try { fn(); } catch (_) {}
+    });
+    stopEmbeddedMedia(modalCustom);
+    disableAllDayStyles();
+    modal.className = '';
+    modalCustom.innerHTML = '';
+    modalCustom.hidden = true;
+    modalClassic.hidden = false;
+  }
+
+  function showClassicMessage(title, message, icon) {
+    cleanupActiveSurprise();
+    iconEl.textContent = icon;
+    titleEl.textContent = title;
+    messageEl.textContent = message;
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+  }
+
+  async function openDay(day, { isUnlocked }) {
+    const state = getSurpriseState(day, isUnlocked);
+
+    if (state === SURPRISE_STATES.LOCKED) {
+      showClassicMessage(
+        'Todavía no, mi amor',
+        'Esta sorpresa se abre el ' + day + ' de diciembre. ♡',
+        '🎁'
+      );
+      return;
+    }
+
+    if (state === SURPRISE_STATES.PENDING) {
+      showClassicMessage(
+        'Una sorpresa en camino',
+        'Estoy preparando algo especial para ti. ♡',
+        '💌'
+      );
+      return;
+    }
+
+    const entry = SURPRISES[day];
+    cleanupActiveSurprise();
+    const requestId = activeRequestId;
+
+    modalClassic.hidden = true;
+    modalCustom.hidden = false;
+    modalCustom.innerHTML = '<p class="surprise-loading">Abriendo tu sorpresa... ♡</p>';
+    if (!modal.open) modal.showModal();
+
+    try {
+      const [html] = await Promise.all([
+        fetchDayHtml(entry.html),
+        activateDayStyle(entry.id, entry.css)
+      ]);
+
+      if (requestId !== activeRequestId) return;
+
+      if (entry.theme) modal.classList.add(entry.theme);
+      modalCustom.innerHTML = html;
+      modal.scrollTop = 0;
+
+      if (entry.script) {
+        const mod = await import(resolveProjectUrl(entry.script));
+        if (requestId !== activeRequestId) return;
+        if (typeof mod.init === 'function') {
+          const maybeCleanup = mod.init({
+            container: modalCustom,
+            modal,
+            day,
+            onCleanup: registerCleanup
+          });
+          registerCleanup(maybeCleanup);
+        }
+      }
+    } catch (_) {
+      if (requestId !== activeRequestId) return;
+      showClassicMessage(
+        'No se pudo abrir esta sorpresa',
+        'Intenta recargar la página o abrirla desde un servidor local. ♡',
+        '💌'
+      );
+    }
+  }
+
+  closeBtn.onclick = () => modal.close();
+
+  modal.addEventListener('close', () => {
+    if (!modal.open) cleanupActiveSurprise();
+  });
+
+  modal.addEventListener('click', e => {
+    if (e.clientX === 0 && e.clientY === 0) return;
+    const r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+      modal.close();
+    }
+  });
+
+  return {
+    openDay,
+    closeModal: () => { if (modal.open) modal.close(); }
+  };
+}
