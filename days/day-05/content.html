@@ -1,0 +1,169 @@
+<div class="day-05 day05-wrap">
+  <!-- Introducción con estrellas doradas (<= 3.7s, omitible) -->
+  <div class="day05-intro" data-day05-intro>
+    <div class="day05-intro-stars" aria-hidden="true">
+      <span class="day05-gstar">✦</span>
+      <span class="day05-gstar">★</span>
+      <span class="day05-gstar">✦</span>
+      <span class="day05-gstar">★</span>
+      <span class="day05-gstar">✦</span>
+    </div>
+    <div class="day05-badge">🎄 5 de diciembre · Para ti 🎄</div>
+    <div class="day05-intro-lines">
+      <p class="day05-intro-line">Hoy es un día importante...</p>
+      <p class="day05-intro-line">Confía en todo lo que has aprendido.</p>
+      <p class="day05-intro-line">Estoy muy orgulloso de ti, mi doctorita.</p>
+    </div>
+    <button type="button" class="day05-skip-btn" data-day05-skip>Omitir y leer la carta →</button>
+  </div>
+
+  <!-- Experiencia principal -->
+  <div class="day05-story" data-day05-story hidden>
+    <div class="day05-badge">🎄 5 de diciembre · Con todo mi orgullo 🎄</div>
+    <h2 class="day05-title">Estoy orgulloso de ti, mi doctorita</h2>
+
+    <!-- Ilustración SVG: birrete, libros, estetoscopio, bandera de abanderado y lira -->
+    <div class="day05-scene">
+      <svg class="day05-scene-svg" viewBox="0 0 340 210" role="img" aria-label="Ilustración con estrellas doradas, un birrete, libros, un estetoscopio, una bandera de abanderado y una lira">
+        <defs>
+          <linearGradient id="day05Bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#13362c"/>
+            <stop offset="55%" stop-color="#1d463a"/>
+            <stop offset="100%" stop-color="#2c3a32"/>
+          </linearGradient>
+          <radialGradient id="day05GoldHalo" cx="50%" cy="42%" r="52%">
+            <stop offset="0%" stop-color="#ffe7ad" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#ffe7ad" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="340" height="210" fill="url(#day05Bg)"/>
+        <rect width="340" height="210" fill="url(#day05GoldHalo)"/>
+
+        <!-- Estrellas doradas y destellos de celebración -->
+        <g fill="#ffe6b4">
+          <text class="day05-twinkle" x="22" y="28" font-size="11">✦</text>
+          <text class="day05-twinkle" x="78" y="20" font-size="8">★</text>
+          <text class="day05-twinkle" x="168" y="18" font-size="10">✦</text>
+          <text class="day05-twinkle" x="256" y="22" font-size="8">★</text>
+          <text class="day05-twinkle" x="312" y="30" font-size="11">✦</text>
+          <circle class="day05-confetti" cx="118" cy="36" r="2.2" fill="#f5b8c6"/>
+          <circle class="day05-confetti" cx="222" cy="34" r="2.2" fill="#ffe6b4"/>
+          <circle class="day05-confetti" cx="146" cy="28" r="1.8" fill="#ffe6b4"/>
+          <circle class="day05-confetti" cx="196" cy="30" r="1.8" fill="#f5b8c6"/>
+        </g>
+
+        <!-- Izquierda: Bandera de abanderado -->
+        <g transform="translate(26, 44)">
+          <line x1="16" y1="10" x2="16" y2="124" stroke="#efce8d" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="16" cy="7" r="4.5" fill="#ffe6b4" stroke="#b98a42" stroke-width="1.2"/>
+          <g class="day05-flag-wave">
+            <path d="M18 16 Q42 10 64 18 L64 58 Q42 50 18 56 Z" fill="#fff3d6" stroke="#efce8d" stroke-width="1.2"/>
+            <path d="M18 16 Q42 10 64 18 L64 31 Q42 23 18 29 Z" fill="#e8c36c"/>
+            <path d="M18 44 Q42 38 64 46 L64 58 Q42 50 18 56 Z" fill="#a12c3d"/>
+            <path d="M18 30 Q42 24 64 32 L64 44 Q42 37 18 43 Z" fill="#2c6352"/>
+            <text x="41" y="40" text-anchor="middle" font-size="10" fill="#ffe6b4">★</text>
+          </g>
+          <text x="36" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" letter-spacing=".8" fill="#e8d6b3">ABANDERADO</text>
+        </g>
+
+        <!-- Centro: Birrete, libros y estetoscopio -->
+        <g transform="translate(106, 36)">
+          <!-- Birrete -->
+          <g class="day05-cap-float">
+            <polygon points="64,6 116,24 64,42 12,24" fill="#1b3a32" stroke="#efce8d" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M36 33 L36 50 Q64 60 92 50 L92 33" fill="#152e28" stroke="#efce8d" stroke-width="1.5"/>
+            <circle cx="64" cy="24" r="3" fill="#ffe6b4"/>
+            <path class="day05-tassel" d="M64 24 Q94 27 104 48" fill="none" stroke="#efce8d" stroke-width="2" stroke-linecap="round"/>
+            <circle class="day05-tassel" cx="104" cy="51" r="3.4" fill="#f5b8c6" stroke="#efce8d" stroke-width="1"/>
+          </g>
+
+          <!-- Libros apilados -->
+          <g transform="translate(14, 72)">
+            <rect x="6" y="34" width="88" height="16" rx="4" fill="#8f293b" stroke="#efce8d" stroke-width="1.2"/>
+            <rect x="12" y="38" width="76" height="8" rx="2" fill="#fff5df" opacity=".92"/>
+            <rect x="12" y="18" width="78" height="16" rx="4" fill="#285949" stroke="#efce8d" stroke-width="1.2"/>
+            <rect x="18" y="22" width="66" height="8" rx="2" fill="#fff5df" opacity=".92"/>
+            <rect x="18" y="3" width="66" height="15" rx="4" fill="#c98595" stroke="#ffe6b4" stroke-width="1.2"/>
+            <rect x="24" y="7" width="54" height="7" rx="2" fill="#fff5df" opacity=".92"/>
+            <path d="M64 18 L64 34 L69 29 L74 34 L74 18 Z" fill="#efce8d"/>
+          </g>
+
+          <!-- Estetoscopio con toque cálido -->
+          <g transform="translate(18, 128)">
+            <path d="M22 4 C14 4 12 18 20 26 C28 34 40 34 48 26 C56 18 54 4 46 4" fill="none" stroke="#f5c6d0" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="23" cy="4" r="3" fill="#ffe6b4"/>
+            <circle cx="45" cy="4" r="3" fill="#ffe6b4"/>
+            <path d="M34 32 C34 46 58 46 66 36 C72 28 72 20 78 20" fill="none" stroke="#efce8d" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="82" cy="20" r="8" fill="#17332c" stroke="#ffe6b4" stroke-width="2"/>
+            <circle cx="82" cy="20" r="3.4" fill="#f5b0be"/>
+          </g>
+        </g>
+
+        <!-- Derecha: Lira de banda escolar -->
+        <g transform="translate(248, 50)">
+          <g class="day05-lyre-glow">
+            <line x1="34" y1="78" x2="34" y2="118" stroke="#efce8d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M12 14 C6 36 10 66 34 78 C58 66 62 36 56 14" fill="none" stroke="#ffe6b4" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="12" cy="13" r="3.2" fill="#f5b8c6" stroke="#ffe6b4" stroke-width="1"/>
+            <circle cx="56" cy="13" r="3.2" fill="#f5b8c6" stroke="#ffe6b4" stroke-width="1"/>
+            <!-- Barras metálicas de la lira -->
+            <line x1="16" y1="24" x2="52" y2="24" stroke="#fff4db" stroke-width="3" stroke-linecap="round"/>
+            <line x1="18" y1="34" x2="50" y2="34" stroke="#efce8d" stroke-width="3" stroke-linecap="round"/>
+            <line x1="20" y1="44" x2="48" y2="44" stroke="#fff4db" stroke-width="3" stroke-linecap="round"/>
+            <line x1="23" y1="54" x2="45" y2="54" stroke="#efce8d" stroke-width="3" stroke-linecap="round"/>
+            <line x1="27" y1="64" x2="41" y2="64" stroke="#fff4db" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="60" y="34" font-size="11" fill="#ffe6b4">♪</text>
+          </g>
+          <text x="34" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" letter-spacing=".8" fill="#e8d6b3">TU LIRA</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Carta en papel crema suave, serena y fácil de leer -->
+    <article class="day05-paper">
+      <div class="day05-paper-top" aria-hidden="true">
+        <span>✦</span>
+        <span class="day05-paper-rule"></span>
+        <span class="day05-paper-heart">♡</span>
+        <span class="day05-paper-rule"></span>
+        <span>✦</span>
+      </div>
+
+      <div class="day05-letter">
+        <p>Hoy dejemos de hablar un poquito de nuestra historia, mi amor.</p>
+        <p>Quiero desearte que te vaya súper bien en tu presentación de protocolo. Eres la chica más linda e inteligente que conozco.</p>
+        <p>He sido testigo de todos los esfuerzos que has hecho, de las malas noches que has pasado, del cansancio después de trabajar en el protocolo e incluso de aquellos días en los que buscabas un tema para comenzar.</p>
+        <p>Eres una mujer muy responsable y esa es una de las cosas que amo de ti. Me inspiras, preciosa, desde que era pequeño.</p>
+        <p>Aún recuerdo que me dieron la bandera de abanderado en la escuela porque la señorita que tenía la mejor puntuación quiso salir en la banda tocando la lira, jjjj.</p>
+        <p>Pero ese puesto siempre te perteneció a ti, mi amor, y aún hoy, tal vez siga sin alcanzarte.</p>
+        <p>Yo sé que todo va a salir bien, mi amor. Ve sin miedo, porque conoces muy bien el tema y tu amiga también.</p>
+        <p>Confía en ti y en todo el esfuerzo que has hecho para llegar hasta aquí.</p>
+        <p>Este es uno de los últimos pasos en tu carrera, mi doctorita hermosa.</p>
+        <p>Estoy muy orgulloso de ti.</p>
+        <p class="day05-letter-sign">Te quiero, mi vida. &lt;3</p>
+      </div>
+
+      <div class="day05-paper-bottom" aria-hidden="true">✦ ♡ ✦</div>
+    </article>
+
+    <!-- Sorpresa interactiva final: abrazo envolvente -->
+    <section class="day05-hug-section">
+      <button type="button" class="day05-hug-btn" data-day05-hug-btn>
+        🤍 Un abracito antes de tu presentación
+      </button>
+
+      <div class="day05-hug-card" data-day05-hug-card hidden>
+        <div class="day05-hug-icon" aria-hidden="true">🤗❤️✨</div>
+        <p class="day05-hug-message">Este abrazo va cargado de todo mi amor.
+Respira, sonríe y confía en ti, mi preciosa.
+Desde lejitos, estoy contigo.</p>
+      </div>
+
+      <p class="day05-final-cheer">¡Tú puedes, mi doctorita hermosa! &lt;3</p>
+    </section>
+  </div>
+
+  <!-- Capa fija para corazones envolviendo la pantalla al presionar el botón -->
+  <div class="day05-hug-overlay" data-day05-hug-overlay aria-hidden="true"></div>
+</div>

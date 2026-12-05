@@ -41,6 +41,22 @@ export const SURPRISES = {
     html: 'days/day-04/content.html',
     css: 'days/day-04/style.css',
     script: 'days/day-04/script.js'
+  },
+  5: {
+    id: 'day-05',
+    title: 'Estoy orgulloso de ti, mi doctorita',
+    theme: 'modal--day-05',
+    html: 'days/day-05/content.html',
+    css: 'days/day-05/style.css',
+    script: 'days/day-05/script.js'
+  },
+  6: {
+    id: 'day-06',
+    title: 'No me doy por vencido',
+    theme: 'modal--day-06',
+    html: 'days/day-06/content.html',
+    css: 'days/day-06/style.css',
+    script: 'days/day-06/script.js'
   }
 };
 

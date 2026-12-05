@@ -1,0 +1,550 @@
+/* ==========================================================================
+   DAY-06/STYLE.CSS — Estilos aislados para el Día 6: No me doy por vencido
+   ========================================================================== */
+
+dialog.modal--day-06 {
+  width: min(94vw, 500px);
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding: 0;
+  border: 1.5px solid #e4ba7a;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top, rgba(56, 26, 38, .97), rgba(16, 36, 32, .99) 55%, rgba(9, 23, 20, .99));
+  color: #fff4db;
+  box-shadow: 0 26px 85px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 228, 198, .22);
+  -webkit-overflow-scrolling: touch;
+}
+
+dialog.modal--day-06 #close {
+  margin: 4px 0 26px;
+  padding: 12px 28px;
+  border: 1.5px solid #efce8d;
+  background: linear-gradient(145deg, #a12c3d, #641d2c);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+
+.day-06.day06-wrap { padding: 24px 16px 10px; }
+
+/* Introducción progresiva (<= 4.4s) */
+.day-06 .day06-intro {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px 10px 8px;
+  animation: fadeSlideIn .45s ease both;
+}
+
+.day-06 .day06-badge {
+  display: inline-block;
+  font: 600 11px var(--font-ui);
+  letter-spacing: .21em;
+  text-transform: uppercase;
+  color: #f0c994;
+}
+
+.day-06 .day06-intro-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 8px 0 10px;
+  max-width: 340px;
+}
+
+.day-06 .day06-intro-line {
+  margin: 0;
+  font: italic clamp(18.5px, 5vw, 22.5px)/1.4 var(--font-serif);
+  color: #fff4db;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: day06IntroReveal .8s ease forwards;
+}
+
+.day-06 .day06-intro-line:nth-child(1) { animation-delay: .15s; color: #e8c88e; }
+.day-06 .day06-intro-line:nth-child(2) { animation-delay: 1.25s; color: #f6ced7; }
+.day-06 .day06-intro-line:nth-child(3) {
+  animation-delay: 2.35s;
+  color: #ffe6b4;
+  text-shadow: 0 2px 16px rgba(245, 176, 190, .32);
+}
+
+@keyframes day06IntroReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-06 .day06-skip-btn {
+  margin-top: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 206, 141, .5);
+  background: rgba(255, 244, 219, .08);
+  color: #ffe6b4;
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.day-06 .day06-skip-btn:hover {
+  background: rgba(239, 206, 141, .18);
+  border-color: #ffe6b4;
+}
+
+/* Historia principal */
+.day-06 .day06-story { animation: fadeSlideIn .55s ease both; }
+
+.day-06 .day06-title {
+  font-size: clamp(23px, 6.2vw, 30px);
+  font-weight: normal;
+  line-height: 1.28;
+  color: #ffe6b4;
+  margin: 10px 0 18px;
+}
+
+/* Escena SVG animada */
+.day-06 .day06-scene {
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(239, 206, 141, .45);
+  background: #102722;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .48);
+}
+
+.day-06 .day06-scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-06 .day06-star { animation: day06Twinkle 2.6s ease-in-out infinite alternate; }
+.day-06 .day06-star:nth-child(even) { animation-delay: 1s; }
+
+@keyframes day06Twinkle {
+  0% { opacity: .35; }
+  100% { opacity: 1; }
+}
+
+.day-06 .day06-envelope {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day06EnvelopeMorph 8s ease-in-out infinite;
+}
+
+@keyframes day06EnvelopeMorph {
+  0%, 16% { opacity: 1; transform: scale(1); }
+  26%, 88% { opacity: 0; transform: scale(.72); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.day-06 .day06-phone {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day06PhoneMorph 8s ease-in-out infinite;
+}
+
+@keyframes day06PhoneMorph {
+  0%, 16% { opacity: 0; transform: scale(.82); }
+  26%, 88% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(.82); }
+}
+
+.day-06 .day06-bubbles {
+  animation: day06BubblesCycle 8s ease-in-out infinite;
+}
+
+@keyframes day06BubblesCycle {
+  0%, 24% { opacity: 0; }
+  34%, 52% { opacity: 1; }
+  62%, 72% { opacity: .12; }
+  80%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.day-06 .day06-flow {
+  animation: day06DashFlow 2.2s linear infinite;
+}
+
+@keyframes day06DashFlow {
+  to { stroke-dashoffset: -16; }
+}
+
+.day-06 .day06-heart-relight {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day06HeartCycle 8s ease-in-out infinite;
+}
+
+.day-06 .day06-heart-halo {
+  animation: day06HaloCycle 8s ease-in-out infinite;
+}
+
+@keyframes day06HeartCycle {
+  0%, 36% { transform: scale(.94); opacity: .78; }
+  48% { transform: scale(1.1); opacity: 1; }
+  64% { transform: scale(.86); opacity: .42; }
+  78%, 90% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(.94); opacity: .78; }
+}
+
+@keyframes day06HaloCycle {
+  0%, 55% { opacity: .45; }
+  65% { opacity: .15; }
+  80%, 92% { opacity: 1; }
+  100% { opacity: .45; }
+}
+
+.day-06 .day06-mini-vinyl {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day06MiniSpin 9s linear infinite;
+}
+
+@keyframes day06MiniSpin {
+  to { transform: rotate(360deg); }
+}
+
+.day-06 .day06-scene-note {
+  animation: day06NoteLift 3.2s ease-in-out infinite;
+}
+
+.day-06 .day06-scene-note-2 { animation-delay: 1s; }
+.day-06 .day06-scene-note-3 { animation-delay: 1.9s; }
+
+@keyframes day06NoteLift {
+  0%, 100% { transform: translateY(0); opacity: .55; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Tarjeta musical */
+.day-06 .day06-music-card {
+  margin: 0 auto 22px;
+  padding: 18px 15px 16px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top right, rgba(244, 182, 194, .18), transparent 60%),
+    linear-gradient(155deg, rgba(58, 24, 38, .92), rgba(18, 42, 36, .95));
+  border: 1.5px solid rgba(239, 206, 141, .48);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .44);
+}
+
+.day-06 .day06-music-eyebrow {
+  font: 600 12px var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #f4c2cd;
+  margin-bottom: 14px;
+}
+
+.day-06 .day06-music-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.day-06 .day06-vinyl-stage {
+  position: relative;
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+}
+
+.day-06 .day06-vinyl-svg {
+  display: block;
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5));
+}
+
+.day-06 .day06-vinyl-stage.is-spinning .day06-vinyl-svg {
+  animation: day06VinylSpin 4.2s linear infinite;
+}
+
+@keyframes day06VinylSpin {
+  to { transform: rotate(360deg); }
+}
+
+.day-06 .day06-note {
+  position: absolute;
+  font-size: 14px;
+  color: #ffe6b4;
+  opacity: .55;
+  pointer-events: none;
+  animation: day06NoteFloat 3.4s ease-in-out infinite;
+}
+
+.day-06 .day06-note-1 { top: -8px; right: 2px; color: #f6b8c6; animation-delay: 0s; }
+.day-06 .day06-note-2 { top: 8px; left: -8px; font-size: 13px; animation-delay: 1s; }
+.day-06 .day06-note-3 { bottom: 2px; right: -6px; font-size: 12px; color: #f6b8c6; animation-delay: 1.8s; }
+.day-06 .day06-note-4 { bottom: -4px; left: 2px; font-size: 10px; color: #e25a70; animation-delay: 2.5s; }
+
+.day-06 .day06-vinyl-stage.is-spinning .day06-note {
+  opacity: .95;
+  animation-duration: 2.1s;
+}
+
+@keyframes day06NoteFloat {
+  0%, 100% { transform: translateY(0) rotate(-6deg); opacity: .4; }
+  50% { transform: translateY(-9px) rotate(8deg); opacity: .95; }
+}
+
+.day-06 .day06-song-meta { flex: 1; min-width: 0; }
+
+.day-06 .day06-song-title {
+  margin: 0 0 3px;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: normal;
+  color: #ffe6b4;
+}
+
+.day-06 .day06-song-artist {
+  margin: 0 0 6px;
+  font: 600 13.5px var(--font-ui);
+  color: #f4c6d0;
+}
+
+.day-06 .day06-song-artist span {
+  font-weight: 400;
+  color: #e2cfa9;
+}
+
+.day-06 .day06-song-hint {
+  margin: 0;
+  font: 12.5px/1.4 var(--font-ui);
+  color: #d9cbb0;
+}
+
+.day-06 .day06-music-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-06 .day06-play-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #efce8d;
+  background: linear-gradient(145deg, #a92e40, #691d2d);
+  color: #fff5dc;
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.day-06 .day06-play-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.day-06 .day06-yt-link {
+  display: inline-block;
+  font: 600 13px var(--font-ui);
+  color: #f3c4cf;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.day-06 .day06-yt-link:hover { color: #ffe6b4; }
+
+.day-06 .day06-player-shell {
+  margin-top: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(239, 206, 141, .4);
+  background: #0a1412;
+  animation: fadeSlideIn .35s ease both;
+}
+
+.day-06 .day06-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.day-06 .day06-player-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Hoja de diario de la carta */
+.day-06 .day06-journal {
+  position: relative;
+  margin: 0 auto 22px;
+  padding: 22px 18px 22px;
+  border-radius: 16px;
+  text-align: left;
+  color: #3a2520;
+  background:
+    radial-gradient(circle at top right, rgba(239, 206, 141, .22), transparent 54%),
+    linear-gradient(170deg, #fff9ee 0%, #f8ebd6 56%, #f0dcba 100%);
+  border: 1px solid rgba(206, 152, 126, .55);
+  box-shadow:
+    inset 0 0 28px rgba(168, 118, 92, .16),
+    0 14px 32px rgba(0, 0, 0, .42);
+}
+
+.day-06 .day06-journal::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 10px;
+  border: 1px dashed rgba(168, 96, 108, .3);
+  pointer-events: none;
+}
+
+.day-06 .day06-journal-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #b46c6e;
+  font-size: 13px;
+}
+
+.day-06 .day06-journal-rule {
+  flex: 1;
+  max-width: 78px;
+  border-top: 1px solid rgba(176, 98, 112, .35);
+}
+
+.day-06 .day06-journal-heart {
+  color: #a12c3d;
+  font-size: 15px;
+}
+
+.day-06 .day06-letter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 1.84;
+  color: #3a2520;
+}
+
+.day-06 .day06-letter p {
+  margin: 0 0 17px;
+  font-size: inherit;
+  line-height: 1.84;
+  white-space: normal;
+}
+
+.day-06 .day06-letter p:last-child { margin-bottom: 0; }
+
+.day-06 .day06-letter p.day06-lyric {
+  padding: 10px 14px;
+  border-left: 3px solid #a12c3d;
+  background: rgba(161, 44, 61, .07);
+  border-radius: 0 8px 8px 0;
+  font-weight: 700;
+  color: #7d1f32;
+}
+
+.day-06 .day06-letter p.day06-letter-sign {
+  font-weight: 700;
+  color: #8f2438;
+  font-size: 18.5px;
+}
+
+.day-06 .day06-journal-bottom {
+  margin-top: 14px;
+  text-align: center;
+  color: #b47864;
+  letter-spacing: .26em;
+  font-size: 13px;
+}
+
+/* Cierre */
+.day-06 .day06-closing {
+  margin: 0 auto 18px;
+  padding: 20px 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(46, 22, 34, .82), rgba(14, 34, 29, .92));
+  border: 1px solid rgba(239, 206, 141, .34);
+}
+
+.day-06 .day06-closing-heart-svg {
+  display: block;
+  width: 140px;
+  height: auto;
+  margin: 0 auto 10px;
+}
+
+.day-06 .day06-closing-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartBeatSoft 2s ease-in-out infinite;
+}
+
+.day-06 .day06-closing-quote {
+  margin: 0 auto 14px;
+  max-width: 355px;
+  font: italic 17px/1.58 var(--font-serif);
+  color: #ffe6b4;
+}
+
+.day-06 .day06-continuara {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(239, 206, 141, .32);
+  font: italic 15.5px var(--font-serif);
+  color: #f3c4cf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-06 .day06-intro,
+  .day-06 .day06-story,
+  .day-06 .day06-star,
+  .day-06 .day06-envelope,
+  .day-06 .day06-phone,
+  .day-06 .day06-bubbles,
+  .day-06 .day06-flow,
+  .day-06 .day06-heart-relight,
+  .day-06 .day06-heart-halo,
+  .day-06 .day06-mini-vinyl,
+  .day-06 .day06-scene-note,
+  .day-06 .day06-note,
+  .day-06 .day06-closing-beat,
+  .day-06 .day06-player-shell {
+    animation: none;
+  }
+
+  .day-06 .day06-intro-line {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .day-06 .day06-envelope { opacity: 0; }
+  .day-06 .day06-phone,
+  .day-06 .day06-bubbles { opacity: 1; }
+
+  .day-06 .day06-vinyl-stage.is-spinning .day06-vinyl-svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 380px) {
+  dialog.modal--day-06 { padding: 0; }
+  .day-06.day06-wrap { padding: 20px 12px 8px; }
+  .day-06 .day06-music-top { gap: 12px; }
+  .day-06 .day06-vinyl-stage,
+  .day-06 .day06-vinyl-svg { width: 80px; height: 80px; flex-basis: 80px; }
+  .day-06 .day06-journal { padding: 18px 14px; }
+  .day-06 .day06-letter { font-size: 16px; }
+}

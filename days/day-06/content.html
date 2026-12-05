@@ -1,0 +1,208 @@
+<div class="day-06 day06-wrap">
+  <!-- Introducción animada (<= 4.4s, omitible) -->
+  <div class="day06-intro" data-day06-intro>
+    <div class="day06-badge">🎄 Capítulo IV · 6 de diciembre 🎄</div>
+    <div class="day06-intro-lines">
+      <p class="day06-intro-line">El primer mensaje fue solo el comienzo...</p>
+      <p class="day06-intro-line">Pero todavía tenía algo que decirte.</p>
+      <p class="day06-intro-line">¿Cómo decirle lo que siento a la chica que amo?</p>
+    </div>
+    <button type="button" class="day06-skip-btn" data-day06-skip>Omitir y leer la carta →</button>
+  </div>
+
+  <!-- Historia principal -->
+  <div class="day06-story" data-day06-story hidden>
+    <div class="day06-badge">🎄 Capítulo IV · 6 de diciembre 🎄</div>
+    <h2 class="day06-title">No me doy por vencido</h2>
+
+    <!-- Escena animada simbólica: sobre -> celular -> burbujas -> pausa -> corazón iluminado -> vinilo -->
+    <div class="day06-scene">
+      <svg class="day06-scene-svg" viewBox="0 0 340 198" role="img" aria-label="Ilustración simbólica: un sobre de correo se transforma en un celular con burbujas de conversación que se pausan temporalmente mientras un corazón vuelve a iluminarse junto a un disco de vinilo con notas musicales">
+        <defs>
+          <linearGradient id="day06Sky" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f2822"/>
+            <stop offset="52%" stop-color="#1e3133"/>
+            <stop offset="100%" stop-color="#361c28"/>
+          </linearGradient>
+          <radialGradient id="day06HeartGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff8fa5" stop-opacity=".75"/>
+            <stop offset="58%" stop-color="#ffe1a0" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#ffe1a0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="340" height="198" fill="url(#day06Sky)"/>
+
+        <!-- Estrellas navideñas cálidas -->
+        <g fill="#ffe6b4">
+          <text class="day06-star" x="22" y="24" font-size="9">✦</text>
+          <text class="day06-star" x="114" y="20" font-size="7">✦</text>
+          <text class="day06-star" x="218" y="22" font-size="9">✦</text>
+          <text class="day06-star" x="312" y="26" font-size="8">✦</text>
+        </g>
+
+        <!-- Paso 1 y 2: Sobre de correo que se transforma en celular con burbujas -->
+        <g transform="translate(26, 42)">
+          <!-- Sobre de correo electrónico -->
+          <g class="day06-envelope">
+            <rect x="6" y="30" width="76" height="52" rx="8" fill="#fff3d6" stroke="#efce8d" stroke-width="1.8"/>
+            <path d="M8 33 L44 60 L80 33" fill="none" stroke="#a12c3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="44" cy="56" r="6" fill="#a12c3d"/>
+            <text x="44" y="59" text-anchor="middle" font-size="7" fill="#fff4db">♡</text>
+          </g>
+
+          <!-- Celular con burbujas simbólicas que aparecen y pausan temporalmente -->
+          <g class="day06-phone">
+            <rect x="14" y="8" width="60" height="104" rx="11" fill="#132924" stroke="#efce8d" stroke-width="1.8"/>
+            <rect x="20" y="19" width="48" height="78" rx="5" fill="#1e4239"/>
+            <rect x="35" y="13" width="18" height="2.4" rx="1.2" fill="#e8c88e" opacity=".75"/>
+            <circle cx="44" cy="104" r="2.4" fill="#e8c88e" opacity=".75"/>
+            <!-- Burbujas abstractas (sin texto inventado) -->
+            <g class="day06-bubbles">
+              <rect class="day06-b1" x="24" y="28" width="26" height="10" rx="5" fill="#ffe6b4" opacity=".9"/>
+              <rect class="day06-b2" x="38" y="43" width="26" height="10" rx="5" fill="#f5b0be" opacity=".92"/>
+              <rect class="day06-b3" x="24" y="58" width="22" height="10" rx="5" fill="#ffe6b4" opacity=".88"/>
+              <rect class="day06-b4" x="40" y="73" width="24" height="10" rx="5" fill="#f5b0be" opacity=".9"/>
+            </g>
+          </g>
+          <text x="44" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" letter-spacing=".9" fill="#e8d2ae">CORREO Y CHAT</text>
+        </g>
+
+        <!-- Flecha punteada hacia el corazón -->
+        <path class="day06-flow" d="M116 98 L142 98" fill="none" stroke="#efce8d" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+        <!-- Centro: Corazón que late, se pausa y vuelve a iluminarse -->
+        <g transform="translate(172, 96)">
+          <circle class="day06-heart-halo" cx="0" cy="0" r="34" fill="url(#day06HeartGlow)"/>
+          <path class="day06-heart-relight" d="M0 19 C0 19 -20 6.5 -20 -6.2 C-20 -12.8 -14.8 -17.6 -8.8 -17.6 C-4.8 -17.6 -1.7 -15.4 0 -12.3 C1.7 -15.4 4.8 -17.6 8.8 -17.6 C14.8 -17.6 20 -12.8 20 -6.2 C20 6.5 0 19 0 19 Z" fill="#cf374f" stroke="#ffe6b4" stroke-width="1.8"/>
+          <text x="0" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" letter-spacing=".9" fill="#f4c4cf">VOLVER A INTENTAR</text>
+        </g>
+
+        <!-- Flecha punteada hacia el vinilo -->
+        <path class="day06-flow" d="M202 98 L228 98" fill="none" stroke="#efce8d" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+        <!-- Derecha: Disco de vinilo con notas musicales -->
+        <g transform="translate(274, 96)">
+          <g class="day06-mini-vinyl">
+            <circle cx="0" cy="0" r="32" fill="#171316" stroke="#efce8d" stroke-width="1.6"/>
+            <circle cx="0" cy="0" r="24" fill="none" stroke="rgba(255,244,219,.14)" stroke-width="1"/>
+            <circle cx="0" cy="0" r="17" fill="none" stroke="rgba(255,244,219,.14)" stroke-width="1"/>
+            <circle cx="0" cy="0" r="11" fill="#9a283b" stroke="#efce8d" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="2.6" fill="#132924" stroke="#efce8d" stroke-width=".9"/>
+          </g>
+          <text class="day06-scene-note" x="-28" y="-26" font-size="13" fill="#ffe6b4">♪</text>
+          <text class="day06-scene-note day06-scene-note-2" x="22" y="-28" font-size="14" fill="#f5b0be">♫</text>
+          <text class="day06-scene-note day06-scene-note-3" x="26" y="26" font-size="11" fill="#ffe6b4">♡</text>
+          <text x="0" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" letter-spacing=".9" fill="#e8d2ae">NUESTRA CANCIÓN</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Dedicatoria musical: No me doy por vencido - Luis Fonsi -->
+    <section class="day06-music-card" aria-label="Dedicatoria musical: No me doy por vencido de Luis Fonsi">
+      <div class="day06-music-eyebrow">♪ Aquella canción que un día te canté ♪</div>
+
+      <div class="day06-music-top">
+        <div class="day06-vinyl-stage" data-day06-vinyl aria-hidden="true">
+          <span class="day06-note day06-note-1">♪</span>
+          <span class="day06-note day06-note-2">♫</span>
+          <span class="day06-note day06-note-3">♡</span>
+          <span class="day06-note day06-note-4">❤</span>
+          <svg class="day06-vinyl-svg" viewBox="0 0 110 110">
+            <defs>
+              <radialGradient id="day06VinylGrad" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#363034"/>
+                <stop offset="55%" stop-color="#171316"/>
+                <stop offset="100%" stop-color="#0b090a"/>
+              </radialGradient>
+            </defs>
+            <circle cx="55" cy="55" r="52" fill="url(#day06VinylGrad)" stroke="#efce8d" stroke-width="1.6"/>
+            <circle cx="55" cy="55" r="44" fill="none" stroke="rgba(255,244,219,.1)" stroke-width="1"/>
+            <circle cx="55" cy="55" r="36" fill="none" stroke="rgba(255,244,219,.12)" stroke-width="1"/>
+            <circle cx="55" cy="55" r="28" fill="none" stroke="rgba(255,244,219,.1)" stroke-width="1"/>
+            <path d="M18 38 A42 42 0 0 1 42 16" fill="none" stroke="rgba(255,230,180,.24)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="55" r="21" fill="#9a283b" stroke="#efce8d" stroke-width="1.4"/>
+            <text x="55" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="6.4" font-weight="700" fill="#fff4db">NO ME DOY</text>
+            <text x="55" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="5.8" letter-spacing=".5" fill="#f7cfd7">LUIS FONSI</text>
+            <circle cx="55" cy="55" r="3.4" fill="#122722" stroke="#efce8d" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <div class="day06-song-meta">
+          <h3 class="day06-song-title">No me doy por vencido</h3>
+          <p class="day06-song-artist">Luis Fonsi · <span>Palabras del silencio (2008)</span></p>
+          <p class="day06-song-hint" data-day06-player-status>Presiona el botón para escucharla mientras lees.</p>
+        </div>
+      </div>
+
+      <div class="day06-music-actions">
+        <button type="button" class="day06-play-btn" data-day06-play-btn>
+          ▶ Volvamos a escucharla, mi amor
+        </button>
+        <a
+          class="day06-yt-link"
+          href="https://www.youtube.com/watch?v=8hRGBcr_gJc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Escuchar en YouTube ↗</a>
+      </div>
+
+      <div class="day06-player-shell" data-day06-player-shell hidden>
+        <div class="day06-player-frame" data-day06-player-frame></div>
+      </div>
+    </section>
+
+    <!-- Carta literal completa -->
+    <article class="day06-journal">
+      <div class="day06-journal-top" aria-hidden="true">
+        <span>✦</span>
+        <span class="day06-journal-rule"></span>
+        <span class="day06-journal-heart">♡</span>
+        <span class="day06-journal-rule"></span>
+        <span>✦</span>
+      </div>
+
+      <div class="day06-letter">
+        <p>Una vez que logré hablar contigo por correo y WhatsApp, surgió otro reto: ¿cómo te iba a decir todo lo que siento por ti?</p>
+        <p>Lo bueno era que ya nos conocíamos desde hacía mucho tiempo y podía hablar contigo tranquilamente. Por lo regular soy muy tímido, y ¿cómo no iba a serlo si estaba conversando con la chica que amo?</p>
+        <p>Surgieron los intentos de salir y, si bien al principio no se dieron, seguí intentando. No quería dejarlo.</p>
+        <p>Aún recuerdo aquella vez en la que casi echo todo a perder pidiendo que dejáramos de hablar un rato.</p>
+        <p>¿Sabes? No me fue bien durante ese tiempo. Me echaba la culpa por no haberlo intentado un poquito más o por no haber esperado un poco más.</p>
+        <p>Debía buscar alguna excusa para volver a hablarte y pedirte perdón.</p>
+        <p>Y bueno, un día surgió, cuando volví a verte, pero tú no me viste. Claro que no era la gran excusa, pero yo quería volver a hablar contigo, jjjj.</p>
+        <p>Desde entonces me prometí que quería dar lo mejor de mí e intentar enamorarte. Pero no sabía cómo hacerlo, nunca había hecho algo así.</p>
+        <p>Y bien, tú sabes cómo lo intenté de una y otra manera.</p>
+        <p>Y aquella canción que te dediqué y te canté lo dice:</p>
+        <p class="day06-lyric">«No me doy por vencido, yo quiero un mundo contigo».</p>
+        <p>¿Y qué pasó después?</p>
+        <p class="day06-letter-sign">Pues dejémoslo para mañana, mi amor. &lt;3</p>
+      </div>
+
+      <div class="day06-journal-bottom" aria-hidden="true">♪ ♡ ✦ ♡ ♪</div>
+    </article>
+
+    <!-- Cierre: corazón iluminado con K y J + frase + Continuará... -->
+    <section class="day06-closing">
+      <svg class="day06-closing-heart-svg" viewBox="0 0 150 116" role="img" aria-label="Corazón iluminado con las iniciales K y J">
+        <defs>
+          <radialGradient id="day06CloseAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff8ca3" stop-opacity=".75"/>
+            <stop offset="55%" stop-color="#ffe09e" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#ffe09e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="75" cy="58" r="54" fill="url(#day06CloseAura)"/>
+        <g class="day06-closing-beat">
+          <path d="M75 96 C75 96 31 69 31 41.5 C31 27.5 41.8 17.5 54.4 17.5 C62.5 17.5 69.4 21.8 75 28.6 C80.6 21.8 87.5 17.5 95.6 17.5 C108.2 17.5 119 27.5 119 41.5 C119 69 75 96 75 96 Z" fill="#c7324b" stroke="#ffe6b4" stroke-width="2.4"/>
+          <text x="75" y="59" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" letter-spacing="2" fill="#fff6e0">K &amp; J</text>
+        </g>
+        <text class="day06-star" x="18" y="34" font-size="11" fill="#ffe6b4">✦</text>
+        <text class="day06-star" x="124" y="38" font-size="10" fill="#f5b0be">✦</text>
+        <text class="day06-star" x="122" y="92" font-size="9" fill="#ffe6b4">✦</text>
+      </svg>
+
+      <p class="day06-closing-quote">"De aquel muchacho tímido que no sabía cómo decirte lo que sentía, al hombre que hoy tiene la dicha de llamarte mi amor."</p>
+      <p class="day06-continuara">Continuará...</p>
+    </section>
+  </div>
+</div>
