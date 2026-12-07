@@ -57,6 +57,14 @@ export const SURPRISES = {
     html: 'days/day-06/content.html',
     css: 'days/day-06/style.css',
     script: 'days/day-06/script.js'
+  },
+  7: {
+    id: 'day-07',
+    title: 'Cuando el amor venció al miedo',
+    theme: 'modal--day-07',
+    html: 'days/day-07/content.html',
+    css: 'days/day-07/style.css',
+    script: 'days/day-07/script.js'
   }
 };
 

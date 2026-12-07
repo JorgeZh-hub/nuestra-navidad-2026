@@ -1,0 +1,539 @@
+/* ==========================================================================
+   DAY-07/STYLE.CSS — Estilos aislados para el Día 7: Parque El Paraíso
+   Paleta: verde naturaleza, dorado cálido, rosa suave y crema
+   ========================================================================== */
+
+dialog.modal--day-07 {
+  width: min(94vw, 500px);
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding: 0;
+  border: 1.5px solid #e6c08a;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top, rgba(62, 46, 52, .96), rgba(22, 52, 42, .99) 52%, rgba(12, 32, 26, .99));
+  color: #fff6e6;
+  box-shadow: 0 26px 85px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 232, 206, .24);
+  -webkit-overflow-scrolling: touch;
+}
+
+dialog.modal--day-07 #close {
+  margin: 4px 0 26px;
+  padding: 12px 28px;
+  border: 1.5px solid #efce8d;
+  background: linear-gradient(145deg, #a12c3d, #641d2c);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+
+.day-07.day07-wrap { padding: 24px 16px 10px; }
+
+/* Introducción progresiva (<= 4.6s) */
+.day-07 .day07-intro {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 10px 8px;
+  animation: fadeSlideIn .45s ease both;
+}
+
+.day-07 .day07-badge {
+  display: inline-block;
+  font: 600 11px var(--font-ui);
+  letter-spacing: .21em;
+  text-transform: uppercase;
+  color: #f4c6cf;
+}
+
+.day-07 .day07-intro-heart-wrap {
+  width: 62px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+}
+
+.day-07 .day07-intro-heart-svg {
+  width: 54px;
+  height: 48px;
+  overflow: visible;
+}
+
+.day-07 .day07-nervous-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day07NervousBeat 4.2s ease-in-out forwards;
+}
+
+@keyframes day07NervousBeat {
+  0%, 10%, 22%, 34% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(245, 181, 196, .35)); }
+  5%, 16%, 28% { transform: scale(1.1); }
+  55% { transform: scale(.96); }
+  78% { transform: scale(1.16); filter: drop-shadow(0 0 18px rgba(255, 224, 160, .85)); }
+  100% { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(255, 224, 160, .75)); }
+}
+
+.day-07 .day07-intro-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 4px 0 8px;
+  max-width: 340px;
+}
+
+.day-07 .day07-intro-line,
+.day-07 .day07-intro-place {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: day07IntroReveal .75s ease forwards;
+}
+
+.day-07 .day07-intro-line {
+  font: italic clamp(18px, 4.9vw, 21.5px)/1.38 var(--font-serif);
+  color: #fff6e6;
+}
+
+.day-07 .day07-intro-line:nth-child(1) { animation-delay: .1s; color: #f0d096; }
+.day-07 .day07-intro-line:nth-child(2) { animation-delay: 1.05s; color: #f7d2db; }
+.day-07 .day07-intro-line:nth-child(3) { animation-delay: 2.05s; color: #ffe6b4; }
+
+.day-07 .day07-intro-place {
+  animation-delay: 2.95s;
+  margin-top: 4px;
+  font: 700 15px/1.3 var(--font-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #ffe6b4;
+  text-shadow: 0 2px 14px rgba(255, 224, 160, .45);
+}
+
+@keyframes day07IntroReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-07 .day07-skip-btn {
+  margin-top: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 198, 207, .5);
+  background: rgba(255, 246, 230, .08);
+  color: #ffe6b4;
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.day-07 .day07-skip-btn:hover {
+  background: rgba(244, 198, 207, .18);
+  border-color: #ffe6b4;
+}
+
+/* Historia principal */
+.day-07 .day07-story { animation: fadeSlideIn .55s ease both; }
+
+.day-07 .day07-title {
+  font-size: clamp(23px, 6.2vw, 29px);
+  font-weight: normal;
+  line-height: 1.28;
+  color: #ffe6b4;
+  margin: 10px 0 18px;
+}
+
+/* Escena ilustrada del parque */
+.day-07 .day07-scene {
+  margin: 0 auto 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(239, 206, 141, .48);
+  background: #14322a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .45);
+}
+
+.day-07 .day07-scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-07 .day07-star { animation: day07Twinkle 2.6s ease-in-out infinite alternate; }
+.day-07 .day07-star:nth-child(even) { animation-delay: 1s; }
+
+@keyframes day07Twinkle {
+  0% { opacity: .35; }
+  100% { opacity: 1; }
+}
+
+.day-07 .day07-path {
+  stroke-dasharray: 6 6;
+  animation: day07PathFlow 2.8s linear infinite;
+}
+
+@keyframes day07PathFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+.day-07 .day07-leaf { animation: day07LeafDrift 5.4s ease-in-out infinite; }
+.day-07 .day07-leaf-2 { animation-delay: 1.3s; }
+.day-07 .day07-leaf-3 { animation-delay: 2.5s; }
+.day-07 .day07-leaf-4 { animation-delay: 3.6s; }
+
+@keyframes day07LeafDrift {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: .25; }
+  25% { opacity: .92; }
+  75% { opacity: .82; }
+  100% { transform: translate(16px, 46px) rotate(35deg); opacity: 0; }
+}
+
+.day-07 .day07-side-heart-l { animation: day07FloatGentle 3.6s ease-in-out infinite; }
+.day-07 .day07-side-heart-r { animation: day07FloatGentle 3.6s ease-in-out .6s infinite; }
+
+@keyframes day07FloatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+
+.day-07 .day07-center-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day07CenterGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes day07CenterGlow {
+  0%, 100% { transform: scale(.96); filter: drop-shadow(0 0 4px rgba(255, 224, 160, .4)); }
+  22% { transform: scale(1.12); filter: drop-shadow(0 0 12px rgba(255, 198, 208, .9)); }
+  40% { transform: scale(1); }
+  62% { transform: scale(1.15); filter: drop-shadow(0 0 14px rgba(255, 224, 160, .95)); }
+}
+
+/* Carta principal con detalles botánicos */
+.day-07 .day07-card {
+  position: relative;
+  margin: 0 auto 22px;
+  padding: 22px 18px 22px;
+  border-radius: 16px;
+  text-align: left;
+  color: #362820;
+  background:
+    radial-gradient(circle at top right, rgba(245, 181, 196, .22), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(142, 186, 152, .16), transparent 50%),
+    linear-gradient(172deg, #fffaf1 0%, #f9eedb 58%, #f2e1c3 100%);
+  border: 1px solid rgba(196, 164, 122, .58);
+  box-shadow:
+    inset 0 0 26px rgba(152, 124, 86, .15),
+    0 14px 30px rgba(0, 0, 0, .4);
+}
+
+.day-07 .day07-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 10px;
+  border: 1px dashed rgba(122, 154, 126, .36);
+  pointer-events: none;
+}
+
+.day-07 .day07-botanical-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.day-07 .day07-letter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 1.84;
+  color: #362820;
+}
+
+.day-07 .day07-letter p {
+  margin: 0 0 17px;
+  font-size: inherit;
+  line-height: 1.84;
+  white-space: normal;
+}
+
+.day-07 .day07-letter p:last-child { margin-bottom: 0; }
+
+.day-07 .day07-letter p.day07-letter-closing {
+  font-weight: 700;
+  color: #8f263c;
+  font-size: 18px;
+}
+
+.day-07 .day07-botanical-footer {
+  margin-top: 14px;
+  text-align: center;
+  color: #9e6b72;
+  letter-spacing: .24em;
+  font-size: 13px;
+}
+
+/* Sobre semanal interactivo */
+.day-07 .day07-weekly-section {
+  margin: 0 auto 20px;
+}
+
+.day-07 .day07-envelope-box {
+  padding: 20px 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(44, 34, 42, .88), rgba(20, 48, 39, .94));
+  border: 1.5px dashed rgba(239, 206, 141, .48);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .38);
+}
+
+.day-07 .day07-envelope-eyebrow {
+  margin: 0 0 4px;
+  font: 700 18px/1.35 var(--font-serif);
+  color: #ffe6b4;
+}
+
+.day-07 .day07-envelope-sub {
+  margin: 0 0 12px;
+  font: 14.5px/1.5 var(--font-ui);
+  color: #f4ccd5;
+}
+
+.day-07 .day07-envelope-visual {
+  display: block;
+  margin: 0 auto 14px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.day-07 .day07-envelope-svg {
+  display: block;
+  width: 156px;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .35));
+  animation: day07FloatGentle 3.2s ease-in-out infinite;
+}
+
+.day-07 .day07-envelope-flap {
+  transform-origin: 90px 28px;
+  transition: transform .55s ease;
+}
+
+.day-07 .day07-envelope-box.is-opening .day07-envelope-flap {
+  transform: rotateX(160deg);
+}
+
+.day-07 .day07-wax-seal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartBeatSoft 2.4s ease-in-out infinite;
+}
+
+.day-07 .day07-open-envelope-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #efce8d;
+  background: linear-gradient(145deg, #c2556c, #87263c);
+  color: #fff8eb;
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.day-07 .day07-open-envelope-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.day-07 .day07-weekly-card {
+  position: relative;
+  margin-top: 14px;
+  padding: 20px 18px;
+  border-radius: 16px;
+  text-align: left;
+  color: #3a2620;
+  background:
+    radial-gradient(circle at top left, rgba(245, 181, 196, .28), transparent 55%),
+    linear-gradient(170deg, #fffdf7 0%, #faeedb 100%);
+  border: 1.5px solid #e7b89c;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .4);
+  animation: day07CardOpen .55s ease both;
+}
+
+@keyframes day07CardOpen {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day-07 .day07-weekly-pill {
+  text-align: center;
+  font: 700 11.5px var(--font-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #a12c3d;
+  margin-bottom: 14px;
+}
+
+.day-07 .day07-weekly-letter {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 1.84;
+}
+
+.day-07 .day07-weekly-letter p {
+  margin: 0 0 15px;
+  font-size: inherit;
+  line-height: 1.84;
+  white-space: normal;
+}
+
+.day-07 .day07-weekly-letter p:last-child { margin-bottom: 0; }
+
+.day-07 .day07-weekly-sign {
+  font-weight: 700;
+  color: #8f2438;
+  font-size: 18.5px;
+}
+
+/* Besitos y abracitos interactivos */
+.day-07 .day07-affection-section {
+  margin: 0 auto 18px;
+  padding: 18px 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(28, 62, 50, .82), rgba(16, 38, 31, .92));
+  border: 1px solid rgba(239, 206, 141, .35);
+}
+
+.day-07 .day07-affection-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.day-07 .day07-affection-btn {
+  min-height: 48px;
+  padding: 11px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #efce8d;
+  color: #fff8eb;
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+  transition: transform .16s ease, filter .16s ease;
+}
+
+.day-07 .day07-kiss-btn {
+  background: linear-gradient(145deg, #c64b68, #8c233c);
+}
+
+.day-07 .day07-hug-btn {
+  background: linear-gradient(145deg, #2d6a53, #1a4536);
+}
+
+.day-07 .day07-affection-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.day-07 .day07-affection-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 246, 230, .1);
+  border: 1px solid rgba(245, 181, 196, .45);
+  font: italic 16px/1.5 var(--font-serif);
+  color: #ffe6b4;
+  animation: day07CardOpen .35s ease both;
+}
+
+.day-07 .day07-final-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(239, 206, 141, .34);
+}
+
+.day-07 .day07-week-wish {
+  margin: 0 0 6px;
+  font: italic 17px/1.5 var(--font-serif);
+  color: #fff4db;
+}
+
+.day-07 .day07-week-dates {
+  margin: 0 0 8px;
+  font: 600 12.5px var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #e8c88e;
+}
+
+.day-07 .day07-week-love {
+  margin: 0;
+  font: 700 19px var(--font-hand);
+  color: #ffd9e2;
+}
+
+/* Partículas flotantes de besitos / abracitos */
+.day-07 .day07-burst-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.day-07 .day07-particle {
+  position: fixed;
+  bottom: -24px;
+  animation: day07ParticleRise var(--dur, 3s) ease-out forwards;
+}
+
+@keyframes day07ParticleRise {
+  0% { transform: translate(0, 0) scale(.65) rotate(0deg); opacity: 0; }
+  15% { opacity: .95; }
+  80% { opacity: .82; }
+  100% { transform: translate(var(--sway, 0px), -104vh) scale(1.2) rotate(var(--rot, 15deg)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-07 .day07-intro,
+  .day-07 .day07-story,
+  .day-07 .day07-nervous-heart,
+  .day-07 .day07-star,
+  .day-07 .day07-path,
+  .day-07 .day07-leaf,
+  .day-07 .day07-side-heart-l,
+  .day-07 .day07-side-heart-r,
+  .day-07 .day07-center-heart,
+  .day-07 .day07-envelope-svg,
+  .day-07 .day07-wax-seal,
+  .day-07 .day07-weekly-card,
+  .day-07 .day07-affection-feedback {
+    animation: none;
+  }
+
+  .day-07 .day07-intro-line,
+  .day-07 .day07-intro-place {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .day-07 .day07-burst-overlay { display: none; }
+}
+
+@media (max-width: 380px) {
+  dialog.modal--day-07 { padding: 0; }
+  .day-07.day07-wrap { padding: 20px 12px 8px; }
+  .day-07 .day07-card,
+  .day-07 .day07-weekly-card { padding: 18px 14px; }
+  .day-07 .day07-letter,
+  .day-07 .day07-weekly-letter { font-size: 16px; }
+  .day-07 .day07-affection-actions { grid-template-columns: 1fr; }
+}
