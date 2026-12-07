@@ -1,0 +1,223 @@
+<div class="day-07 day07-wrap">
+  <!-- Introducción animada (<= 4.6s, omitible) -->
+  <div class="day07-intro" data-day07-intro>
+    <div class="day07-badge">🎄 Capítulo V · 7 de diciembre 🎄</div>
+
+    <div class="day07-intro-heart-wrap" aria-hidden="true">
+      <svg class="day07-intro-heart-svg" viewBox="0 0 64 56" fill="none">
+        <path class="day07-nervous-heart" d="M32 50 C32 50 8 35.4 8 19.2 C8 11.4 14.2 5.6 21.4 5.6 C26.1 5.6 29.8 8.1 32 11.8 C34.2 8.1 37.9 5.6 42.6 5.6 C49.8 5.6 56 11.4 56 19.2 C56 35.4 32 50 32 50 Z" fill="#c93b55" stroke="#ffe6b4" stroke-width="2.2"/>
+      </svg>
+    </div>
+
+    <div class="day07-intro-lines">
+      <p class="day07-intro-line">Había algo que quería decirte...</p>
+      <p class="day07-intro-line">Pero tenía miedo de perder nuestra amistad.</p>
+      <p class="day07-intro-line">Hasta que un día me atreví.</p>
+      <p class="day07-intro-place">✦ Parque El Paraíso ✦</p>
+    </div>
+
+    <button type="button" class="day07-skip-btn" data-day07-skip>Omitir y leer la carta →</button>
+  </div>
+
+  <!-- Historia principal -->
+  <div class="day07-story" data-day07-story hidden>
+    <div class="day07-badge">🎄 Capítulo V · 7 de diciembre 🎄</div>
+    <h2 class="day07-title">Cuando el amor venció al miedo</h2>
+
+    <!-- Escena ilustrada del Parque El Paraíso al atardecer -->
+    <div class="day07-scene">
+      <svg class="day07-scene-svg" viewBox="0 0 340 228" role="img" aria-label="Ilustración romántica del parque El Paraíso al atardecer con árboles, hojas animadas, faroles cálidos, una banca, dos caminos que se unen y los corazones de K y J">
+        <defs>
+          <linearGradient id="day07Sunset" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#14322a"/>
+            <stop offset="46%" stop-color="#2e4a3d"/>
+            <stop offset="78%" stop-color="#6b4b50"/>
+            <stop offset="100%" stop-color="#9e6d5c"/>
+          </linearGradient>
+          <radialGradient id="day07Lamp" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe5a3" stop-opacity=".75"/>
+            <stop offset="100%" stop-color="#ffe5a3" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="day07HeartGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff9ab0" stop-opacity=".75"/>
+            <stop offset="60%" stop-color="#ffe19e" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#ffe19e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Cielo de atardecer cálido -->
+        <rect width="340" height="156" fill="url(#day07Sunset)"/>
+        <circle cx="170" cy="126" r="32" fill="#ffe0a6" opacity=".25"/>
+        <g fill="#ffe6b4">
+          <text class="day07-star" x="24" y="24" font-size="8">✦</text>
+          <text class="day07-star" x="114" y="18" font-size="7">✦</text>
+          <text class="day07-star" x="234" y="22" font-size="8">✦</text>
+          <text class="day07-star" x="312" y="26" font-size="9">✦</text>
+        </g>
+
+        <!-- Colinas suaves de parque -->
+        <path d="M0 140 Q90 116 175 134 T340 130 L340 175 L0 175 Z" fill="#1d4435"/>
+        <path d="M0 152 Q110 138 220 150 T340 146 L340 228 L0 228 Z" fill="#16362a"/>
+
+        <!-- Sendero iluminado y dos caminos que se unen -->
+        <path d="M120 228 Q152 184 170 160 Q188 184 220 228 Z" fill="#3a4a3f" opacity=".75"/>
+        <path class="day07-path" d="M22 216 C82 206 124 186 170 162" fill="none" stroke="#f6b6c5" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="day07-path" d="M318 216 C258 206 216 186 170 162" fill="none" stroke="#ffe19e" stroke-width="2.2" stroke-linecap="round"/>
+
+        <!-- Árboles del parque (con toque navideño discreto) -->
+        <g>
+          <!-- Árbol izquierdo -->
+          <rect x="38" y="96" width="10" height="58" rx="3" fill="#4f3322"/>
+          <circle cx="43" cy="76" r="30" fill="#235440"/>
+          <circle cx="24" cy="88" r="20" fill="#2c664e"/>
+          <circle cx="62" cy="88" r="20" fill="#1e4937"/>
+          <circle cx="34" cy="72" r="1.8" fill="#ffe6b4"/>
+          <circle cx="54" cy="84" r="1.6" fill="#f5b5c4"/>
+
+          <!-- Árbol derecho -->
+          <rect x="292" y="96" width="10" height="58" rx="3" fill="#4f3322"/>
+          <circle cx="297" cy="76" r="30" fill="#235440"/>
+          <circle cx="278" cy="88" r="20" fill="#1e4937"/>
+          <circle cx="316" cy="88" r="20" fill="#2c664e"/>
+          <circle cx="288" cy="74" r="1.8" fill="#ffe6b4"/>
+          <circle cx="308" cy="86" r="1.6" fill="#f5b5c4"/>
+        </g>
+
+        <!-- Pequeñas hojas animadas flotando -->
+        <g fill="#f3b7c4" opacity=".88">
+          <ellipse class="day07-leaf day07-leaf-1" cx="78" cy="64" rx="4.5" ry="2.2" transform="rotate(-24 78 64)"/>
+          <ellipse class="day07-leaf day07-leaf-2" cx="262" cy="60" rx="4.5" ry="2.2" transform="rotate(28 262 60)" fill="#a8d8b2"/>
+          <ellipse class="day07-leaf day07-leaf-3" cx="122" cy="82" rx="3.8" ry="2" transform="rotate(18 122 82)" fill="#ffe0a3"/>
+          <ellipse class="day07-leaf day07-leaf-4" cx="222" cy="78" rx="4" ry="2" transform="rotate(-20 222 78)"/>
+        </g>
+
+        <!-- Faroles iluminando el sendero -->
+        <g>
+          <line x1="98" y1="158" x2="98" y2="108" stroke="#d9b778" stroke-width="2.2"/>
+          <circle cx="98" cy="105" r="20" fill="url(#day07Lamp)"/>
+          <rect x="94" y="100" width="8" height="10" rx="2" fill="#fff2c8" stroke="#d9b778" stroke-width="1"/>
+
+          <line x1="242" y1="158" x2="242" y2="108" stroke="#d9b778" stroke-width="2.2"/>
+          <circle cx="242" cy="105" r="20" fill="url(#day07Lamp)"/>
+          <rect x="238" y="100" width="8" height="10" rx="2" fill="#fff2c8" stroke="#d9b778" stroke-width="1"/>
+        </g>
+
+        <!-- Banca de parque en el centro -->
+        <g transform="translate(128, 134)">
+          <rect x="6" y="4" width="72" height="7" rx="2" fill="#8b5936" stroke="#e4c287" stroke-width=".9"/>
+          <rect x="6" y="14" width="72" height="7" rx="2" fill="#7a4c2d" stroke="#e4c287" stroke-width=".9"/>
+          <rect x="2" y="24" width="80" height="6" rx="2" fill="#6b4024" stroke="#e4c287" stroke-width=".9"/>
+          <line x1="12" y1="24" x2="12" y2="39" stroke="#2c2420" stroke-width="3" stroke-linecap="round"/>
+          <line x1="72" y1="24" x2="72" y2="39" stroke="#2c2420" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Dos corazones con K y J + corazón central que late y se ilumina -->
+        <g>
+          <circle cx="170" cy="86" r="28" fill="url(#day07HeartGlow)"/>
+          <!-- Corazón K -->
+          <g class="day07-side-heart-l">
+            <path d="M134 102 C134 102 118 92 118 82 C118 76.8 122 73 126.8 73 C129.8 73 132.4 74.6 134 77.2 C135.6 74.6 138.2 73 141.2 73 C146 73 150 76.8 150 82 C150 92 134 102 134 102 Z" fill="#b4324a" stroke="#ffe6b4" stroke-width="1.4"/>
+            <text x="134" y="89.5" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#fff6e0">K</text>
+          </g>
+          <!-- Corazón J -->
+          <g class="day07-side-heart-r">
+            <path d="M206 102 C206 102 190 92 190 82 C190 76.8 194 73 198.8 73 C201.8 73 204.4 74.6 206 77.2 C207.6 74.6 210.2 73 213.2 73 C218 73 222 76.8 222 82 C222 92 206 102 206 102 Z" fill="#b4324a" stroke="#ffe6b4" stroke-width="1.4"/>
+            <text x="206" y="89.5" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#fff6e0">J</text>
+          </g>
+          <!-- Corazón central iluminándose -->
+          <path class="day07-center-heart" d="M170 98 C170 98 158 90.4 158 82.8 C158 78.8 161.1 76 164.6 76 C166.9 76 168.9 77.3 170 79.3 C171.1 77.3 173.1 76 175.4 76 C178.9 76 182 78.8 182 82.8 C182 90.4 170 98 170 98 Z" fill="#e85872" stroke="#fff4db" stroke-width="1.5"/>
+        </g>
+
+        <!-- Etiqueta del lugar -->
+        <rect x="100" y="198" width="140" height="20" rx="10" fill="rgba(14,34,27,.82)" stroke="rgba(239,206,141,.5)" stroke-width="1"/>
+        <text x="170" y="211.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" letter-spacing="1.6" fill="#ffe6b4">PARQUE EL PARAÍSO</text>
+      </svg>
+    </div>
+
+    <!-- Carta principal con detalles de naturaleza, hojas, flores y corazones dibujados a mano -->
+    <article class="day07-card">
+      <div class="day07-botanical-header" aria-hidden="true">
+        <svg width="210" height="24" viewBox="0 0 210 24" fill="none">
+          <path d="M14 14 Q42 8 78 14" stroke="#537d61" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36 11 C38 5 45 5 47 10 C42 12 38 12 36 11 Z" fill="#7aa682"/>
+          <path d="M56 14 C58 19 64 19 67 14 C62 12 58 12 56 14 Z" fill="#f0a8b8"/>
+          <path d="M105 20 C105 20 96 14.4 96 8.4 C96 5.5 98.3 3.4 101 3.4 C102.7 3.4 104.2 4.4 105 5.8 C105.8 4.4 107.3 3.4 109 3.4 C111.7 3.4 114 5.5 114 8.4 C114 14.4 105 20 105 20 Z" stroke="#a63249" stroke-width="1.7" fill="rgba(218,86,112,.18)"/>
+          <path d="M196 14 Q168 8 132 14" stroke="#537d61" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M174 11 C172 5 165 5 163 10 C168 12 172 12 174 11 Z" fill="#7aa682"/>
+          <path d="M154 14 C152 19 146 19 143 14 C148 12 152 12 154 14 Z" fill="#f0a8b8"/>
+        </svg>
+      </div>
+
+      <div class="day07-letter">
+        <p>Hoy inicia una nueva semana, mi amor.</p>
+        <p>Bueno, pues continuando con lo que dejamos pendiente...</p>
+        <p>Desde aquel día me prometí que daría lo mejor de mí para intentar enamorarte. Y claro, hubo épocas en las que casi desistí, pero algo dentro de mí hacía que lo intentara una vez más.</p>
+        <p>Y todo lo que vivimos nos ayudó a construir confianza desde la amistad.</p>
+        <p>Aquel día en el parque El Paraíso logré decirte lo que siento por ti, entre nervios y miedo a tu respuesta. Siempre tuve miedo de echar a perder nuestra amistad.</p>
+        <p>Aunque ya me adelantaba diciéndote que me gustas, que te quiero y que ya no quería que fuéramos amigos, sino novios, jjjjj. Pero detrás de aquella pantalla sentía mucho miedo.</p>
+        <p>¿Y cómo no iba a estar nervioso? Si eras la chica que amaba, pero, a la vez, frente a quien más nervioso me ponía al intentar expresar lo que sentía.</p>
+        <p>Pero al final me alegra cómo terminaron todos esos miedos.</p>
+        <p class="day07-letter-closing">Hoy, todos los días despierto feliz al saber que tengo a la novia más linda del mundo.</p>
+      </div>
+
+      <div class="day07-botanical-footer" aria-hidden="true">🌿 ✿ ♡ ✿ 🌿</div>
+    </article>
+
+    <!-- Mensajito semanal interactivo (sobre animado con sello de corazón) -->
+    <section class="day07-weekly-section" aria-label="Mensajito semanal interactivo">
+      <div class="day07-envelope-box" data-day07-envelope-box>
+        <p class="day07-envelope-eyebrow">¡Un momentito, mi amor!</p>
+        <p class="day07-envelope-sub">También tengo tu mensajito semanal, jjjjj.</p>
+
+        <button type="button" class="day07-envelope-visual" data-day07-envelope-trigger aria-label="Abrir sobre del mensajito semanal">
+          <svg class="day07-envelope-svg" viewBox="0 0 180 122" fill="none">
+            <rect x="10" y="24" width="160" height="88" rx="12" fill="#fbf0d9" stroke="#e4bf7c" stroke-width="2"/>
+            <path d="M12 108 L76 64 M168 108 L104 64" stroke="#dfbe8a" stroke-width="1.5"/>
+            <path class="day07-envelope-flap" d="M12 28 L90 78 L168 28" fill="#f3dfc0" stroke="#e4bf7c" stroke-width="2" stroke-linejoin="round"/>
+            <g class="day07-wax-seal">
+              <circle cx="90" cy="72" r="16" fill="#a82c42" stroke="#ffe6b4" stroke-width="1.8"/>
+              <path d="M90 80 C90 80 81.5 74.6 81.5 69.2 C81.5 66.5 83.6 64.5 86.1 64.5 C87.8 64.5 89.2 65.5 90 66.9 C90.8 65.5 92.2 64.5 93.9 64.5 C96.4 64.5 98.5 66.5 98.5 69.2 C98.5 74.6 90 80 90 80 Z" fill="#ffe6b4"/>
+            </g>
+          </svg>
+        </button>
+
+        <button type="button" class="day07-open-envelope-btn" data-day07-open-envelope>
+          💌 Abrir mi mensajito semanal
+        </button>
+      </div>
+
+      <article class="day07-weekly-card" data-day07-weekly-card hidden>
+        <div class="day07-weekly-pill">✦ Mensajito semanal ✦</div>
+        <div class="day07-weekly-letter">
+          <p>Y bueno, te voy a enviar el mensajito semanal por aquí, jjjjj.</p>
+          <p>Deseo que tengas toda la suerte del mundo en esta semanita, que no se me atrase la chica y que le vaya súper bien en todo lo que haga.</p>
+          <p>Te envío muchos besitos y abracitos a la distancia, mi niña hermosa.</p>
+          <p class="day07-weekly-sign">Te amo, mi Karina. &lt;3</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Besitos y abracitos interactivos + cierre semanal -->
+    <section class="day07-affection-section" aria-label="Besitos y abracitos interactivos">
+      <div class="day07-affection-actions">
+        <button type="button" class="day07-affection-btn day07-kiss-btn" data-day07-kisses>
+          💋 Recibir besitos
+        </button>
+        <button type="button" class="day07-affection-btn day07-hug-btn" data-day07-hugs>
+          🤍 Recibir abracitos
+        </button>
+      </div>
+
+      <div class="day07-affection-feedback" data-day07-feedback role="status" aria-live="polite" hidden></div>
+
+      <div class="day07-final-note">
+        <p class="day07-week-wish">Que tengas una hermosa semanita, mi amor.</p>
+        <p class="day07-week-dates">Del 7 al 13 de diciembre de 2026</p>
+        <p class="day07-week-love">Te amo. &lt;3</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Capa fija para partículas de besitos y abracitos -->
+  <div class="day07-burst-overlay" data-day07-overlay aria-hidden="true"></div>
+</div>
