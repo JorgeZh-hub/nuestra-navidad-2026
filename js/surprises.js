@@ -65,6 +65,14 @@ export const SURPRISES = {
     html: 'days/day-07/content.html',
     css: 'days/day-07/style.css',
     script: 'days/day-07/script.js'
+  },
+  8: {
+    id: 'day-08',
+    title: '¿Tenemos una cita, mi amor?',
+    theme: 'modal--day-08',
+    html: 'days/day-08/content.html',
+    css: 'days/day-08/style.css',
+    script: 'days/day-08/script.js'
   }
 };
 
