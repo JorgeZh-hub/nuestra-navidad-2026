@@ -1,0 +1,314 @@
+<div class="day-08 day08-wrap">
+  <!-- Introducción animada (<= 4.6s, omitible) -->
+  <div class="day08-intro" data-day08-intro>
+    <div class="day08-badge">🎄 8 de diciembre · 3 meses juntos 🎄</div>
+
+    <div class="day08-intro-lines">
+      <p class="day08-intro-line">Se acerca una fecha especial...</p>
+      <p class="day08-intro-line">Tres meses de ser novios...</p>
+      <p class="day08-intro-line">Y tengo una pequeña propuesta para ti.</p>
+    </div>
+
+    <div class="day08-intro-envelope" data-day08-intro-envelope>
+      <svg class="day08-intro-env-svg" viewBox="0 0 180 116" fill="none" aria-hidden="true">
+        <rect x="10" y="20" width="160" height="86" rx="12" fill="#fff7e6" stroke="#efce8d" stroke-width="2"/>
+        <path d="M12 102 L76 60 M168 102 L104 60" stroke="#e4c798" stroke-width="1.5"/>
+        <path d="M12 24 L90 74 L168 24" fill="#f5e3c3" stroke="#efce8d" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="90" cy="68" r="15" fill="#b4324c" stroke="#ffe6b4" stroke-width="1.8"/>
+        <text x="90" y="72.5" text-anchor="middle" font-size="13" fill="#ffe6b4">♡</text>
+      </svg>
+      <p class="day08-intro-env-label">Invitación exclusiva para mi niña hermosa</p>
+      <button type="button" class="day08-open-btn" data-day08-open-invite>💌 Abrir mi invitación</button>
+    </div>
+
+    <button type="button" class="day08-skip-btn" data-day08-skip>Omitir animación →</button>
+  </div>
+
+  <!-- Contenido principal de la invitación -->
+  <div class="day08-main" data-day08-main hidden>
+    <div class="day08-badge">🎄 8 de diciembre · Invitación especial 🎄</div>
+    <h2 class="day08-title">¿Tenemos una cita, mi amor?</h2>
+
+    <!-- Paisaje simbólico de laguna en la naturaleza (SVG + CSS) -->
+    <div class="day08-scene" data-day08-scene>
+      <svg class="day08-scene-svg" viewBox="0 0 340 220" role="img" aria-label="Paisaje simbólico de montañas, una laguna turquesa con ondas suaves, nubes, árboles, flores, pájaros, un sendero y los corazones de K y J">
+        <defs>
+          <linearGradient id="day08Sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#12383a"/>
+            <stop offset="52%" stop-color="#26646b"/>
+            <stop offset="86%" stop-color="#698b88"/>
+            <stop offset="100%" stop-color="#d8b5a0"/>
+          </linearGradient>
+          <linearGradient id="day08Water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3fa3ab"/>
+            <stop offset="55%" stop-color="#226e77"/>
+            <stop offset="100%" stop-color="#13454c"/>
+          </linearGradient>
+          <radialGradient id="day08SunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe7b5" stop-opacity=".75"/>
+            <stop offset="100%" stop-color="#ffe7b5" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Cielo, brillo cálido y estrellas navideñas discretas -->
+        <rect width="340" height="132" fill="url(#day08Sky)"/>
+        <circle cx="170" cy="108" r="46" fill="url(#day08SunGlow)"/>
+        <g fill="#ffe6b4">
+          <text class="day08-star" x="24" y="22" font-size="8">✦</text>
+          <text class="day08-star" x="128" y="18" font-size="7">✦</text>
+          <text class="day08-star" x="256" y="20" font-size="8">✦</text>
+          <text class="day08-star" x="314" y="28" font-size="7">✦</text>
+        </g>
+
+        <!-- Nubes desplazándose lentamente -->
+        <g class="day08-cloud-1" fill="#fff4e4" opacity=".55">
+          <ellipse cx="64" cy="40" rx="22" ry="8"/>
+          <ellipse cx="78" cy="36" rx="16" ry="7"/>
+          <ellipse cx="52" cy="41" rx="14" ry="6"/>
+        </g>
+        <g class="day08-cloud-2" fill="#fff4e4" opacity=".48">
+          <ellipse cx="258" cy="46" rx="24" ry="8"/>
+          <ellipse cx="274" cy="42" rx="15" ry="7"/>
+          <ellipse cx="244" cy="47" rx="14" ry="6"/>
+        </g>
+
+        <!-- Pequeños pájaros -->
+        <g class="day08-birds" stroke="#fff4db" stroke-width="1.4" fill="none" stroke-linecap="round">
+          <path d="M126 42 Q130 37 134 42 Q138 37 142 42"/>
+          <path d="M148 52 Q151 48 154 52 Q157 48 160 52"/>
+          <path d="M206 38 Q209 34 212 38 Q215 34 218 38"/>
+        </g>
+
+        <!-- Montañas al fondo -->
+        <path d="M0 124 L56 76 L112 112 L176 66 L246 112 L298 78 L340 116 L340 138 L0 138 Z" fill="#1b4d4a"/>
+        <path d="M0 132 L42 96 L94 124 L152 88 L212 126 L278 94 L340 128 L340 144 L0 144 Z" fill="#164038"/>
+
+        <!-- Laguna turquesa con ondas animadas -->
+        <ellipse cx="170" cy="158" rx="146" ry="34" fill="url(#day08Water)" stroke="rgba(255,230,180,.32)" stroke-width="1.2"/>
+        <g stroke="#9ce8e6" stroke-width="1.3" stroke-linecap="round" opacity=".58">
+          <path class="day08-ripple day08-ripple-1" d="M108 150 Q126 146 144 150"/>
+          <path class="day08-ripple day08-ripple-2" d="M188 154 Q210 150 232 154"/>
+          <path class="day08-ripple day08-ripple-3" d="M132 166 Q168 161 204 166"/>
+          <path class="day08-ripple day08-ripple-1" d="M150 176 Q170 173 190 176"/>
+        </g>
+
+        <!-- Orillas verdes y sendero hacia la laguna -->
+        <path d="M0 156 Q48 154 84 182 L138 220 L0 220 Z" fill="#174435"/>
+        <path d="M340 156 Q292 154 256 182 L202 220 L340 220 Z" fill="#174435"/>
+        <path d="M138 220 Q162 194 170 184 Q178 194 202 220 Z" fill="#d9c39b" opacity=".78"/>
+        <path class="day08-trail-dots" d="M170 218 Q170 202 170 186" fill="none" stroke="#fff6e4" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+        <!-- Árboles (con lucecitas navideñas discretas) y flores en las orillas -->
+        <g>
+          <polygon points="22,172 34,132 46,172" fill="#1f5c45"/>
+          <polygon points="44,178 55,144 66,178" fill="#276e53"/>
+          <circle cx="34" cy="148" r="1.5" fill="#ffe6b4"/>
+          <circle cx="30" cy="160" r="1.5" fill="#f7bfd0"/>
+          <circle cx="55" cy="158" r="1.4" fill="#ffe6b4"/>
+
+          <polygon points="294,172 306,132 318,172" fill="#1f5c45"/>
+          <polygon points="274,178 285,144 296,178" fill="#276e53"/>
+          <circle cx="306" cy="148" r="1.5" fill="#ffe6b4"/>
+          <circle cx="310" cy="160" r="1.5" fill="#f7bfd0"/>
+          <circle cx="285" cy="158" r="1.4" fill="#ffe6b4"/>
+        </g>
+        <!-- Flores en las orillas -->
+        <g>
+          <circle cx="72" cy="196" r="3" fill="#f7bfd0"/><circle cx="72" cy="196" r="1.2" fill="#ffe6b4"/>
+          <circle cx="94" cy="206" r="2.8" fill="#ffe6b4"/><circle cx="94" cy="206" r="1.1" fill="#e689a3"/>
+          <circle cx="250" cy="204" r="3" fill="#f7bfd0"/><circle cx="250" cy="204" r="1.2" fill="#ffe6b4"/>
+          <circle cx="272" cy="194" r="2.8" fill="#ffe6b4"/><circle cx="272" cy="194" r="1.1" fill="#e689a3"/>
+        </g>
+
+        <!-- Dos corazones con K y J sobre el paisaje -->
+        <g class="day08-kj-hearts">
+          <path d="M150 98 C150 98 135 88.6 135 79.2 C135 74.3 138.8 70.8 143.2 70.8 C146.1 70.8 148.5 72.3 150 74.8 C151.5 72.3 153.9 70.8 156.8 70.8 C161.2 70.8 165 74.3 165 79.2 C165 88.6 150 98 150 98 Z" fill="#c23c56" stroke="#ffe6b4" stroke-width="1.4"/>
+          <text x="150" y="86.5" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#fff6e0">K</text>
+
+          <path d="M190 98 C190 98 175 88.6 175 79.2 C175 74.3 178.8 70.8 183.2 70.8 C186.1 70.8 188.5 72.3 190 74.8 C191.5 72.3 193.9 70.8 196.8 70.8 C201.2 70.8 205 74.3 205 79.2 C205 88.6 190 98 190 98 Z" fill="#c23c56" stroke="#ffe6b4" stroke-width="1.4"/>
+          <text x="190" y="86.5" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#fff6e0">J</text>
+        </g>
+
+        <!-- Dos corazones junto a la laguna (aparecen al aceptar la cita) -->
+        <g class="day08-lagoon-hearts" data-day08-lagoon-hearts>
+          <path d="M158 190 C158 190 148 183.8 148 177.6 C148 174.4 150.5 172 153.4 172 C155.3 172 157 173 158 174.6 C159 173 160.7 172 162.6 172 C165.5 172 168 174.4 168 177.6 C168 183.8 158 190 158 190 Z" fill="#f2748e" stroke="#fff4db" stroke-width="1.3"/>
+          <path d="M182 190 C182 190 172 183.8 172 177.6 C172 174.4 174.5 172 177.4 172 C179.3 172 181 173 182 174.6 C183 173 184.7 172 186.6 172 C189.5 172 192 174.4 192 177.6 C192 183.8 182 190 182 190 Z" fill="#ffe09e" stroke="#fff4db" stroke-width="1.3"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Carta literal de invitación -->
+    <article class="day08-letter-card">
+      <div class="day08-letter-ornament" aria-hidden="true">✿ ✦ ♡ ✦ ✿</div>
+      <div class="day08-letter">
+        <p>Mi amor, hoy paso a hacerte una invitación especial.</p>
+        <p>Ya se acercan nuestros tres primeros meses siendo novios, y qué feliz me siento de ser tu novio, mi niña hermosa.</p>
+        <p>Ya hace ratito que no te veo y quisiera pasar un tiempito contigo. Extraño conversar contigo, verte sonreír, abrazarte y besarte un poquito también, jjjjj.</p>
+        <p>Alguna vez fui a esta laguna y me pareció un lugar muy bonito y tranquilo. Y qué más bonito que volver a ese lugar, pero esta vez acompañado de la niña de mis ojos.</p>
+        <p>Quisiera que nos regalemos un ratito para nosotros, lejos de las preocupaciones, de los deberes y de todo lo que tenemos pendiente.</p>
+        <p>No necesito grandes cosas para pasar un día bonito. Me basta con tenerte a mi ladito, conversar de cualquier cosita y disfrutar de tu compañía.</p>
+        <p>Así que, señorita Karina, su novio tiene el agrado de invitarla a una pequeña aventura para celebrar nuestros primeros tres meses juntos, jjjjj.</p>
+        <p>Espero contar con la presencia de la chica más linda del mundo.</p>
+        <p class="day08-letter-ask">¿Aceptas una cita conmigo, mi amor? &lt;3</p>
+      </div>
+      <div class="day08-letter-ornament" aria-hidden="true">✦ ♡ ✦</div>
+    </article>
+
+    <!-- Tarjeta elegante de invitación exclusiva -->
+    <section class="day08-invite-card" aria-label="Tarjeta de invitación exclusiva">
+      <div class="day08-invite-flowers" aria-hidden="true">✿ ✦ ✿</div>
+      <div class="day08-invite-kicker">INVITACIÓN EXCLUSIVA</div>
+      <h3 class="day08-invite-headline">"Nuestra pequeña aventura"</h3>
+      <div class="day08-invite-monogram">K &amp; J</div>
+
+      <!-- Mini laguna animada decorativa -->
+      <svg class="day08-mini-lagoon" viewBox="0 0 220 44" aria-hidden="true">
+        <path d="M12 24 L50 8 L88 22 L126 6 L168 22 L208 10 L208 26 L12 26 Z" fill="#1d564e" opacity=".75"/>
+        <ellipse cx="110" cy="31" rx="92" ry="10" fill="#2e8b92" stroke="#efce8d" stroke-width="1"/>
+        <path class="day08-ripple day08-ripple-1" d="M68 30 Q90 27 112 30" fill="none" stroke="#b6f1ee" stroke-width="1.2" stroke-linecap="round"/>
+        <path class="day08-ripple day08-ripple-2" d="M108 34 Q130 31 152 34" fill="none" stroke="#b6f1ee" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+
+      <dl class="day08-details">
+        <div>
+          <dt>Invitada especial</dt>
+          <dd>Mi Karina.</dd>
+        </div>
+        <div>
+          <dt>Acompañante</dt>
+          <dd>Tu novio, el Sr. Inge Jorge.</dd>
+        </div>
+        <div>
+          <dt>Lugar</dt>
+          <dd>Laguna de Chocar.</dd>
+        </div>
+        <div>
+          <dt>Fecha</dt>
+          <dd>Sábado, 19 de diciembre de 2026.</dd>
+        </div>
+        <div>
+          <dt>Hora</dt>
+          <dd>09h00 a. m.</dd>
+        </div>
+        <div>
+          <dt>Motivo</dt>
+          <dd>Celebración de nuestros primeros tres meses siendo novios.</dd>
+        </div>
+        <div>
+          <dt>Código de vestimenta</dt>
+          <dd>Abrigadita y con tu hermosa sonrisa.</dd>
+        </div>
+        <div>
+          <dt>Duración</dt>
+          <dd>Un ratito para nosotros.</dd>
+        </div>
+      </dl>
+
+      <div class="day08-seal">
+        <strong>3 meses de novios</strong>
+        <span>19.09.2026 - 19.12.2026</span>
+      </div>
+    </section>
+
+    <!-- Cuenta regresiva en tiempo real -->
+    <section class="day08-countdown-box" aria-label="Cuenta regresiva para nuestra cita">
+      <p class="day08-countdown-label" data-day08-countdown-label>Faltan poquito para nuestra cita</p>
+      <div class="day08-countdown-grid" data-day08-countdown-grid>
+        <div class="day08-time-cell"><strong data-day08-days>00</strong><span>Días</span></div>
+        <div class="day08-time-cell"><strong data-day08-hours>00</strong><span>Horas</span></div>
+        <div class="day08-time-cell"><strong data-day08-mins>00</strong><span>Minutos</span></div>
+        <div class="day08-time-cell"><strong data-day08-secs>00</strong><span>Segundos</span></div>
+      </div>
+      <p class="day08-countdown-arrived" data-day08-arrived hidden>¡Llegó nuestro día, mi amor!</p>
+    </section>
+
+    <!-- Sección interactiva RSVP (SÍ + NO travieso) -->
+    <section class="day08-rsvp-section" data-day08-rsvp-section aria-label="Responder invitación">
+      <h3 class="day08-rsvp-question">¿Aceptas salir conmigo, mi amor?</h3>
+
+      <div class="day08-rsvp-arena" data-day08-arena>
+        <button type="button" class="day08-yes-btn" data-day08-yes>
+          <span>SÍ, ACEPTO</span>
+          <span class="day08-yes-heart" aria-hidden="true">❤️</span>
+        </button>
+
+        <button type="button" class="day08-no-btn" data-day08-no>No 🙈</button>
+      </div>
+
+      <p class="day08-rsvp-msg" data-day08-rsvp-msg role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <!-- Celebración + Boleto romántico (visible al aceptar o al reabrir si ya aceptó) -->
+    <section class="day08-accepted-wrap" data-day08-accepted hidden aria-label="Confirmación de cita y boleto romántico">
+      <div class="day08-celebration-card">
+        <div class="day08-kj-celebrate-wrap" aria-hidden="true">
+          <svg class="day08-kj-celebrate-svg" viewBox="0 0 140 112" fill="none">
+            <defs>
+              <radialGradient id="day08CelebrateGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffa3b8" stop-opacity=".75"/>
+                <stop offset="60%" stop-color="#ffe2a3" stop-opacity=".3"/>
+                <stop offset="100%" stop-color="#ffe2a3" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="70" cy="56" r="52" fill="url(#day08CelebrateGlow)"/>
+            <g class="day08-kj-beat">
+              <path d="M70 92 C70 92 28 66.2 28 40 C28 26.8 38.4 17 50.4 17 C58.1 17 64.7 21.1 70 27.6 C75.3 21.1 81.9 17 89.6 17 C101.6 17 112 26.8 112 40 C112 66.2 70 92 70 92 Z" fill="#c93650" stroke="#ffe6b4" stroke-width="2.4"/>
+              <text x="70" y="57" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" letter-spacing="1.5" fill="#fff7e2">K &amp; J</text>
+            </g>
+            <text class="day08-star" x="14" y="30" font-size="11" fill="#ffe6b4">✦</text>
+            <text class="day08-star" x="118" y="34" font-size="10" fill="#f7bfd0">✦</text>
+            <text class="day08-star" x="116" y="90" font-size="9" fill="#ffe6b4">✦</text>
+          </svg>
+        </div>
+
+        <h3 class="day08-accepted-title">¡TENEMOS UNA CITA!</h3>
+        <p class="day08-accepted-sub">Su invitación ha sido aceptada correctamente, señorita Karina, jjjjj.</p>
+        <div class="day08-accepted-body">
+          <p>Qué ganas de verte, mi amor.</p>
+          <p>Ya quiero que llegue ese día para darte todos los besitos y abracitos que tengo guardados.</p>
+          <p class="day08-accepted-love">Te amo, mi niña hermosa. &lt;3</p>
+        </div>
+      </div>
+
+      <!-- Boleto romántico decorativo -->
+      <article class="day08-ticket" aria-label="Boleto romántico para nuestra aventura juntos">
+        <div class="day08-ticket-header">
+          <span class="day08-ticket-badge">✿ ⛰ ♡</span>
+          <h4>BOLETO PARA UNA AVENTURA JUNTOS</h4>
+          <span class="day08-ticket-badge">♡ ⛰ ✿</span>
+        </div>
+
+        <dl class="day08-ticket-grid">
+          <div><dt>Pasajeros</dt><dd>Karina y Jorge.</dd></div>
+          <div><dt>Destino</dt><dd>Laguna de Chocar.</dd></div>
+          <div><dt>Salida</dt><dd>19 de diciembre de 2026.</dd></div>
+          <div><dt>Hora</dt><dd>09h00 a. m.</dd></div>
+          <div><dt>Ocasión</dt><dd>Nuestros primeros tres meses.</dd></div>
+          <div><dt>Estado</dt><dd class="day08-ticket-status">Invitación aceptada.</dd></div>
+        </dl>
+
+        <div class="day08-ticket-tear" aria-hidden="true"></div>
+
+        <div class="day08-luggage">
+          <p class="day08-luggage-title">Equipaje recomendado:</p>
+          <ul>
+            <li>Abriguito.</li>
+            <li>Muchas ganas de conversar.</li>
+            <li>Una hermosa sonrisa.</li>
+            <li>Espacio para recibir muchos abracitos.</li>
+          </ul>
+        </div>
+
+        <div class="day08-ticket-stamp">
+          <strong>CITA CONFIRMADA</strong>
+          <span>Válido para dos corazones enamorados</span>
+        </div>
+      </article>
+
+      <button type="button" class="day08-change-btn" data-day08-change>Cambiar mi respuesta</button>
+    </section>
+  </div>
+
+  <!-- Capa fija para confeti de corazones y fuegos artificiales suaves -->
+  <div class="day08-celebration-overlay" data-day08-overlay aria-hidden="true"></div>
+</div>

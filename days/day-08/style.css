@@ -1,0 +1,801 @@
+/* ==========================================================================
+   DAY-08/STYLE.CSS — Estilos aislados para el Día 8: Invitación a Laguna de Chocar
+   Paleta: verde bosque, azul turquesa, dorado cálido, rosa pastel y crema
+   ========================================================================== */
+
+dialog.modal--day-08 {
+  width: min(94vw, 500px);
+  max-height: 88vh;
+  max-height: 88dvh;
+  padding: 0;
+  border: 1.5px solid #e7c487;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top, rgba(24, 78, 82, .97), rgba(16, 48, 44, .99) 52%, rgba(10, 29, 26, .99));
+  color: #fff8eb;
+  box-shadow: 0 26px 85px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 236, 200, .25);
+  -webkit-overflow-scrolling: touch;
+}
+
+dialog.modal--day-08 #close {
+  margin: 4px 0 26px;
+  padding: 12px 28px;
+  border: 1.5px solid #efce8d;
+  background: linear-gradient(145deg, #216e74, #144348);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+
+.day-08.day08-wrap { padding: 24px 16px 10px; }
+
+/* Introducción animada (<= 4.6s) */
+.day-08 .day08-intro {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 8px 6px;
+  animation: fadeSlideIn .45s ease both;
+}
+
+.day-08 .day08-badge {
+  display: inline-block;
+  font: 600 11px var(--font-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #a6e3e0;
+}
+
+.day-08 .day08-intro-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 6px;
+  max-width: 340px;
+}
+
+.day-08 .day08-intro-line {
+  margin: 0;
+  font: italic clamp(18px, 4.8vw, 21px)/1.38 var(--font-serif);
+  color: #fff8eb;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: day08Reveal .7s ease forwards;
+}
+
+.day-08 .day08-intro-line:nth-child(1) { animation-delay: .1s; color: #ffe6b4; }
+.day-08 .day08-intro-line:nth-child(2) { animation-delay: .95s; color: #f8ccd9; }
+.day-08 .day08-intro-line:nth-child(3) { animation-delay: 1.85s; color: #b9ecea; }
+
+.day-08 .day08-intro-envelope {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 4px;
+  padding: 16px 14px 14px;
+  border-radius: 18px;
+  background: rgba(12, 38, 36, .68);
+  border: 1px solid rgba(239, 206, 141, .45);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: day08Reveal .8s ease 2.65s forwards;
+}
+
+@keyframes day08Reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-08 .day08-intro-env-svg {
+  display: block;
+  width: 136px;
+  height: auto;
+  margin: 0 auto 8px;
+  animation: day08GentleFloat 3.2s ease-in-out infinite;
+}
+
+.day-08 .day08-intro-env-label {
+  margin: 0 0 12px;
+  font: italic 15.5px/1.4 var(--font-serif);
+  color: #ffe6b4;
+}
+
+.day-08 .day08-open-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #efce8d;
+  background: linear-gradient(145deg, #c6536d, #8d253d);
+  color: #fff8eb;
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.day-08 .day08-open-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.day-08 .day08-skip-btn {
+  margin-top: 2px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(166, 227, 224, .38);
+  background: transparent;
+  color: #cdebe9;
+  font: 600 12.5px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.day-08 .day08-skip-btn:hover { border-color: #ffe6b4; color: #ffe6b4; }
+
+/* Contenido principal */
+.day-08 .day08-main { animation: fadeSlideIn .5s ease both; }
+
+.day-08 .day08-title {
+  font-size: clamp(23px, 6.2vw, 30px);
+  font-weight: normal;
+  line-height: 1.28;
+  color: #ffe6b4;
+  margin: 10px 0 18px;
+}
+
+/* Paisaje simbólico de laguna */
+.day-08 .day08-scene {
+  margin: 0 auto 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(239, 206, 141, .48);
+  background: #12383a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .45);
+}
+
+.day-08 .day08-scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-08 .day08-star { animation: day08Twinkle 2.6s ease-in-out infinite alternate; }
+.day-08 .day08-star:nth-child(even) { animation-delay: 1s; }
+
+@keyframes day08Twinkle {
+  0% { opacity: .35; }
+  100% { opacity: 1; }
+}
+
+.day-08 .day08-cloud-1 { animation: day08CloudDrift 14s ease-in-out infinite alternate; }
+.day-08 .day08-cloud-2 { animation: day08CloudDrift 16s ease-in-out 2s infinite alternate-reverse; }
+
+@keyframes day08CloudDrift {
+  0% { transform: translateX(-10px); }
+  100% { transform: translateX(18px); }
+}
+
+.day-08 .day08-birds { animation: day08BirdFloat 5.5s ease-in-out infinite; }
+
+@keyframes day08BirdFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(8px, -4px); }
+}
+
+.day-08 .day08-ripple { animation: day08RippleShift 3.6s ease-in-out infinite alternate; }
+.day-08 .day08-ripple-2 { animation-delay: 1s; }
+.day-08 .day08-ripple-3 { animation-delay: 1.8s; }
+
+@keyframes day08RippleShift {
+  0% { transform: translateX(-6px); opacity: .35; }
+  100% { transform: translateX(6px); opacity: .82; }
+}
+
+.day-08 .day08-trail-dots { animation: day08TrailFlow 2.4s linear infinite; }
+
+@keyframes day08TrailFlow {
+  to { stroke-dashoffset: -16; }
+}
+
+.day-08 .day08-kj-hearts { animation: day08GentleFloat 3.6s ease-in-out infinite; }
+
+@keyframes day08GentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.day-08 .day08-lagoon-hearts {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.5);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1.3, .36, 1);
+}
+
+.day-08 .day08-scene.is-accepted .day08-lagoon-hearts {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Carta de invitación */
+.day-08 .day08-letter-card {
+  position: relative;
+  margin: 0 auto 22px;
+  padding: 20px 18px 20px;
+  border-radius: 16px;
+  text-align: left;
+  color: #322823;
+  background:
+    radial-gradient(circle at top right, rgba(247, 191, 208, .24), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(92, 192, 196, .16), transparent 50%),
+    linear-gradient(172deg, #fffdf6 0%, #faf0de 58%, #f3e3c6 100%);
+  border: 1px solid rgba(206, 170, 118, .58);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .4);
+}
+
+.day-08 .day08-letter-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 10px;
+  border: 1px dashed rgba(68, 136, 138, .32);
+  pointer-events: none;
+}
+
+.day-08 .day08-letter-ornament {
+  text-align: center;
+  color: #b46c7e;
+  letter-spacing: .24em;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.day-08 .day08-letter-ornament:last-child { margin: 14px 0 0; }
+
+.day-08 .day08-letter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 1.84;
+}
+
+.day-08 .day08-letter p {
+  margin: 0 0 16px;
+  font-size: inherit;
+  line-height: 1.84;
+  white-space: normal;
+}
+
+.day-08 .day08-letter p:last-child { margin-bottom: 0; }
+
+.day-08 .day08-letter p.day08-letter-ask {
+  font-weight: 700;
+  color: #9a2a42;
+  font-size: 18.5px;
+}
+
+/* Tarjeta elegante de invitación exclusiva */
+.day-08 .day08-invite-card {
+  position: relative;
+  margin: 0 auto 22px;
+  padding: 22px 18px 20px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top, rgba(92, 192, 196, .16), transparent 55%),
+    linear-gradient(162deg, #163d3a 0%, #102e2c 60%, #1a3734 100%);
+  border: 2px solid #efce8d;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .48), inset 0 0 0 4px rgba(239, 206, 141, .14);
+}
+
+.day-08 .day08-invite-flowers {
+  font-size: 14px;
+  letter-spacing: .3em;
+  color: #f7bfd0;
+  margin-bottom: 8px;
+}
+
+.day-08 .day08-invite-kicker {
+  font: 700 11px var(--font-ui);
+  letter-spacing: .24em;
+  color: #efce8d;
+  margin-bottom: 6px;
+}
+
+.day-08 .day08-invite-headline {
+  margin: 0 0 4px;
+  font: italic clamp(21px, 5.5vw, 25px)/1.3 var(--font-serif);
+  color: #fff6e4;
+}
+
+.day-08 .day08-invite-monogram {
+  font: 700 15px var(--font-serif);
+  letter-spacing: .22em;
+  color: #f7bfd0;
+  margin-bottom: 10px;
+}
+
+.day-08 .day08-mini-lagoon {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto 14px;
+}
+
+.day-08 .day08-details {
+  margin: 0 0 18px;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+}
+
+.day-08 .day08-details > div {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(239, 206, 141, .24);
+}
+
+.day-08 .day08-details > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.day-08 .day08-details dt {
+  font: 700 11px var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #9fe0dd;
+  margin-bottom: 2px;
+}
+
+.day-08 .day08-details dd {
+  margin: 0;
+  font: 15.5px/1.45 var(--font-serif);
+  color: #fff7e8;
+}
+
+.day-08 .day08-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px dashed #efce8d;
+  background: rgba(168, 44, 68, .35);
+  color: #ffe6b4;
+}
+
+.day-08 .day08-seal strong {
+  font: 700 12.5px var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.day-08 .day08-seal span {
+  font: 600 12px var(--font-ui);
+  color: #f8ccd9;
+}
+
+/* Cuenta regresiva */
+.day-08 .day08-countdown-box {
+  margin: 0 auto 22px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: rgba(11, 35, 34, .78);
+  border: 1px solid rgba(159, 224, 221, .36);
+}
+
+.day-08 .day08-countdown-label {
+  margin: 0 0 12px;
+  font: italic 16px var(--font-serif);
+  color: #ffe6b4;
+}
+
+.day-08 .day08-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.day-08 .day08-time-cell {
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(36, 111, 118, .48), rgba(18, 56, 54, .75));
+  border: 1px solid rgba(239, 206, 141, .35);
+}
+
+.day-08 .day08-time-cell strong {
+  display: block;
+  font: 700 22px/1.15 var(--font-serif);
+  color: #fff6e4;
+}
+
+.day-08 .day08-time-cell span {
+  display: block;
+  margin-top: 3px;
+  font: 600 10.5px var(--font-ui);
+  letter-spacing: .06em;
+  color: #b4e8e5;
+}
+
+.day-08 .day08-countdown-arrived {
+  margin: 8px 0 0;
+  font: 700 18px var(--font-serif);
+  color: #ffe6b4;
+}
+
+/* Botones románticos y traviesos */
+.day-08 .day08-rsvp-section {
+  margin: 0 auto 20px;
+  padding: 20px 14px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(24, 68, 66, .82), rgba(14, 38, 36, .92));
+  border: 1.5px solid rgba(239, 206, 141, .4);
+}
+
+.day-08 .day08-rsvp-question {
+  margin: 0 0 14px;
+  font: normal 21px/1.35 var(--font-serif);
+  color: #ffe6b4;
+}
+
+.day-08 .day08-rsvp-arena {
+  position: relative;
+  min-height: 146px;
+  padding: 14px 10px;
+  border-radius: 14px;
+  background: rgba(8, 25, 24, .42);
+  border: 1px dashed rgba(247, 191, 208, .28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.day-08 .day08-yes-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 210px;
+  min-height: 52px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 2px solid #ffe6b4;
+  background: linear-gradient(145deg, #d85a79, #992844);
+  color: #fff9ee;
+  font: 700 16px var(--font-ui);
+  letter-spacing: .04em;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 24px rgba(200, 62, 96, .42);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.day-08 .day08-yes-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.07);
+}
+
+.day-08 .day08-yes-heart {
+  display: inline-block;
+  animation: heartBeatSoft 1.6s ease-in-out infinite;
+}
+
+.day-08 .day08-no-btn {
+  position: relative;
+  z-index: 2;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(166, 227, 224, .48);
+  background: rgba(24, 62, 60, .86);
+  color: #e6f4f2;
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: left .26s cubic-bezier(.22, 1.2, .36, 1), top .26s cubic-bezier(.22, 1.2, .36, 1), background .2s ease;
+}
+
+.day-08 .day08-no-btn.is-dodging {
+  position: absolute;
+}
+
+.day-08 .day08-no-btn.is-schedule {
+  position: relative;
+  left: auto !important;
+  top: auto !important;
+  border-color: rgba(239, 206, 141, .55);
+  background: rgba(34, 76, 72, .9);
+  color: #ffe6b4;
+}
+
+.day-08 .day08-rsvp-msg {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 246, 230, .1);
+  border: 1px solid rgba(247, 191, 208, .4);
+  font: italic 15.5px/1.55 var(--font-serif);
+  color: #ffe6b4;
+  white-space: pre-line;
+  animation: fadeSlideIn .3s ease both;
+}
+
+/* Celebración + Boleto romántico */
+.day-08 .day08-accepted-wrap {
+  margin: 0 auto 18px;
+  animation: fadeSlideIn .5s ease both;
+}
+
+.day-08 .day08-celebration-card {
+  margin-bottom: 20px;
+  padding: 20px 16px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top, rgba(247, 191, 208, .22), transparent 58%),
+    linear-gradient(160deg, rgba(46, 26, 40, .88), rgba(16, 48, 45, .94));
+  border: 1.5px solid #efce8d;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .44);
+}
+
+.day-08 .day08-kj-celebrate-svg {
+  display: block;
+  width: 132px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.day-08 .day08-kj-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartBeatSoft 2s ease-in-out infinite;
+}
+
+.day-08 .day08-accepted-wrap.is-static .day08-kj-beat {
+  animation: none;
+}
+
+.day-08 .day08-accepted-title {
+  margin: 0 0 8px;
+  font: 700 clamp(22px, 6vw, 27px)/1.25 var(--font-serif);
+  color: #ffe6b4;
+  letter-spacing: .04em;
+}
+
+.day-08 .day08-accepted-sub {
+  margin: 0 0 14px;
+  font: 600 14.5px/1.5 var(--font-ui);
+  color: #f8ccd9;
+}
+
+.day-08 .day08-accepted-body p {
+  margin: 0 0 12px;
+  font: 16.5px/1.65 var(--font-serif);
+  color: #fff6e6;
+}
+
+.day-08 .day08-accepted-body p:last-child { margin-bottom: 0; }
+
+.day-08 .day08-accepted-love {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 19px;
+  color: #ffdbe4;
+}
+
+/* Boleto romántico con bordes perforados */
+.day-08 .day08-ticket {
+  position: relative;
+  padding: 20px 18px 18px;
+  border-radius: 16px;
+  text-align: left;
+  color: #352721;
+  background:
+    radial-gradient(circle at top right, rgba(247, 191, 208, .26), transparent 50%),
+    linear-gradient(170deg, #fffaf0 0%, #f7e9ce 60%, #eed9b0 100%);
+  border: 2px dashed #b98945;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .44);
+}
+
+.day-08 .day08-ticket::before,
+.day-08 .day08-ticket::after {
+  content: '';
+  position: absolute;
+  top: 56%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #102e2b;
+  border: 2px solid #b98945;
+}
+
+.day-08 .day08-ticket::before { left: -13px; }
+.day-08 .day08-ticket::after { right: -13px; }
+
+.day-08 .day08-ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px dashed rgba(148, 102, 48, .48);
+}
+
+.day-08 .day08-ticket-header h4 {
+  margin: 0;
+  font: 700 13px/1.3 var(--font-ui);
+  letter-spacing: .12em;
+  color: #8f263c;
+}
+
+.day-08 .day08-ticket-badge {
+  font-size: 11px;
+  color: #216e74;
+  white-space: nowrap;
+}
+
+.day-08 .day08-ticket-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+
+.day-08 .day08-ticket-grid dt {
+  font: 700 10px var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #226a70;
+  margin-bottom: 2px;
+}
+
+.day-08 .day08-ticket-grid dd {
+  margin: 0;
+  font: 600 14px/1.35 var(--font-serif);
+  color: #352721;
+}
+
+.day-08 .day08-ticket-status { color: #8f263c; }
+
+.day-08 .day08-ticket-tear {
+  margin: 16px 0 14px;
+  border-top: 2px dashed rgba(148, 102, 48, .48);
+}
+
+.day-08 .day08-luggage-title {
+  margin: 0 0 8px;
+  font: 700 12px var(--font-ui);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #226a70;
+}
+
+.day-08 .day08-luggage ul {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font: 15.5px/1.6 var(--font-hand);
+  color: #3a2a23;
+}
+
+.day-08 .day08-ticket-stamp {
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #9c2b43;
+  background: rgba(156, 43, 67, .08);
+  color: #8f243a;
+}
+
+.day-08 .day08-ticket-stamp strong {
+  display: block;
+  font: 700 14px var(--font-ui);
+  letter-spacing: .16em;
+}
+
+.day-08 .day08-ticket-stamp span {
+  display: block;
+  margin-top: 2px;
+  font: italic 13px var(--font-serif);
+  color: #5e3932;
+}
+
+.day-08 .day08-change-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(214, 232, 228, .72);
+  font: 12px var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.day-08 .day08-change-btn:hover { color: #ffe6b4; }
+
+/* Confeti de corazones y fuegos artificiales suaves */
+.day-08 .day08-celebration-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.day-08 .day08-confetti {
+  position: fixed;
+  top: -20px;
+  animation: day08ConfettiFall var(--dur, 3.2s) ease-out forwards;
+}
+
+@keyframes day08ConfettiFall {
+  0% { transform: translate(0, 0) rotate(0deg) scale(.8); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: .9; }
+  100% { transform: translate(var(--sway, 0px), 104vh) rotate(var(--rot, 180deg)) scale(1.1); opacity: 0; }
+}
+
+.day-08 .day08-spark {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: day08FireworkSpark 1.45s ease-out forwards;
+}
+
+@keyframes day08FireworkSpark {
+  0% { transform: translate(0, 0) scale(.5); opacity: 1; }
+  75% { opacity: .9; }
+  100% { transform: translate(var(--fx), var(--fy)) scale(1.3); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-08 .day08-intro,
+  .day-08 .day08-main,
+  .day-08 .day08-intro-env-svg,
+  .day-08 .day08-star,
+  .day-08 .day08-cloud-1,
+  .day-08 .day08-cloud-2,
+  .day-08 .day08-birds,
+  .day-08 .day08-ripple,
+  .day-08 .day08-trail-dots,
+  .day-08 .day08-kj-hearts,
+  .day-08 .day08-yes-heart,
+  .day-08 .day08-kj-beat,
+  .day-08 .day08-accepted-wrap,
+  .day-08 .day08-rsvp-msg {
+    animation: none;
+  }
+
+  .day-08 .day08-intro-line,
+  .day-08 .day08-intro-envelope {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .day-08 .day08-no-btn { transition: none; }
+  .day-08 .day08-celebration-overlay { display: none; }
+}
+
+@media (max-width: 380px) {
+  dialog.modal--day-08 { padding: 0; }
+  .day-08.day08-wrap { padding: 20px 12px 8px; }
+  .day-08 .day08-letter-card,
+  .day-08 .day08-invite-card,
+  .day-08 .day08-ticket { padding: 18px 14px; }
+  .day-08 .day08-letter { font-size: 16px; }
+  .day-08 .day08-ticket-grid { grid-template-columns: 1fr; }
+}
