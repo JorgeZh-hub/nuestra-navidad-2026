@@ -1,0 +1,334 @@
+<div class="day-09 day09-wrap">
+  <!-- ================= PORTADA: ÁLBUM CERRADO ================= -->
+  <div class="day09-cover-stage" data-day09-cover-stage>
+    <div class="day09-lights" aria-hidden="true">
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+    </div>
+
+    <div class="day09-badge">🎄 9 de diciembre · Álbum de recuerdos 🎄</div>
+
+    <div class="day09-cover-lines">
+      <p class="day09-cover-line">No tenemos muchas fotitos juntos...</p>
+      <p class="day09-cover-line">Pero cada una guarda un recuerdo especial.</p>
+      <p class="day09-cover-line">Hoy quiero recordar cuatro de ellos contigo.</p>
+    </div>
+
+    <!-- Portada artesanal del álbum cerrado -->
+    <div class="day09-book" data-day09-book>
+      <div class="day09-book-spine" aria-hidden="true"></div>
+      <div class="day09-book-front">
+        <svg class="day09-bow-svg" viewBox="0 0 120 42" fill="none" aria-hidden="true">
+          <path d="M60 22 C46 6 24 8 28 22 C31 32 50 28 60 22 Z" fill="#a82c42" stroke="#efce8d" stroke-width="1.4"/>
+          <path d="M60 22 C74 6 96 8 92 22 C89 32 70 28 60 22 Z" fill="#a82c42" stroke="#efce8d" stroke-width="1.4"/>
+          <path d="M56 24 L42 39 M64 24 L78 39" stroke="#efce8d" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="60" cy="22" r="5" fill="#ffe6b4" stroke="#8a2436" stroke-width="1.4"/>
+        </svg>
+
+        <div class="day09-book-stars" aria-hidden="true">
+          <span class="day09-star">✦</span>
+          <span class="day09-star">★</span>
+          <span class="day09-star">✦</span>
+        </div>
+
+        <h2 class="day09-book-title">Nuestro pequeño álbum de recuerdos</h2>
+        <div class="day09-book-monogram">K &amp; J</div>
+
+        <svg class="day09-gold-heart" viewBox="0 0 46 42" fill="none" aria-hidden="true">
+          <path d="M23 38 C23 38 4 26.2 4 13.8 C4 7.6 8.8 3 14.6 3 C18.3 3 21.3 5 23 8 C24.7 5 27.7 3 31.4 3 C37.2 3 42 7.6 42 13.8 C42 26.2 23 38 23 38 Z" fill="url(#day09GoldHeart)" stroke="#fff4db" stroke-width="1.6"/>
+          <defs>
+            <linearGradient id="day09GoldHeart" x1="4" y1="3" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffe8b3"/>
+              <stop offset="1" stop-color="#cfa053"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <button type="button" class="day09-primary-btn" data-day09-open-album>
+      📖 Abrir nuestro álbum
+    </button>
+  </div>
+
+  <!-- ================= INTERIOR DEL ÁLBUM ================= -->
+  <div class="day09-album" data-day09-album hidden>
+    <div class="day09-lights" aria-hidden="true">
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+      <span class="day09-bulb"></span>
+    </div>
+
+    <div class="day09-badge">🎄 9 de diciembre · K &amp; J 🎄</div>
+    <h2 class="day09-title">Cuatro fotitos, tantos recuerdos</h2>
+
+    <!-- Aviso de disponibilidad temporal (activo el 9 de diciembre) -->
+    <section class="day09-notice" data-day09-active-notice>
+      <p class="day09-notice-title">✦ Un recuerdito exclusivo por hoy ✦</p>
+      <p class="day09-notice-text">Por motivos de privacidad y seguridad, nuestras fotitos estarán disponibles en el calendario únicamente durante este día.</p>
+      <div class="day09-timer-box">
+        <span class="day09-timer-label">Nuestro álbum estará disponible por:</span>
+        <strong class="day09-timer-value" data-day09-countdown>00 horas : 00 minutos : 00 segundos</strong>
+      </div>
+    </section>
+
+    <!-- Aviso cuando ya pasó el 9 de diciembre -->
+    <section class="day09-expired-notice" data-day09-expired-notice hidden>
+      <div class="day09-expired-icon" aria-hidden="true">🌙 ♡ ✨</div>
+      <p class="day09-expired-title">Las fotitos ya se fueron a descansar, jjjjj.</p>
+      <p class="day09-expired-text">Pero nuestros recuerdos siguen aquí, y en mi corazoncito, mi amor. &lt;3</p>
+    </section>
+
+    <!-- Mensaje introductorio del álbum -->
+    <div class="day09-intro-note">
+      <p>Mi amor, hoy quiero recordar algunos de los momentos bonitos que hemos compartido.</p>
+      <p>No tenemos muchas fotitos juntos, pero las poquitas que tenemos las guardo con muchísimo cariño.</p>
+    </div>
+
+    <!-- ================= VISTA PASO A PASO (RECUERDOS 1 AL 4) ================= -->
+    <div class="day09-memories-view" data-day09-memories-view>
+      <div class="day09-progress-bar">
+        <span class="day09-progress-label" data-day09-progress>Recuerdo 1 de 4</span>
+        <div class="day09-progress-dots" data-day09-dots aria-hidden="true">
+          <span class="is-current"></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- RECUERDO 1 -->
+      <article class="day09-memory day09-memory-1" data-day09-step="0">
+        <div class="day09-memory-deco" aria-hidden="true">
+          <svg class="day09-deco-svg" viewBox="0 0 220 56" fill="none">
+            <!-- Dibujo de cuaderno escolar + iniciales K y J -->
+            <rect x="74" y="6" width="72" height="44" rx="5" fill="#fbf0d9" stroke="#caa268" stroke-width="1.5"/>
+            <line x1="88" y1="6" x2="88" y2="50" stroke="#c86872" stroke-width="1.2" opacity=".55"/>
+            <line x1="92" y1="18" x2="138" y2="18" stroke="#92a8be" stroke-width="1" opacity=".5"/>
+            <line x1="92" y1="28" x2="138" y2="28" stroke="#92a8be" stroke-width="1" opacity=".5"/>
+            <line x1="92" y1="38" x2="138" y2="38" stroke="#92a8be" stroke-width="1" opacity=".5"/>
+            <circle cx="79" cy="16" r="2" fill="#5e4332"/>
+            <circle cx="79" cy="28" r="2" fill="#5e4332"/>
+            <circle cx="79" cy="40" r="2" fill="#5e4332"/>
+            <text class="day09-school-kj" x="115" y="33" text-anchor="middle" font-family="Kalam, Georgia, cursive" font-size="14" font-weight="700" fill="#8f2b3f">K y J</text>
+            <text x="42" y="34" font-size="13" fill="#ffe6b4">✦</text>
+            <text x="168" y="34" font-size="13" fill="#f4becb">✦</text>
+          </svg>
+        </div>
+
+        <h3 class="day09-memory-title">Cuando éramos unos niños</h3>
+
+        <div class="day09-polaroid day09-polaroid-sepia" data-day09-slot="1">
+          <span class="day09-tape" aria-hidden="true"></span>
+          <div class="day09-photo-frame" data-day09-frame="1"></div>
+          <div class="day09-polaroid-caption"><span>K &amp; J</span> · Recuerdo 1 ♡</div>
+        </div>
+
+        <div class="day09-dedication">
+          <p>Quién diría que aquellos dos niños que salían de la escuela terminarían siendo novios tantos años después, jjjjj.</p>
+          <p>Si aquel niño hubiera sabido que algún día tendría la dicha de abrazarte y llamarte mi amor, habría sido el niño más feliz del mundo.</p>
+        </div>
+      </article>
+
+      <!-- RECUERDO 2 -->
+      <article class="day09-memory day09-memory-2" data-day09-step="1" hidden>
+        <div class="day09-memory-deco" aria-hidden="true">
+          <svg class="day09-deco-svg" viewBox="0 0 260 66" fill="none">
+            <path d="M18 42 L68 14 L118 38 L168 12 L222 40 L246 24 L246 46 L18 46 Z" fill="#21564a" opacity=".82"/>
+            <ellipse cx="130" cy="50" rx="108" ry="11" fill="#2d7d84" stroke="#efce8d" stroke-width="1"/>
+            <path class="day09-wave day09-wave-1" d="M78 49 Q104 45 130 49" stroke="#bcefed" stroke-width="1.3" stroke-linecap="round"/>
+            <path class="day09-wave day09-wave-2" d="M132 54 Q158 50 184 54" stroke="#bcefed" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h3 class="day09-memory-title">Un ratito a tu lado</h3>
+
+        <div class="day09-polaroid day09-polaroid-postcard" data-day09-slot="2">
+          <span class="day09-tape" aria-hidden="true"></span>
+          <span class="day09-corner-heart" aria-hidden="true">❤️</span>
+          <div class="day09-photo-frame" data-day09-frame="2"></div>
+          <div class="day09-polaroid-caption">Postal de viaje · Recuerdo 2 ♡</div>
+        </div>
+
+        <div class="day09-dedication">
+          <p>Recuerdo aquella vez que salimos con nuestros amigos a la laguna. Qué bonito fue tenerte a mi ladito por un momentito.</p>
+          <p>Aunque todavía éramos amigos, yo ya sabía muy bien lo que sentía por ti. Y cualquier excusa para compartir un ratito contigo me hacía feliz.</p>
+        </div>
+      </article>
+
+      <!-- RECUERDO 3 (con introducción divertida del postre) -->
+      <article class="day09-memory day09-memory-3" data-day09-step="2" hidden>
+        <h3 class="day09-memory-title">El famoso postre, jjjjj</h3>
+
+        <!-- Intro interactiva del postre -->
+        <div class="day09-dessert-stage" data-day09-dessert-stage>
+          <div class="day09-dessert-morph" data-day09-dessert-morph aria-hidden="true">
+            <svg class="day09-dessert-svg" viewBox="0 0 110 100" fill="none">
+              <ellipse cx="55" cy="86" rx="34" ry="7" fill="#efce8d" opacity=".45"/>
+              <path d="M32 56 L78 56 L72 82 Q55 87 38 82 Z" fill="#b86b52" stroke="#ffe6b4" stroke-width="1.4"/>
+              <path d="M28 56 C28 38 42 32 55 32 C68 32 82 38 82 56 Z" fill="#fff3e2" stroke="#f4becb" stroke-width="1.6"/>
+              <path d="M34 48 Q45 55 55 48 T76 48" fill="none" stroke="#e48ca2" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="55" cy="24" r="7.5" fill="#b92d46" stroke="#ffe6b4" stroke-width="1.4"/>
+              <path d="M56 17 Q62 10 68 12" stroke="#6aa678" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="day09-dessert-heart-svg" viewBox="0 0 100 92" fill="none">
+              <path d="M50 82 C50 82 12 58.6 12 33.4 C12 20.6 22 11.4 33.6 11.4 C41.1 11.4 46.9 15.5 50 21.8 C53.1 15.5 58.9 11.4 66.4 11.4 C78 11.4 88 20.6 88 33.4 C88 58.6 50 82 50 82 Z" fill="#c9364f" stroke="#ffe6b4" stroke-width="2.2"/>
+              <text x="50" y="51" text-anchor="middle" font-size="18" fill="#ffe6b4">💋</text>
+            </svg>
+          </div>
+          <p class="day09-dessert-question">¿Te acuerdas del postre, mi amor?</p>
+          <button type="button" class="day09-dessert-btn" data-day09-reveal-dessert>
+            🍰 Descubrir la verdad
+          </button>
+        </div>
+
+        <!-- Contenido revelado tras tocar "Descubrir la verdad" -->
+        <div class="day09-dessert-revealed" data-day09-dessert-revealed hidden>
+          <div class="day09-polaroid day09-polaroid-sweet" data-day09-slot="3">
+            <span class="day09-tape" aria-hidden="true"></span>
+            <div class="day09-photo-frame" data-day09-frame="3"></div>
+            <div class="day09-polaroid-caption">Una dulce travesura · Recuerdo 3 💋</div>
+          </div>
+
+          <div class="day09-dedication">
+            <p>Bueno, mi amor, aquí debo reconocer que lo del postre no fue del todo cierto, jjjjj. Fue cuando ya érmaos novios.</p>
+            <p>Pero tenía tantas ganas de darte un besito que alguna travesura tenía que hacer.</p>
+            <p>Qué bonito recuerdo, mi vida. Y pensar que antes me ponía nervioso hasta para decirte que me gustabas.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- RECUERDO 4 -->
+      <article class="day09-memory day09-memory-4" data-day09-step="3" hidden>
+        <div class="day09-memory-deco" aria-hidden="true">
+          <svg class="day09-deco-svg" viewBox="0 0 260 72" fill="none">
+            <g class="day09-cloud" fill="#fff4e4" opacity=".52">
+              <ellipse cx="62" cy="18" rx="18" ry="6"/>
+              <ellipse cx="74" cy="15" rx="12" ry="5"/>
+            </g>
+            <g class="day09-cloud day09-cloud-b" fill="#fff4e4" opacity=".46">
+              <ellipse cx="204" cy="20" rx="18" ry="6"/>
+              <ellipse cx="216" cy="17" rx="12" ry="5"/>
+            </g>
+            <path d="M12 48 L64 20 L114 44 L164 18 L216 44 L248 28 L248 52 L12 52 Z" fill="#1e5143" opacity=".88"/>
+            <ellipse cx="130" cy="56" rx="110" ry="11" fill="#2c7b82" stroke="#efce8d" stroke-width="1"/>
+            <text class="day09-mini-heart" x="106" y="28" font-size="11" fill="#f4becb">♡</text>
+            <text class="day09-mini-heart day09-mini-heart-b" x="150" y="24" font-size="10" fill="#ffe6b4">❤</text>
+          </svg>
+        </div>
+
+        <h3 class="day09-memory-title">Nuestra aventura en Guabizhún</h3>
+
+        <div class="day09-polaroid day09-polaroid-floral" data-day09-slot="4">
+          <span class="day09-tape" aria-hidden="true"></span>
+          <span class="day09-floral-tl" aria-hidden="true">🌿✿</span>
+          <span class="day09-floral-br" aria-hidden="true">✿🌿</span>
+          <div class="day09-photo-frame" data-day09-frame="4"></div>
+          <div class="day09-polaroid-caption">Guabizhún · Recuerdo 4 ♡</div>
+        </div>
+
+        <div class="day09-dedication">
+          <p>Otro lugar bonito que se volvió aún más bonito por tenerte a mi lado.</p>
+          <p>Me encantó compartir ese día contigo, conversar, caminar y, claro, robarte unos cuantos besitos más, jjjjj.</p>
+          <p>Qué ganas de volver a tenerte cerquita, mi niña hermosa.</p>
+        </div>
+      </article>
+
+      <!-- Navegación entre recuerdos -->
+      <div class="day09-nav">
+        <button type="button" class="day09-nav-btn" data-day09-prev hidden>← Recuerdito anterior</button>
+        <button type="button" class="day09-nav-btn day09-nav-next" data-day09-next>Siguiente recuerdito →</button>
+        <button type="button" class="day09-nav-btn day09-nav-collage" data-day09-to-collage hidden>✨ Ver todos nuestros recuerdos</button>
+      </div>
+      <button type="button" class="day09-shortcut-btn" data-day09-quick-collage>Ver nuestro collage</button>
+    </div>
+
+    <!-- ================= COLLAGE FINAL + QUINTA FOTO + CARTA FINAL ================= -->
+    <section class="day09-collage-view" data-day09-collage-view hidden aria-label="Collage de recuerdos y carta final">
+      <h3 class="day09-collage-heading">Nuestros cuatro recuerditos</h3>
+
+      <div class="day09-collage-board">
+        <!-- Hilo dorado conectando las 4 Polaroids -->
+        <svg class="day09-gold-thread" viewBox="0 0 320 340" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M76 74 Q160 116 244 78" fill="none" stroke="#efce8d" stroke-width="1.8" stroke-dasharray="5 4" opacity=".8"/>
+          <path d="M76 74 Q112 170 78 266" fill="none" stroke="#efce8d" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>
+          <path d="M244 78 Q208 170 242 266" fill="none" stroke="#efce8d" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>
+          <path d="M78 266 Q160 226 242 266" fill="none" stroke="#efce8d" stroke-width="1.8" stroke-dasharray="5 4" opacity=".8"/>
+        </svg>
+
+        <div class="day09-collage-grid">
+          <div class="day09-mini-polaroid day09-rot-1">
+            <div class="day09-mini-frame" data-day09-collage-frame="1"></div>
+            <span class="day09-mini-label">Foto 1</span>
+          </div>
+
+          <div class="day09-mini-polaroid day09-rot-2">
+            <div class="day09-mini-frame" data-day09-collage-frame="2"></div>
+            <span class="day09-mini-label">Foto 2</span>
+          </div>
+
+          <div class="day09-collage-center" aria-hidden="true">
+            <strong>K &amp; J</strong>
+            <span>♥</span>
+          </div>
+
+          <div class="day09-mini-polaroid day09-rot-3">
+            <div class="day09-mini-frame" data-day09-collage-frame="3"></div>
+            <span class="day09-mini-label">Foto 3</span>
+          </div>
+
+          <div class="day09-mini-polaroid day09-rot-4">
+            <div class="day09-mini-frame" data-day09-collage-frame="4"></div>
+            <span class="day09-mini-label">Foto 4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quinta fotografía vacía -->
+      <div class="day09-fifth-photo">
+        <div class="day09-fifth-frame" aria-hidden="true">
+          <span class="day09-fifth-heart">♡</span>
+          <span class="day09-fifth-date">19 · 12 · 2026</span>
+        </div>
+        <h4 class="day09-fifth-title">Nuestra próxima fotito juntos</h4>
+        <p class="day09-fifth-sub">Un recuerdo que todavía nos falta crear.</p>
+        <p class="day09-fifth-hint">Tal vez muy pronto llenemos este espacio, mi amor. &lt;3</p>
+      </div>
+
+      <!-- Carta final -->
+      <article class="day09-final-letter">
+        <div class="day09-final-ornament" aria-hidden="true">✿ ✦ ♡ ✦ ✿</div>
+        <h3 class="day09-final-title">Todavía nos faltan muchas fotitos...</h3>
+        <div class="day09-final-body">
+          <p>Espero que con el tiempo tengamos tantas fotografías juntos que ya no sepa cuáles elegir para hacerte un regalito como este.</p>
+          <p>Nos faltan muchos lugares por conocer, muchas conversaciones, muchas risas y muchos besitos por compartir.</p>
+          <p>Pero, sobre todo, nos faltan muchos momentos bonitos por vivir.</p>
+          <p class="day09-final-sign">Te amo, mi Karina. &lt;3</p>
+        </div>
+      </article>
+
+      <button type="button" class="day09-primary-btn day09-restart-btn" data-day09-restart>
+        ↺ Volver a recorrer el álbum
+      </button>
+    </section>
+  </div>
+
+  <!-- Lightbox de ampliación de fotografía -->
+  <div class="day09-lightbox" data-day09-lightbox hidden role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+    <div class="day09-lightbox-card" data-day09-lightbox-card>
+      <button type="button" class="day09-lightbox-close" data-day09-lightbox-close aria-label="Cerrar foto">✕</button>
+      <div class="day09-lightbox-media" data-day09-lightbox-media></div>
+      <p class="day09-lightbox-caption" data-day09-lightbox-caption></p>
+    </div>
+  </div>
+
+  <!-- Capa fija para corazones y besitos al navegar o revelar el postre -->
+  <div class="day09-fx-overlay" data-day09-fx-overlay aria-hidden="true"></div>
+</div>
