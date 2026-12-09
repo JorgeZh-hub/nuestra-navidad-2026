@@ -73,6 +73,14 @@ export const SURPRISES = {
     html: 'days/day-08/content.html',
     css: 'days/day-08/style.css',
     script: 'days/day-08/script.js'
+  },
+  9: {
+    id: 'day-09',
+    title: 'Cuatro fotitos, tantos recuerdos',
+    theme: 'modal--day-09',
+    html: 'days/day-09/content.html',
+    css: 'days/day-09/style.css',
+    script: 'days/day-09/script.js'
   }
 };
 
