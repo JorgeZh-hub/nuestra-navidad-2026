@@ -14,7 +14,7 @@ const PHOTO_WINDOW_END_MS = Date.parse('2026-12-10T00:00:00-05:00');
  * - mode: 'external'    -> URLs temporales configuradas en externalUrls
  */
 const PHOTO_CONFIG = {
-  mode: 'placeholder',
+  mode: 'local',
   localBase: './assets/images/day-09/',
   externalUrls: {
     1: '',
@@ -248,7 +248,7 @@ export function init({ container, modal }) {
       img.className = 'day09-photo-img';
       img.src = src;
       img.alt = photo.alt;
-      img.loading = 'lazy';
+      img.decoding = 'async';
       img.addEventListener('error', () => {
         trigger.innerHTML = '';
         trigger.append(buildPlaceholderNode(photo));
