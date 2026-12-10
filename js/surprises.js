@@ -81,6 +81,14 @@ export const SURPRISES = {
     html: 'days/day-09/content.html',
     css: 'days/day-09/style.css',
     script: 'days/day-09/script.js'
+  },
+  10: {
+    id: 'day-10',
+    title: 'Si supieras cuánto me gustas...',
+    theme: 'modal--day-10',
+    html: 'days/day-10/content.html',
+    css: 'days/day-10/style.css',
+    script: 'days/day-10/script.js'
   }
 };
 

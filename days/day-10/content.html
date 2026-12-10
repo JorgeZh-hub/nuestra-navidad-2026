@@ -1,0 +1,576 @@
+<div class="day-10">
+  <!-- Guirnalda sutil navideña y luces doradas -->
+  <div class="day10-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="day10-header">
+    <p class="day10-kicker">✦ 10 de diciembre de 2026 · Jardín de mi corazón ✦</p>
+    <h2 class="day10-main-title">Si supieras cuánto me gustas...</h2>
+  </header>
+
+  <!-- ================= FASE 1: INTRODUCCIÓN ANIMADA ================= -->
+  <section class="day10-intro" data-day10-intro aria-label="Introducción en el jardín al amanecer">
+    <div class="day10-dawn-stage" aria-hidden="true">
+      <div class="day10-petals-layer">
+        <span class="day10-petal day10-petal-1">❀</span>
+        <span class="day10-petal day10-petal-2">✿</span>
+        <span class="day10-petal day10-petal-3">❀</span>
+        <span class="day10-petal day10-petal-4">✦</span>
+        <span class="day10-petal day10-petal-5">✿</span>
+      </div>
+
+      <svg class="day10-dawn-svg" viewBox="0 0 340 205" role="img" aria-label="Jardín al amanecer con flores, mariposas y sobre con las iniciales K y J">
+        <defs>
+          <linearGradient id="day10Sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a4437" />
+            <stop offset="48%" stop-color="#6b5663" />
+            <stop offset="78%" stop-color="#eab8c2" />
+            <stop offset="100%" stop-color="#fdf0d5" />
+          </linearGradient>
+          <radialGradient id="day10SunGlow" cx="50%" cy="68%" r="48%">
+            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#f7cfa2" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#f7cfa2" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="day10HillBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7c9c7d" />
+            <stop offset="100%" stop-color="#4e6e53" />
+          </linearGradient>
+          <linearGradient id="day10HillFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#66886a" />
+            <stop offset="100%" stop-color="#36533e" />
+          </linearGradient>
+        </defs>
+
+        <!-- Cielo de amanecer -->
+        <rect x="0" y="0" width="340" height="205" rx="16" fill="url(#day10Sky)" />
+        <rect x="0" y="0" width="340" height="205" rx="16" fill="url(#day10SunGlow)" />
+
+        <!-- Estrellitas navideñas doradas -->
+        <g class="day10-dawn-stars" fill="#fce8b2">
+          <circle cx="38" cy="28" r="1.8" />
+          <circle cx="96" cy="20" r="1.4" />
+          <circle cx="248" cy="24" r="1.7" />
+          <circle cx="304" cy="36" r="1.5" />
+          <path d="M170 15 l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" opacity="0.9" />
+        </g>
+
+        <!-- Sol naciente -->
+        <circle class="day10-sun" cx="170" cy="136" r="34" fill="#fff3c7" opacity="0.92" />
+
+        <!-- Colinas verde salvia -->
+        <path d="M0 152 Q85 124 175 144 T340 138 L340 205 L0 205 Z" fill="url(#day10HillBack)" />
+        <path d="M0 168 Q105 148 205 164 T340 156 L340 205 L0 205 Z" fill="url(#day10HillFront)" />
+
+        <!-- Ramita navideña discreta en esquinas -->
+        <g stroke="#294735" stroke-width="2" stroke-linecap="round" opacity="0.72">
+          <path d="M12 198 L26 176 M16 189 L28 186 M19 183 L12 178" />
+          <path d="M328 198 L314 176 M324 189 L312 186 M321 183 L328 178" />
+        </g>
+        <circle cx="24" cy="183" r="2.6" fill="#d9536f" />
+        <circle cx="316" cy="183" r="2.6" fill="#d9536f" />
+
+        <!-- Flores que crecen suavemente -->
+        <g transform="translate(46, 178)">
+          <g class="day10-grow-flower day10-gf-1">
+            <path d="M0 18 Q-3 2 0 -16" stroke="#3f6a49" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <path d="M0 6 Q-10 0 -12 -8 Q-3 -6 0 2" fill="#84a984" />
+            <path d="M0 -14 C-9 -16 -9 -28 0 -30 C9 -28 9 -16 0 -14 Z" fill="#f18ea4" />
+            <path d="M-5 -16 C-11 -22 -6 -29 -1 -25" fill="#f8becb" />
+          </g>
+        </g>
+
+        <g transform="translate(88, 184)">
+          <g class="day10-grow-flower day10-gf-2">
+            <path d="M0 16 Q2 2 0 -14" stroke="#3f6a49" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <g transform="translate(0, -18)">
+              <circle cx="0" cy="-7" r="4" fill="#fffdf8" />
+              <circle cx="6.5" cy="-2" r="4" fill="#fffdf8" />
+              <circle cx="4" cy="5.5" r="4" fill="#fffdf8" />
+              <circle cx="-4" cy="5.5" r="4" fill="#fffdf8" />
+              <circle cx="-6.5" cy="-2" r="4" fill="#fffdf8" />
+              <circle cx="0" cy="0" r="4.5" fill="#f3c55c" />
+            </g>
+          </g>
+        </g>
+
+        <g transform="translate(254, 182)">
+          <g class="day10-grow-flower day10-gf-3">
+            <path d="M0 16 Q-2 0 0 -16" stroke="#3f6a49" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <g transform="translate(0, -20)">
+              <ellipse cx="0" cy="-7" rx="3.4" ry="5.4" fill="#f6c74c" />
+              <ellipse cx="7" cy="0" rx="5.4" ry="3.4" fill="#f6c74c" />
+              <ellipse cx="0" cy="7" rx="3.4" ry="5.4" fill="#f6c74c" />
+              <ellipse cx="-7" cy="0" rx="5.4" ry="3.4" fill="#f6c74c" />
+              <circle cx="0" cy="0" r="5" fill="#7c4e2e" />
+            </g>
+          </g>
+        </g>
+
+        <g transform="translate(296, 178)">
+          <g class="day10-grow-flower day10-gf-4">
+            <path d="M0 18 Q3 2 0 -18" stroke="#3f6a49" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <circle cx="0" cy="-24" r="3.6" fill="#bda4d9" />
+            <circle cx="-4" cy="-18" r="3.4" fill="#cab4e3" />
+            <circle cx="4" cy="-17" r="3.4" fill="#b396d4" />
+            <circle cx="-3" cy="-12" r="3.2" fill="#d5c2ec" />
+            <circle cx="3" cy="-11" r="3.2" fill="#bda4d9" />
+          </g>
+        </g>
+
+        <!-- Mariposas pequeñas -->
+        <g class="day10-butterfly day10-bf-1" transform="translate(88, 72)">
+          <ellipse cx="-6" cy="-3" rx="6" ry="4.2" fill="#f8cad5" transform="rotate(-22 -6 -3)" />
+          <ellipse cx="6" cy="-3" rx="6" ry="4.2" fill="#f8cad5" transform="rotate(22 6 -3)" />
+          <ellipse cx="-4.5" cy="3" rx="4" ry="3" fill="#ffe4b5" transform="rotate(15 -4.5 3)" />
+          <ellipse cx="4.5" cy="3" rx="4" ry="3" fill="#ffe4b5" transform="rotate(-15 4.5 3)" />
+          <line x1="0" y1="-5" x2="0" y2="6" stroke="#6c4b3e" stroke-width="1.4" stroke-linecap="round" />
+        </g>
+
+        <g class="day10-butterfly day10-bf-2" transform="translate(258, 62)">
+          <ellipse cx="-5.5" cy="-2.5" rx="5.5" ry="3.8" fill="#ffe6b8" transform="rotate(-20 -5.5 -2.5)" />
+          <ellipse cx="5.5" cy="-2.5" rx="5.5" ry="3.8" fill="#ffe6b8" transform="rotate(20 5.5 -2.5)" />
+          <ellipse cx="-4" cy="2.8" rx="3.5" ry="2.6" fill="#f5b8c8" transform="rotate(15 -4 2.8)" />
+          <ellipse cx="4" cy="2.8" rx="3.5" ry="2.6" fill="#f5b8c8" transform="rotate(-15 4 2.8)" />
+          <line x1="0" y1="-4.5" x2="0" y2="5.5" stroke="#6c4b3e" stroke-width="1.3" stroke-linecap="round" />
+        </g>
+
+        <!-- Sobre romántico con iniciales K y J -->
+        <g class="day10-envelope" transform="translate(114, 96)">
+          <rect x="0" y="0" width="112" height="72" rx="9" fill="#fff8eb" stroke="#dfbe83" stroke-width="2" />
+          <path d="M3 5 L56 42 L109 5" fill="#f7e8cc" stroke="#dfbe83" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M4 69 L44 38 M108 69 L68 38" stroke="#e8cfa0" stroke-width="1.3" />
+          <circle cx="56" cy="40" r="14" fill="#d96b85" stroke="#f7e2b5" stroke-width="1.6" />
+          <text x="56" y="44" text-anchor="middle" fill="#fffaf0" font-size="9.5" font-weight="700" font-family="Georgia, serif">K y J</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Frases progresivas (máx 4.5s) -->
+    <div class="day10-phrases" aria-live="polite">
+      <p class="day10-phrase" data-day10-phrase="0">Hay algo que quiero decirte hoy...</p>
+      <p class="day10-phrase" data-day10-phrase="1">Aunque seguramente ya lo sabes, jjjjj.</p>
+      <p class="day10-phrase day10-phrase-final" data-day10-phrase="2">Si supieras cuánto me gustas...</p>
+    </div>
+
+    <div class="day10-intro-actions">
+      <button type="button" class="day10-open-btn" data-day10-open-letter hidden>
+        ¿Qué quiere decirme mi novio?
+      </button>
+      <button type="button" class="day10-skip-btn" data-day10-skip>
+        Omitir introducción
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= FASE 2: CONTENIDO PRINCIPAL ================= -->
+  <div class="day10-main-content" data-day10-content hidden>
+    <!-- 3. CARTA PRINCIPAL -->
+    <section class="day10-letter-card" aria-label="Carta principal">
+      <div class="day10-letter-ornament" aria-hidden="true">✿ ✦ ✿</div>
+      <div class="day10-letter-body">
+        <p>Mi amor, hoy quiero hablarte un poquito de ti, de lo mucho que me gustas y de lo feliz que me hace tenerte en mi vida.</p>
+        <p>A veces me quedo viéndote y pienso en lo suertudo que soy. Y sí, me sigues poniendo nervioso, aunque ya seas mi novia, jjjjj.</p>
+        <p>Me gusta tu carita hermosa, tu forma de hablar, escuchar tus ocurrencias y hasta esos ratitos en los que te molesto solo para ver qué carita pones.</p>
+        <p>Me gusta escucharte hablar de tus cositas, de lo que hiciste durante el día, de cómo te fue y de tus planes. Tal vez para ti sean cosas pequeñitas, pero a mí me hace feliz saber de ti.</p>
+        <p>Me encanta esa mujer inteligente y responsable que eres, pero también esa niñita tierna a la que quisiera llenar de besitos y cuidar muchísimo.</p>
+        <p>Y aunque ya te lo he dicho muchas veces, no sabes cuánto me gustas, preciosa.</p>
+        <p>Si me preguntaras cuándo me enamoré de ti, no sabría qué responderte. Porque siento que me enamoro un poquito más cada vez que te veo, cada vez que conversamos y cada vez que descubro algo nuevo de ti.</p>
+        <p>Y bueno, hoy tu novio quiso hacerse el poeta, jjjjj.</p>
+      </div>
+    </section>
+
+    <!-- 4. PRESENTACIÓN DEL POEMA -->
+    <section class="day10-poem-sheet" aria-label="Poema para ti">
+      <span class="day10-floral-corner day10-fc-tl" aria-hidden="true">✿</span>
+      <span class="day10-floral-corner day10-fc-tr" aria-hidden="true">❀</span>
+      <span class="day10-floral-corner day10-fc-bl" aria-hidden="true">❀</span>
+      <span class="day10-floral-corner day10-fc-br" aria-hidden="true">✿</span>
+
+      <p class="day10-poem-badge">✦ Para ti, mi Karina ✦</p>
+
+      <!-- Estrofa 1 + Reloj -->
+      <article class="day10-stanza" data-day10-stanza>
+        <svg class="day10-stanza-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" fill="#fffaf0" stroke="#c99e57" stroke-width="2.6" />
+          <circle cx="32" cy="32" r="19" fill="none" stroke="#e9cfa0" stroke-width="1.2" stroke-dasharray="3 3" />
+          <line x1="32" y1="32" x2="32" y2="19" stroke="#7d4a50" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="32" y1="32" x2="43" y2="35" stroke="#5d7860" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="32" cy="32" r="2.8" fill="#d96b85" />
+        </svg>
+        <p class="day10-verses">Si pudiera pedirle algo al tiempo,<br>le pediría que vaya despacito<br>cuando estás a mi lado,<br>y que corra un poquito más<br>cuando estoy lejos de ti.</p>
+      </article>
+
+      <!-- Estrofa 2 + Dos asientos de bus juntos -->
+      <article class="day10-stanza" data-day10-stanza>
+        <svg class="day10-stanza-icon" viewBox="0 0 76 60" aria-hidden="true">
+          <rect x="8" y="12" width="26" height="24" rx="6" fill="#df889e" stroke="#8d4658" stroke-width="1.8" />
+          <rect x="6" y="34" width="30" height="10" rx="4" fill="#c96b82" stroke="#8d4658" stroke-width="1.6" />
+          <rect x="42" y="12" width="26" height="24" rx="6" fill="#8ea88d" stroke="#4f6c50" stroke-width="1.8" />
+          <rect x="40" y="34" width="30" height="10" rx="4" fill="#6f8c71" stroke="#4f6c50" stroke-width="1.6" />
+          <line x1="12" y1="44" x2="12" y2="53" stroke="#7c5d49" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="30" y1="44" x2="30" y2="53" stroke="#7c5d49" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="46" y1="44" x2="46" y2="53" stroke="#7c5d49" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="64" y1="44" x2="64" y2="53" stroke="#7c5d49" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M38 11 C38 8 34 6.5 34 9.5 C34 12.2 38 14.5 38 14.5 C38 14.5 42 12.2 42 9.5 C42 6.5 38 8 38 11 Z" fill="#d9536f" />
+        </svg>
+        <p class="day10-verses">Si pudiera elegir dónde estar,<br>no necesitaría un lugar bonito,<br>me bastaría un asientito junto a ti,<br>como aquel día en la 16.</p>
+      </article>
+
+      <!-- Estrofa 3 + Cuaderno escolar con K y J -->
+      <article class="day10-stanza" data-day10-stanza>
+        <svg class="day10-stanza-icon" viewBox="0 0 68 62" aria-hidden="true">
+          <rect x="14" y="8" width="44" height="46" rx="5" fill="#fffaf0" stroke="#b98a56" stroke-width="2" />
+          <rect x="10" y="13" width="8" height="4" rx="2" fill="#8ea88d" />
+          <rect x="10" y="23" width="8" height="4" rx="2" fill="#8ea88d" />
+          <rect x="10" y="33" width="8" height="4" rx="2" fill="#8ea88d" />
+          <rect x="10" y="43" width="8" height="4" rx="2" fill="#8ea88d" />
+          <line x1="22" y1="20" x2="51" y2="20" stroke="#ebd7b9" stroke-width="1.3" />
+          <line x1="22" y1="44" x2="51" y2="44" stroke="#ebd7b9" stroke-width="1.3" />
+          <text x="36" y="36" text-anchor="middle" fill="#a83e56" font-size="13" font-weight="700" font-family="Georgia, serif">K y J</text>
+        </svg>
+        <p class="day10-verses">Y si la vida me permitiera<br>volver a aquellos días de escuela,<br>buscaría nuevamente a esa niña<br>de la que hoy estoy tan enamorado.</p>
+      </article>
+
+      <!-- Estrofa 4 + Dos caminos que se encuentran -->
+      <article class="day10-stanza" data-day10-stanza>
+        <svg class="day10-stanza-icon" viewBox="0 0 84 60" aria-hidden="true">
+          <path d="M8 50 Q26 42 42 28" fill="none" stroke="#d9728b" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round" />
+          <path d="M76 50 Q58 42 42 28" fill="none" stroke="#6f8c71" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round" />
+          <path d="M42 28 L42 12" fill="none" stroke="#d4a957" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M42 14 C42 9.5 35.5 7.5 35.5 12 C35.5 16 42 20 42 20 C42 20 48.5 16 48.5 12 C48.5 7.5 42 9.5 42 14 Z" fill="#d9536f" />
+          <circle cx="8" cy="50" r="3" fill="#d9728b" />
+          <circle cx="76" cy="50" r="3" fill="#6f8c71" />
+        </svg>
+        <p class="day10-verses">Porque después de tantos años,<br>entre tantos caminos y tanta gente,<br>qué bonito fue encontrarte,<br>y qué bonito es poder quererte.</p>
+      </article>
+    </section>
+
+    <!-- 5. CONTINUACIÓN DE LA CARTA -->
+    <section class="day10-letter-card day10-letter-cont" aria-label="Continuación de la carta">
+      <div class="day10-letter-body">
+        <p>Mi Karina, ojalá pudieras verte por un momentito con mis ojos. Tal vez así entenderías por qué me gustas tanto, por qué me emociono tanto al verte y por qué siempre tengo ganas de darte otro besito antes de despedirnos, jjjjj.</p>
+        <p>Te quiero muchísimo, mi preciosa. Y qué ganas de tenerte a mi ladito ahora mismo.</p>
+        <p class="day10-letter-sign">Te amo, mi niña hermosa. &lt;3</p>
+      </div>
+    </section>
+
+    <!-- 6. JARDÍN INTERACTIVO (6 FLORES SVG) -->
+    <section class="day10-garden-section" aria-label="Jardín interactivo de seis flores">
+      <h3 class="day10-garden-title">Una flor por cada cosita que amo de ti</h3>
+      <p class="day10-garden-sub">Toca cada flor, mi amor.</p>
+
+      <div class="day10-progress-wrap">
+        <p class="day10-progress-text" data-day10-progress>Has descubierto 0 de 6 florcitas</p>
+        <div class="day10-progress-track" aria-hidden="true">
+          <div class="day10-progress-fill" data-day10-progress-fill></div>
+        </div>
+      </div>
+
+      <div class="day10-flower-grid" role="group" aria-label="Seis flores interactivas">
+        <!-- Flor 1: Tulipán -->
+        <button type="button" class="day10-flower-btn" data-day10-flower="0" aria-pressed="false">
+          <svg class="day10-flower-svg" viewBox="0 0 80 92" aria-hidden="true">
+            <path d="M40 84 Q38 62 40 44" stroke="#5c8260" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <path d="M40 72 Q24 62 22 46 Q35 50 40 66" fill="#82a782" />
+            <path d="M40 68 Q56 60 58 46 Q46 50 40 62" fill="#6f9671" />
+            <g class="day10-bloom">
+              <path d="M40 46 C24 44 22 22 30 14 C34 22 37 22 40 12 C43 22 46 22 50 14 C58 22 56 44 40 46 Z" fill="#eb7d97" stroke="#c85a76" stroke-width="1.5" />
+              <path d="M40 46 C31 40 31 24 40 16 C49 24 49 40 40 46 Z" fill="#f7a9bc" />
+            </g>
+          </svg>
+          <span class="day10-flower-name">Tulipán</span>
+          <span class="day10-flower-tag" data-day10-tag="0">Tocar</span>
+        </button>
+
+        <!-- Flor 2: Girasol -->
+        <button type="button" class="day10-flower-btn" data-day10-flower="1" aria-pressed="false">
+          <svg class="day10-flower-svg" viewBox="0 0 80 92" aria-hidden="true">
+            <path d="M40 84 Q42 64 40 46" stroke="#5c8260" stroke-width="3.8" fill="none" stroke-linecap="round" />
+            <path d="M40 70 Q24 66 20 54 Q33 54 40 64" fill="#7fa37d" />
+            <g transform="translate(40, 32)">
+              <g class="day10-bloom">
+                <ellipse cx="0" cy="-16" rx="4.6" ry="9" fill="#f7ca4f" />
+                <ellipse cx="0" cy="16" rx="4.6" ry="9" fill="#f7ca4f" />
+                <ellipse cx="-16" cy="0" rx="9" ry="4.6" fill="#f7ca4f" />
+                <ellipse cx="16" cy="0" rx="9" ry="4.6" fill="#f7ca4f" />
+                <ellipse cx="-11" cy="-11" rx="4.6" ry="8.5" fill="#f2b838" transform="rotate(-45 -11 -11)" />
+                <ellipse cx="11" cy="-11" rx="4.6" ry="8.5" fill="#f2b838" transform="rotate(45 11 -11)" />
+                <ellipse cx="-11" cy="11" rx="4.6" ry="8.5" fill="#f2b838" transform="rotate(45 -11 11)" />
+                <ellipse cx="11" cy="11" rx="4.6" ry="8.5" fill="#f2b838" transform="rotate(-45 11 11)" />
+                <circle cx="0" cy="0" r="10.5" fill="#7c4e2f" stroke="#5d3820" stroke-width="1.4" />
+                <circle cx="-3" cy="-2" r="1.3" fill="#d9a55b" />
+                <circle cx="3" cy="-3" r="1.3" fill="#d9a55b" />
+                <circle cx="0" cy="3" r="1.3" fill="#d9a55b" />
+              </g>
+            </g>
+          </svg>
+          <span class="day10-flower-name">Girasol</span>
+          <span class="day10-flower-tag" data-day10-tag="1">Tocar</span>
+        </button>
+
+        <!-- Flor 3: Rosa -->
+        <button type="button" class="day10-flower-btn" data-day10-flower="2" aria-pressed="false">
+          <svg class="day10-flower-svg" viewBox="0 0 80 92" aria-hidden="true">
+            <path d="M40 84 Q39 62 40 46" stroke="#4f7755" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <path d="M40 66 Q55 60 59 50 Q48 50 40 60" fill="#799e78" />
+            <path d="M40 72 Q26 66 23 56 Q34 57 40 66" fill="#6b916b" />
+            <g transform="translate(40, 31)">
+              <g class="day10-bloom">
+                <circle cx="-7" cy="4" r="11" fill="#c94262" />
+                <circle cx="7" cy="4" r="11" fill="#c94262" />
+                <circle cx="0" cy="-4" r="12" fill="#de5a79" />
+                <circle cx="0" cy="1" r="9.5" fill="#ec7b96" />
+                <path d="M-5 1 C-5 -4 5 -4 5 1 C5 5 -2 6 -3 2 C-4 -1 2 -2 2 1" fill="none" stroke="#fff0f4" stroke-width="1.7" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+          <span class="day10-flower-name">Rosa</span>
+          <span class="day10-flower-tag" data-day10-tag="2">Tocar</span>
+        </button>
+
+        <!-- Flor 4: Margarita -->
+        <button type="button" class="day10-flower-btn" data-day10-flower="3" aria-pressed="false">
+          <svg class="day10-flower-svg" viewBox="0 0 80 92" aria-hidden="true">
+            <path d="M40 84 Q38 64 40 46" stroke="#628965" stroke-width="3.4" fill="none" stroke-linecap="round" />
+            <path d="M40 70 Q54 62 56 50 Q44 53 40 65" fill="#88ad87" />
+            <g transform="translate(40, 32)">
+              <g class="day10-bloom">
+                <ellipse cx="0" cy="-14" rx="4.5" ry="9.5" fill="#fffdf8" stroke="#eadcc2" stroke-width="1" />
+                <ellipse cx="0" cy="14" rx="4.5" ry="9.5" fill="#fffdf8" stroke="#eadcc2" stroke-width="1" />
+                <ellipse cx="-14" cy="0" rx="9.5" ry="4.5" fill="#fffdf8" stroke="#eadcc2" stroke-width="1" />
+                <ellipse cx="14" cy="0" rx="9.5" ry="4.5" fill="#fffdf8" stroke="#eadcc2" stroke-width="1" />
+                <ellipse cx="-10" cy="-10" rx="4.4" ry="9" fill="#fffaf0" stroke="#eadcc2" stroke-width="1" transform="rotate(-45 -10 -10)" />
+                <ellipse cx="10" cy="-10" rx="4.4" ry="9" fill="#fffaf0" stroke="#eadcc2" stroke-width="1" transform="rotate(45 10 -10)" />
+                <ellipse cx="-10" cy="10" rx="4.4" ry="9" fill="#fffaf0" stroke="#eadcc2" stroke-width="1" transform="rotate(45 -10 10)" />
+                <ellipse cx="10" cy="10" rx="4.4" ry="9" fill="#fffaf0" stroke="#eadcc2" stroke-width="1" transform="rotate(-45 10 10)" />
+                <circle cx="0" cy="0" r="8" fill="#f3c451" stroke="#d8a234" stroke-width="1.3" />
+              </g>
+            </g>
+          </svg>
+          <span class="day10-flower-name">Margarita</span>
+          <span class="day10-flower-tag" data-day10-tag="3">Tocar</span>
+        </button>
+
+        <!-- Flor 5: Lavanda -->
+        <button type="button" class="day10-flower-btn" data-day10-flower="4" aria-pressed="false">
+          <svg class="day10-flower-svg" viewBox="0 0 80 92" aria-hidden="true">
+            <path d="M40 84 L40 24" stroke="#5c8260" stroke-width="3.2" fill="none" stroke-linecap="round" />
+            <path d="M40 78 Q27 66 26 52" stroke="#7ea27e" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <path d="M40 78 Q53 66 54 52" stroke="#7ea27e" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <g class="day10-bloom">
+              <ellipse cx="40" cy="16" rx="4.5" ry="6" fill="#a888d4" />
+              <ellipse cx="33" cy="24" rx="4.8" ry="5.8" fill="#bda2e3" transform="rotate(-20 33 24)" />
+              <ellipse cx="47" cy="24" rx="4.8" ry="5.8" fill="#9c79cc" transform="rotate(20 47 24)" />
+              <ellipse cx="32" cy="34" rx="5" ry="5.8" fill="#c9b2ea" transform="rotate(-18 32 34)" />
+              <ellipse cx="48" cy="34" rx="5" ry="5.8" fill="#ae8fd9" transform="rotate(18 48 34)" />
+              <ellipse cx="34" cy="44" rx="4.6" ry="5.4" fill="#d5c2f0" transform="rotate(-15 34 44)" />
+              <ellipse cx="46" cy="44" rx="4.6" ry="5.4" fill="#bda2e3" transform="rotate(15 46 44)" />
+            </g>
+          </svg>
+          <span class="day10-flower-name">Lavanda</span>
+          <span class="day10-flower-tag" data-day10-tag="4">Tocar</span>
+        </button>
+
+        <!-- Flor 6: Flor de cerezo -->
+        <button type="button" class="day10-flower-btn" data-day10-flower="5" aria-pressed="false">
+          <svg class="day10-flower-svg" viewBox="0 0 80 92" aria-hidden="true">
+            <path d="M22 82 Q36 66 44 46 Q48 36 58 26" stroke="#7e5a49" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <path d="M35 64 Q24 58 20 50" stroke="#7e5a49" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <g transform="translate(46, 36)">
+              <g class="day10-bloom">
+                <path d="M0 -4 C-5 -16 -2 -22 0 -18 C2 -22 5 -16 0 -4 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="1" />
+                <path d="M0 -4 C-5 -16 -2 -22 0 -18 C2 -22 5 -16 0 -4 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="1" transform="rotate(72)" />
+                <path d="M0 -4 C-5 -16 -2 -22 0 -18 C2 -22 5 -16 0 -4 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="1" transform="rotate(144)" />
+                <path d="M0 -4 C-5 -16 -2 -22 0 -18 C2 -22 5 -16 0 -4 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="1" transform="rotate(216)" />
+                <path d="M0 -4 C-5 -16 -2 -22 0 -18 C2 -22 5 -16 0 -4 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="1" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="4.5" fill="#f4d06f" />
+                <circle cx="-4" cy="-3" r="1.2" fill="#d96b85" />
+                <circle cx="4" cy="-2" r="1.2" fill="#d96b85" />
+                <circle cx="0" cy="4" r="1.2" fill="#d96b85" />
+              </g>
+            </g>
+          </svg>
+          <span class="day10-flower-name">Flor de cerezo</span>
+          <span class="day10-flower-tag" data-day10-tag="5">Tocar</span>
+        </button>
+      </div>
+
+      <!-- Tarjeta de dedicatoria de la flor activa -->
+      <div class="day10-dedication-box" data-day10-dedication-box aria-live="polite" hidden>
+        <p class="day10-dedication-label" data-day10-dedication-label></p>
+        <p class="day10-dedication-text" data-day10-dedication-text></p>
+      </div>
+
+      <!-- Botón para formar el ramo al descubrir las 6 flores -->
+      <div class="day10-bouquet-unlock" data-day10-bouquet-unlock hidden>
+        <p class="day10-unlock-hint">✦ Descubriste todas las florcitas de mi jardín ✦</p>
+        <button type="button" class="day10-receive-btn" data-day10-receive-bouquet>
+          Recibir mis florcitas
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. RAMO DE FLORES FINAL -->
+    <section class="day10-bouquet-section" data-day10-bouquet-section hidden aria-label="Ramo romántico de flores">
+      <div class="day10-bouquet-stage">
+        <div class="day10-bouquet-sparkles" aria-hidden="true">
+          <span class="day10-sp day10-sp-1">✦</span>
+          <span class="day10-sp day10-sp-2">♥</span>
+          <span class="day10-sp day10-sp-3">❀</span>
+          <span class="day10-sp day10-sp-4">✦</span>
+          <span class="day10-sp day10-sp-5">♥</span>
+          <span class="day10-sp day10-sp-6">✿</span>
+        </div>
+
+        <svg class="day10-bouquet-svg" viewBox="0 0 280 270" role="img" aria-label="Ramo romántico con seis flores envuelto en papel crema y lazo rosado con tarjeta K y J">
+          <!-- Papel decorativo trasero color crema -->
+          <path d="M56 116 Q140 72 224 116 L168 242 Q140 250 112 242 Z" fill="#f3e1c0" stroke="#d8b982" stroke-width="2" />
+          <path d="M72 110 Q140 84 208 110 L164 236 L116 236 Z" fill="#fff8eb" stroke="#e4c998" stroke-width="1.5" />
+
+          <!-- Hojas verde salvia -->
+          <g fill="#7fa27d" opacity="0.92">
+            <ellipse cx="82" cy="116" rx="22" ry="10" transform="rotate(-38 82 116)" />
+            <ellipse cx="198" cy="116" rx="22" ry="10" transform="rotate(38 198 116)" />
+            <ellipse cx="106" cy="96" rx="18" ry="8" transform="rotate(-62 106 96)" />
+            <ellipse cx="174" cy="96" rx="18" ry="8" transform="rotate(62 174 96)" />
+          </g>
+
+          <!-- Las 6 flores reunidas en el ramo -->
+          <!-- Lavanda (izquierda arriba) -->
+          <g transform="translate(88, 76) rotate(-24)">
+            <g class="day10-bq-flower day10-bq-1">
+              <line x1="0" y1="54" x2="0" y2="0" stroke="#5c8260" stroke-width="2.6" />
+              <ellipse cx="0" cy="-4" rx="4.2" ry="5.4" fill="#a888d4" />
+              <ellipse cx="-5" cy="5" rx="4.2" ry="5" fill="#c1a6e6" />
+              <ellipse cx="5" cy="6" rx="4.2" ry="5" fill="#9c79cc" />
+              <ellipse cx="-4" cy="15" rx="4" ry="4.8" fill="#d0b9ee" />
+              <ellipse cx="4" cy="15" rx="4" ry="4.8" fill="#b494df" />
+            </g>
+          </g>
+
+          <!-- Girasol (derecha arriba) -->
+          <g transform="translate(186, 84) rotate(16)">
+            <g class="day10-bq-flower day10-bq-2">
+              <line x1="0" y1="52" x2="0" y2="8" stroke="#5c8260" stroke-width="3" />
+              <ellipse cx="0" cy="-14" rx="4.2" ry="8" fill="#f7ca4f" />
+              <ellipse cx="0" cy="14" rx="4.2" ry="8" fill="#f7ca4f" />
+              <ellipse cx="-14" cy="0" rx="8" ry="4.2" fill="#f7ca4f" />
+              <ellipse cx="14" cy="0" rx="8" ry="4.2" fill="#f7ca4f" />
+              <ellipse cx="-10" cy="-10" rx="4" ry="7.5" fill="#f2b838" transform="rotate(-45 -10 -10)" />
+              <ellipse cx="10" cy="-10" rx="4" ry="7.5" fill="#f2b838" transform="rotate(45 10 -10)" />
+              <ellipse cx="-10" cy="10" rx="4" ry="7.5" fill="#f2b838" transform="rotate(45 -10 10)" />
+              <ellipse cx="10" cy="10" rx="4" ry="7.5" fill="#f2b838" transform="rotate(-45 10 10)" />
+              <circle cx="0" cy="0" r="9" fill="#7c4e2f" />
+            </g>
+          </g>
+
+          <!-- Tulipán (centro izquierda) -->
+          <g transform="translate(116, 84) rotate(-10)">
+            <g class="day10-bq-flower day10-bq-3">
+              <line x1="0" y1="56" x2="0" y2="12" stroke="#5c8260" stroke-width="3" />
+              <path d="M0 16 C-14 14 -15 -6 -8 -14 C-4 -7 -2 -7 0 -16 C2 -7 4 -7 8 -14 C15 -6 14 14 0 16 Z" fill="#eb7d97" stroke="#c85a76" stroke-width="1.3" />
+              <path d="M0 16 C-8 10 -8 -4 0 -11 C8 -4 8 10 0 16 Z" fill="#f7a9bc" />
+            </g>
+          </g>
+
+          <!-- Flor de cerezo (centro derecha) -->
+          <g transform="translate(158, 72) rotate(8)">
+            <g class="day10-bq-flower day10-bq-4">
+              <line x1="0" y1="58" x2="0" y2="8" stroke="#7e5a49" stroke-width="2.6" />
+              <path d="M0 -3 C-4.5 -14 -1.8 -19 0 -15.5 C1.8 -19 4.5 -14 0 -3 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="0.9" />
+              <path d="M0 -3 C-4.5 -14 -1.8 -19 0 -15.5 C1.8 -19 4.5 -14 0 -3 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="0.9" transform="rotate(72)" />
+              <path d="M0 -3 C-4.5 -14 -1.8 -19 0 -15.5 C1.8 -19 4.5 -14 0 -3 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="0.9" transform="rotate(144)" />
+              <path d="M0 -3 C-4.5 -14 -1.8 -19 0 -15.5 C1.8 -19 4.5 -14 0 -3 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="0.9" transform="rotate(216)" />
+              <path d="M0 -3 C-4.5 -14 -1.8 -19 0 -15.5 C1.8 -19 4.5 -14 0 -3 Z" fill="#f9cad7" stroke="#e49bb0" stroke-width="0.9" transform="rotate(288)" />
+              <circle cx="0" cy="0" r="4" fill="#f4d06f" />
+            </g>
+          </g>
+
+          <!-- Margarita (frente izquierda) -->
+          <g transform="translate(104, 114) rotate(-8)">
+            <g class="day10-bq-flower day10-bq-5">
+              <ellipse cx="0" cy="-11" rx="3.8" ry="7.8" fill="#fffdf8" stroke="#eadcc2" stroke-width="0.9" />
+              <ellipse cx="0" cy="11" rx="3.8" ry="7.8" fill="#fffdf8" stroke="#eadcc2" stroke-width="0.9" />
+              <ellipse cx="-11" cy="0" rx="7.8" ry="3.8" fill="#fffdf8" stroke="#eadcc2" stroke-width="0.9" />
+              <ellipse cx="11" cy="0" rx="7.8" ry="3.8" fill="#fffdf8" stroke="#eadcc2" stroke-width="0.9" />
+              <ellipse cx="-8" cy="-8" rx="3.6" ry="7.2" fill="#fffaf0" transform="rotate(-45 -8 -8)" />
+              <ellipse cx="8" cy="-8" rx="3.6" ry="7.2" fill="#fffaf0" transform="rotate(45 8 -8)" />
+              <ellipse cx="-8" cy="8" rx="3.6" ry="7.2" fill="#fffaf0" transform="rotate(45 -8 8)" />
+              <ellipse cx="8" cy="8" rx="3.6" ry="7.2" fill="#fffaf0" transform="rotate(-45 8 8)" />
+              <circle cx="0" cy="0" r="6.8" fill="#f3c451" />
+            </g>
+          </g>
+
+          <!-- Rosa (centro protagónico) -->
+          <g transform="translate(144, 108)">
+            <g class="day10-bq-flower day10-bq-6">
+              <circle cx="-7" cy="4" r="11" fill="#c94262" />
+              <circle cx="7" cy="4" r="11" fill="#c94262" />
+              <circle cx="0" cy="-4" r="12" fill="#de5a79" />
+              <circle cx="0" cy="1" r="9" fill="#ec7b96" />
+              <path d="M-5 1 C-5 -4 5 -4 5 1 C5 5 -2 6 -3 2 C-4 -1 2 -2 2 1" fill="none" stroke="#fff0f4" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- Papel decorativo frontal color crema (envoltura cruzada) -->
+          <path d="M74 128 L140 162 L116 244 L98 238 Z" fill="#f9eed8" stroke="#dfbe83" stroke-width="1.6" />
+          <path d="M206 128 L140 162 L164 244 L182 238 Z" fill="#fffaf0" stroke="#dfbe83" stroke-width="1.6" />
+          <path d="M104 148 L176 148 L156 245 Q140 250 124 245 Z" fill="#f6e7ca" stroke="#d8b982" stroke-width="1.6" />
+
+          <!-- Lazo rosado -->
+          <g class="day10-bow" transform="translate(140, 186)">
+            <path d="M-24 0 C-38 -14 -40 12 -18 10 L0 3 Z" fill="#ea8aa1" stroke="#c8617a" stroke-width="1.4" />
+            <path d="M24 0 C38 -14 40 12 18 10 L0 3 Z" fill="#ea8aa1" stroke="#c8617a" stroke-width="1.4" />
+            <path d="M-6 6 L-18 36 L-8 31 L-2 8 Z" fill="#df748e" />
+            <path d="M6 6 L18 36 L8 31 L2 8 Z" fill="#df748e" />
+            <rect x="-12" y="-6" width="24" height="14" rx="6" fill="#f4a8ba" stroke="#c8617a" stroke-width="1.4" />
+          </g>
+
+          <!-- Tarjetita con iniciales K y J -->
+          <g transform="translate(178, 174) rotate(12)">
+            <line x1="0" y1="0" x2="-22" y2="10" stroke="#d4a957" stroke-width="1.3" />
+            <rect x="-4" y="-8" width="52" height="32" rx="6" fill="#fffdf8" stroke="#d8b982" stroke-width="1.6" />
+            <text x="22" y="10" text-anchor="middle" fill="#a83e56" font-size="11.5" font-weight="700" font-family="Georgia, serif">K y J</text>
+            <text x="22" y="20" text-anchor="middle" fill="#d96b85" font-size="9">♥</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="day10-bouquet-dedication">
+        <p>Hoy no puedo llevarte unas florcitas personalmente, mi amor, pero tu novio encontró otra manera de regalártelas, jjjjj.</p>
+        <p>Y si pudiera regalarte una flor cada vez que pienso en ti, tendrías un jardín enorme, mi preciosa.</p>
+        <p class="day10-bouquet-sign">Te amo. &lt;3</p>
+      </div>
+
+      <!-- Botón final simbólico: Enviar un besito -->
+      <div class="day10-kiss-box">
+        <button type="button" class="day10-kiss-btn" data-day10-kiss-btn>
+          Enviar un besito a mi novio
+        </button>
+
+        <div class="day10-flying-wrap" data-day10-flying-wrap hidden>
+          <svg class="day10-flying-envelope" data-day10-flying-envelope viewBox="0 0 96 64" aria-hidden="true">
+            <rect x="8" y="10" width="80" height="46" rx="7" fill="#fff8eb" stroke="#dfbe83" stroke-width="2" />
+            <path d="M10 13 L48 36 L86 13" fill="#f7e8cc" stroke="#dfbe83" stroke-width="1.6" />
+            <path d="M48 30 C48 25.5 41.5 23.5 41.5 28 C41.5 32 48 36 48 36 C48 36 54.5 32 54.5 28 C54.5 23.5 48 25.5 48 30 Z" fill="#d9536f" />
+          </svg>
+          <p class="day10-kiss-msg" data-day10-kiss-msg aria-live="polite">¡Besito recibido en el corazoncito de tu novio! Muak. &lt;3</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PEQUEÑO DETALLE ADICIONAL (Referencia al Día 8) -->
+    <aside class="day10-date-reminder" aria-label="Recordatorio de nuestra cita">
+      <p class="day10-reminder-kicker">Por cierto, señorita...</p>
+      <p class="day10-reminder-text">Ya faltan menos días para nuestra cita.</p>
+      <button type="button" class="day10-reminder-btn" data-day10-open-day08>
+        Recordar nuestra cita
+      </button>
+    </aside>
+  </div>
+
+  <!-- Capa aislada de partículas (pétalos y corazones) -->
+  <div class="day10-fx-overlay" data-day10-fx-overlay aria-hidden="true"></div>
+</div>

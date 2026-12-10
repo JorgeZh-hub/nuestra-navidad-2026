@@ -14,7 +14,7 @@ const PHOTO_WINDOW_END_MS = Date.parse('2026-12-10T00:00:00-05:00');
  * - mode: 'external'    -> URLs temporales configuradas en externalUrls
  */
 const PHOTO_CONFIG = {
-  mode: 'local',
+  mode: 'placeholder',
   localBase: './assets/images/day-09/',
   externalUrls: {
     1: '',
