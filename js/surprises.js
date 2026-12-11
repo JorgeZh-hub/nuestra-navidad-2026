@@ -89,6 +89,14 @@ export const SURPRISES = {
     html: 'days/day-10/content.html',
     css: 'days/day-10/style.css',
     script: 'days/day-10/script.js'
+  },
+  11: {
+    id: 'day-11',
+    title: 'Un pedacito de mí para cuando esté lejitos',
+    theme: 'modal--day-11',
+    html: 'days/day-11/content.html',
+    css: 'days/day-11/style.css',
+    script: 'days/day-11/script.js'
   }
 };
 
