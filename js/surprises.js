@@ -97,6 +97,14 @@ export const SURPRISES = {
     html: 'days/day-11/content.html',
     css: 'days/day-11/style.css',
     script: 'days/day-11/script.js'
+  },
+  12: {
+    id: 'day-12',
+    title: '¿Cuánto conoces a tu novio?',
+    theme: 'modal--day-12',
+    html: 'days/day-12/content.html',
+    css: 'days/day-12/style.css',
+    script: 'days/day-12/script.js'
   }
 };
 

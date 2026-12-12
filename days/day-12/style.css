@@ -1,0 +1,848 @@
+/* ==========================================================================
+   DAY-12/STYLE.CSS — Examen romántico "¿Cuánto conoces a tu novio?"
+   Estilos aislados a .day-12 y dialog.modal--day-12 · keyframes prefijo day12
+   ========================================================================== */
+
+dialog.modal--day-12 {
+  max-width: 560px;
+  padding: 24px 18px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(239, 206, 141, 0.58);
+  background:
+    radial-gradient(circle at top center, rgba(239, 206, 141, 0.16), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(185, 43, 69, 0.2), transparent 55%),
+    linear-gradient(168deg, #172d25 0%, #223e33 48%, #14261f 100%);
+  color: #fffaf0;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+}
+
+dialog.modal--day-12 #close {
+  margin-top: 20px;
+  background: linear-gradient(145deg, #b92b45, #841b30);
+  border: 1px solid rgba(239, 206, 141, 0.65);
+  color: #fffdf8;
+}
+
+.day-12 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-12 button:focus-visible,
+.day-12 [tabindex="-1"]:focus-visible {
+  outline: 2.5px solid #ffe6b4;
+  outline-offset: 3px;
+}
+
+/* Luces navideñas */
+.day-12 .day12-lights {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.day-12 .day12-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffe3a8;
+  box-shadow: 0 0 9px rgba(255, 227, 168, 0.85);
+  animation: day12Twinkle 3s ease-in-out infinite;
+}
+
+.day-12 .day12-lights span:nth-child(2n) {
+  background: #f6c4d0;
+  box-shadow: 0 0 9px rgba(246, 196, 208, 0.8);
+  animation-delay: 0.7s;
+}
+
+.day-12 .day12-lights span:nth-child(3n) {
+  background: #df4d68;
+  box-shadow: 0 0 9px rgba(223, 77, 104, 0.8);
+  animation-delay: 1.4s;
+}
+
+@keyframes day12Twinkle {
+  0%, 100% { opacity: 0.52; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+.day-12 .day12-header { margin-bottom: 14px; }
+
+.day-12 .day12-kicker {
+  margin: 0 0 6px;
+  font: 600 11.5px/1.4 var(--font-ui);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f3d79e;
+}
+
+.day-12 .day12-main-title {
+  margin: 0;
+  font: italic 700 clamp(22px, 5.8vw, 27px)/1.28 var(--font-serif);
+  color: #fff8eb;
+}
+
+/* ================= INTRODUCCIÓN ================= */
+.day-12 .day12-stage {
+  margin: 0 auto 14px;
+  max-width: 370px;
+}
+
+.day-12 .day12-intro-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-12 .day12-host-bob {
+  animation: day12HostBob 2.8s ease-in-out infinite;
+}
+
+@keyframes day12HostBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.day-12 .day12-notebook-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day12NotebookOpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes day12NotebookOpen {
+  from { opacity: 0; transform: scaleX(0.55); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+.day-12 .day12-pencil-write {
+  animation: day12PencilWrite 1.8s ease-in-out infinite;
+}
+
+@keyframes day12PencilWrite {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-7px, 2px) rotate(-6deg); }
+  65% { transform: translate(-3px, -3px) rotate(4deg); }
+}
+
+.day-12 .day12-exam-sheet {
+  margin: 0 auto 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(170deg, #fffdf8 0%, #f7ead0 100%);
+  color: #3f2b21;
+  border: 1.5px dashed #cfa055;
+  text-align: left;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.day-12 .day12-exam-stamp {
+  margin: 0 0 8px;
+  text-align: center;
+  font: 700 14px var(--font-ui);
+  letter-spacing: 0.16em;
+  color: #a8253f;
+}
+
+.day-12 .day12-exam-meta {
+  margin: 0;
+  font: 14px/1.6 var(--font-ui);
+}
+
+.day-12 .day12-exam-meta > div { margin-bottom: 3px; }
+.day-12 .day12-exam-meta dt { display: inline; font-weight: 700; color: #204c3b; }
+.day-12 .day12-exam-meta dd { display: inline; margin: 0 0 0 5px; }
+
+.day-12 .day12-letter-card {
+  margin: 0 auto 18px;
+  padding: 20px 17px;
+  border-radius: 18px;
+  text-align: left;
+  background:
+    radial-gradient(circle at top right, rgba(246, 196, 208, 0.22), transparent 55%),
+    linear-gradient(172deg, #fffdf8 0%, #f5e6cc 100%);
+  color: #3d2a20;
+  border: 1.5px solid rgba(206, 166, 114, 0.68);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+}
+
+.day-12 .day12-hand-copy {
+  font-family: var(--font-hand);
+  font-size: 17.5px;
+  line-height: 1.8;
+}
+
+.day-12 .day12-hand-copy p {
+  margin: 0 0 13px;
+  font-size: inherit;
+  line-height: 1.8;
+  white-space: normal;
+}
+
+.day-12 .day12-hand-copy p:last-child { margin-bottom: 0; }
+
+.day-12 .day12-sign {
+  text-align: center;
+  font-weight: 700;
+  color: #a42a44;
+  font-size: 19px;
+}
+
+.day-12 .day12-primary-btn,
+.day-12 .day12-save-prize-btn {
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1.5px solid #f7dfa9;
+  background: linear-gradient(145deg, #c93450, #8c1e34);
+  color: #fffdf8;
+  font: 600 15.5px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.day-12 .day12-primary-btn:hover,
+.day-12 .day12-save-prize-btn:hover { filter: brightness(1.06); }
+
+/* ================= QUIZ HUD & TARJETA ================= */
+.day-12 .day12-quiz {
+  animation: day12FadeIn 0.4s ease both;
+}
+
+@keyframes day12FadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-12 .day12-resume-pill {
+  margin: 0 auto 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(246, 196, 208, 0.2);
+  border: 1px solid rgba(246, 196, 208, 0.55);
+  color: #ffe6ee;
+  font: 600 12.5px var(--font-ui);
+  width: fit-content;
+}
+
+.day-12 .day12-hud {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 248, 235, 0.08);
+  border: 1px solid rgba(239, 206, 141, 0.35);
+}
+
+.day-12 .day12-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font: 700 13px var(--font-ui);
+  color: #fce2a6;
+}
+
+.day-12 .day12-wallet-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(185, 43, 69, 0.35);
+  border: 1px solid rgba(246, 196, 208, 0.5);
+  color: #fff6e6;
+  transition: transform 0.25s ease;
+}
+
+.day-12 .day12-wallet-pill.is-bump {
+  animation: day12WalletBump 0.5s ease;
+}
+
+@keyframes day12WalletBump {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.16); }
+}
+
+.day-12 .day12-hearts-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  color: rgba(246, 196, 208, 0.38);
+}
+
+.day-12 .day12-hearts-bar span.is-done {
+  color: #f48ba6;
+  text-shadow: 0 0 8px rgba(244, 139, 166, 0.7);
+}
+
+.day-12 .day12-hearts-bar span.is-current {
+  color: #ffe3a8;
+  transform: scale(1.22);
+}
+
+.day-12 .day12-q-card {
+  padding: 18px 15px 20px;
+  border-radius: 20px;
+  background: linear-gradient(172deg, #fffdf8 0%, #f6ead4 100%);
+  color: #3d2920;
+  border: 1.5px solid rgba(214, 174, 114, 0.75);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+}
+
+.day-12 .day12-q-visual {
+  margin: 0 auto 12px;
+  max-width: 240px;
+}
+
+.day-12 .day12-q-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Animaciones especiales Q3 (postre -> corazón) y Q5 (regalo -> corazón) */
+.day-12 .day12-q3-dessert,
+.day-12 .day12-q3-heart {
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.day-12 .day12-q3-heart { opacity: 0; transform: scale(0.4); }
+.day-12 .day12-q-visual.is-celebrate .day12-q3-dessert { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+.day-12 .day12-q-visual.is-celebrate .day12-q3-heart { opacity: 1; transform: scale(1.08); }
+
+.day-12 .day12-q5-lid,
+.day-12 .day12-q5-heart {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.day-12 .day12-q5-heart { opacity: 0; transform: translateY(16px) scale(0.5); }
+.day-12 .day12-q-visual.is-celebrate .day12-q5-lid { transform: translateY(-20px) rotate(-10deg); opacity: 0.25; }
+.day-12 .day12-q-visual.is-celebrate .day12-q5-heart { opacity: 1; transform: translateY(-10px) scale(1.1); }
+
+.day-12 .day12-q-text {
+  margin: 0 0 16px;
+  font: 700 clamp(18px, 4.8vw, 21px)/1.35 var(--font-serif);
+  color: #3d2228;
+}
+
+.day-12 .day12-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day-12 .day12-opt-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #d7be92;
+  background: #ffffff;
+  color: #3d2920;
+  font: 600 15px/1.35 var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.day-12 .day12-opt-btn:hover:not(:disabled) {
+  border-color: #c95f7a;
+  background: #fff6f8;
+  transform: translateY(-1px);
+}
+
+.day-12 .day12-opt-btn.is-wrong {
+  border-color: #d67686;
+  background: #fdeef1;
+  animation: day12Shake 0.36s ease;
+}
+
+.day-12 .day12-opt-btn.is-correct {
+  border-color: #3f8a64;
+  background: linear-gradient(155deg, #e3f8ec, #cbf0dc);
+  color: #184a32;
+  box-shadow: 0 0 0 2px rgba(63, 138, 100, 0.24);
+}
+
+.day-12 .day12-opt-btn.is-all-correct {
+  border-color: #d49c3d;
+  background: linear-gradient(155deg, #fff5dc, #fde0e8);
+  color: #7c233a;
+  box-shadow: 0 0 0 2px rgba(212, 156, 61, 0.35);
+}
+
+@keyframes day12Shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.day-12 .day12-feedback {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font: 600 15px/1.55 var(--font-serif);
+  white-space: pre-line;
+  animation: day12FadeIn 0.3s ease both;
+}
+
+.day-12 .day12-feedback.is-wrong {
+  background: #fdeef2;
+  border: 1px solid #e6a4b4;
+  color: #8f2d46;
+}
+
+.day-12 .day12-feedback.is-ok {
+  background: #eaf8f0;
+  border: 1px solid #86c7a5;
+  color: #1d583d;
+}
+
+.day-12 .day12-infinity-box {
+  margin: 14px auto 0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #fff3f7, #fff7e2);
+  border: 1.5px solid #e7b5c3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #9e2945;
+}
+
+.day-12 .day12-infinity-label { font: 600 13.5px var(--font-ui); }
+.day-12 .day12-infinity-num { font: 700 28px/1 var(--font-serif); color: #c42e4c; }
+
+/* ================= CUPÓN DE PREMIO ================= */
+.day-12 .day12-coupon-stage {
+  margin-top: 16px;
+  animation: day12FadeIn 0.45s ease both;
+}
+
+.day-12 .day12-coupon {
+  margin: 0 auto 14px;
+  max-width: 340px;
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(246, 196, 208, 0.28), transparent 55%),
+    linear-gradient(170deg, #fffdf7 0%, #f8e9ca 100%);
+  color: #462a21;
+  border: 2px dashed #c89742;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+  transition: transform 0.45s ease, opacity 0.42s ease;
+}
+
+.day-12 .day12-coupon.is-tucking {
+  transform: translateY(-60px) scale(0.35);
+  opacity: 0;
+}
+
+.day-12 .day12-coupon-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font: 700 11.5px var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #965e23;
+}
+
+.day-12 .day12-coupon-kj {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #a82944;
+  color: #fff8eb;
+}
+
+.day-12 .day12-coupon-icon {
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.day-12 .day12-coupon-vale {
+  margin: 0;
+  font: italic 14px var(--font-serif);
+  color: #8c5d43;
+}
+
+.day-12 .day12-coupon-name {
+  margin: 4px 0 10px;
+  font: 700 18.5px/1.3 var(--font-serif);
+  color: #8f223b;
+}
+
+.day-12 .day12-coupon-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(186, 140, 74, 0.48);
+  font: 600 12.5px var(--font-ui);
+  color: #6b4634;
+}
+
+.day-12 .day12-coupon-seal {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #b92b45;
+  color: #fff6e6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+/* ================= CELEBRACIÓN & CERTIFICADO ================= */
+.day-12 .day12-final {
+  animation: day12FadeIn 0.55s ease both;
+}
+
+.day-12 .day12-victory-banner {
+  margin-bottom: 18px;
+}
+
+.day-12 .day12-medal-svg {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 0 auto 8px;
+  animation: day12MedalPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes day12MedalPop {
+  from { opacity: 0; transform: scale(0.7) translateY(-10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.day-12 .day12-victory-title {
+  margin: 0 0 4px;
+  font: 700 clamp(22px, 6vw, 27px)/1.2 var(--font-serif);
+  color: #ffe4a6;
+  letter-spacing: 0.04em;
+}
+
+.day-12 .day12-victory-sub {
+  margin: 0;
+  font: italic 17px var(--font-serif);
+  color: #f8cad6;
+}
+
+.day-12 .day12-certificate {
+  margin: 0 auto 22px;
+  padding: 10px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #e7c275, #b88735, #f0d28d);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.4);
+}
+
+.day-12 .day12-cert-inner {
+  padding: 20px 16px 18px;
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at top center, rgba(246, 196, 208, 0.2), transparent 55%),
+    linear-gradient(175deg, #fffdf7 0%, #f6e7c8 100%);
+  color: #3f2b20;
+  border: 1.5px double #c4923e;
+}
+
+.day-12 .day12-cert-heading {
+  margin: 0 0 10px;
+  font: 700 15px var(--font-serif);
+  letter-spacing: 0.18em;
+  color: #9e2741;
+}
+
+.day-12 .day12-cert-lead {
+  margin: 0 0 14px;
+  font: italic 16px/1.55 var(--font-serif);
+  color: #462e23;
+}
+
+.day-12 .day12-cert-details {
+  margin: 0 0 14px;
+  text-align: left;
+  font: 14.5px/1.6 var(--font-ui);
+}
+
+.day-12 .day12-cert-details > div { margin-bottom: 6px; }
+.day-12 .day12-cert-details dt { display: inline; font-weight: 700; color: #204c3b; }
+.day-12 .day12-cert-details dd { display: inline; margin: 0 0 0 5px; }
+
+.day-12 .day12-gold-seal {
+  margin: 0 auto;
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #c79134;
+  background: linear-gradient(145deg, #fce8b2, #e9bf63);
+  color: #6b3c0b;
+  font: 700 11.5px var(--font-ui);
+  letter-spacing: 0.1em;
+  box-shadow: 0 4px 12px rgba(184, 135, 53, 0.35);
+  animation: day12SealStamp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes day12SealStamp {
+  from { opacity: 0; transform: scale(1.3) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(-2deg); }
+}
+
+/* ================= BILLETERITA DE PREMIOS ================= */
+.day-12 .day12-wallet-section {
+  margin: 0 auto 22px;
+  padding: 20px 14px;
+  border-radius: 20px;
+  background: rgba(255, 248, 235, 0.08);
+  border: 1.5px solid rgba(239, 206, 141, 0.42);
+}
+
+.day-12 .day12-wallet-title {
+  margin: 0 0 4px;
+  font: italic 700 22px var(--font-serif);
+  color: #ffe6b4;
+}
+
+.day-12 .day12-wallet-sub {
+  margin: 0 0 14px;
+  font: 14.5px var(--font-ui);
+  color: #f6c4d0;
+}
+
+.day-12 .day12-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.day-12 .day12-wallet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 12px 9px 10px;
+  border-radius: 14px;
+  border: 1.5px dashed #cfa055;
+  background: linear-gradient(170deg, #fffdf8 0%, #f7e9cc 100%);
+  color: #462a21;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.day-12 .day12-wallet-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.day-12 .day12-wallet-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.day-12 .day12-wc-num {
+  font: 700 10.5px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9e6625;
+}
+
+.day-12 .day12-wc-icon { font-size: 24px; line-height: 1.1; }
+.day-12 .day12-wc-name { font: 700 13px/1.3 var(--font-serif); color: #8c233b; }
+.day-12 .day12-wc-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(185, 43, 69, 0.12);
+  color: #8c233b;
+  font: 600 10.5px var(--font-ui);
+}
+
+/* Visor de cupón ampliado interno */
+.day-12 .day12-coupon-viewer {
+  margin: 0 auto 14px;
+  animation: day12FadeIn 0.3s ease both;
+}
+
+.day-12 .day12-viewer-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(172deg, #fffdf7 0%, #f8e8c7 100%);
+  color: #462a21;
+  border: 2px solid #d49c3d;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+}
+
+.day-12 .day12-coupon-status {
+  margin: 0 0 10px;
+  font: 600 13px var(--font-ui);
+  color: #205c43;
+}
+
+.day-12 .day12-viewer-close {
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #b92b45;
+  background: #fff4f6;
+  color: #96223a;
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+}
+
+.day-12 .day12-delivery-note {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(20, 40, 32, 0.65);
+  border: 1px solid rgba(239, 206, 141, 0.3);
+  font: 13.5px/1.55 var(--font-ui);
+  color: #f6ebd6;
+}
+
+.day-12 .day12-delivery-note p { margin: 0 0 6px; }
+.day-12 .day12-delivery-note p:last-child { margin-bottom: 0; }
+
+/* Cuenta regresiva */
+.day-12 .day12-countdown-card {
+  padding: 14px 12px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(168, 36, 61, 0.35), rgba(26, 52, 42, 0.72));
+  border: 1px solid rgba(246, 196, 208, 0.42);
+}
+
+.day-12 .day12-cd-title {
+  margin: 0 0 10px;
+  font: italic 16px var(--font-serif);
+  color: #ffe6b4;
+}
+
+.day-12 .day12-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.day-12 .day12-cd-unit {
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: rgba(255, 250, 240, 0.12);
+  border: 1px solid rgba(239, 206, 141, 0.34);
+}
+
+.day-12 .day12-cd-unit strong {
+  display: block;
+  font: 700 20px/1.1 var(--font-serif);
+  color: #fff8eb;
+}
+
+.day-12 .day12-cd-unit span {
+  font: 600 10.5px var(--font-ui);
+  color: #f6c4d0;
+  text-transform: uppercase;
+}
+
+.day-12 .day12-cd-arrived {
+  margin: 8px 0 0;
+  font: 700 16px var(--font-serif);
+  color: #ffe6b4;
+}
+
+/* Corazones finales abrazándose */
+.day-12 .day12-hug-ending {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(190, 145, 92, 0.42);
+}
+
+.day-12 .day12-hug-svg {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.day-12 .day12-end-k { animation: day12HugK 2.6s ease-in-out infinite alternate; }
+.day-12 .day12-end-j { animation: day12HugJ 2.6s ease-in-out infinite alternate; }
+
+@keyframes day12HugK {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(10px); }
+}
+@keyframes day12HugJ {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-10px); }
+}
+
+.day-12 .day12-replay-wrap { margin-top: 6px; }
+
+.day-12 .day12-replay-btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(239, 206, 141, 0.68);
+  background: rgba(255, 248, 235, 0.12);
+  color: #fff6e6;
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.day-12 .day12-replay-btn:hover { background: rgba(255, 248, 235, 0.22); }
+
+/* Partículas */
+.day-12 .day12-fx-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.day-12 .day12-fx-item {
+  position: fixed;
+  bottom: -24px;
+  animation: day12FxRise var(--dur, 2.5s) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes day12FxRise {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translate(var(--sway, 0px), -82vh) scale(1.16) rotate(26deg); opacity: 0; }
+}
+
+/* Móviles estrechos */
+@media (max-width: 380px) {
+  dialog.modal--day-12 { padding: 20px 12px 22px; }
+  .day-12 .day12-letter-card,
+  .day-12 .day12-q-card { padding: 16px 13px; }
+  .day-12 .day12-hand-copy { font-size: 16px; }
+}
+
+@media (max-width: 339px) {
+  .day-12 .day12-wallet-grid { grid-template-columns: 1fr; }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .day-12 *,
+  .day-12 *::before,
+  .day-12 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
