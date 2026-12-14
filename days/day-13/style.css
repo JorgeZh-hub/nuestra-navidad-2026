@@ -1,0 +1,650 @@
+/* ==========================================================================
+   DAY-13/STYLE.CSS — Noche romántica estrellada ("Más que ayer, pero menos que mañana")
+   Estilos aislados a .day-13 y dialog.modal--day-13 · keyframes prefijo day13
+   ========================================================================== */
+
+dialog.modal--day-13 {
+  max-width: 560px;
+  padding: 24px 18px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(242, 207, 136, 0.52);
+  background:
+    radial-gradient(circle at top center, rgba(246, 196, 208, 0.14), transparent 48%),
+    radial-gradient(circle at bottom right, rgba(138, 32, 57, 0.24), transparent 55%),
+    linear-gradient(170deg, #101a33 0%, #19294d 50%, #141c36 100%);
+  color: #fffaf0;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62);
+}
+
+dialog.modal--day-13 #close {
+  margin-top: 20px;
+  background: linear-gradient(145deg, #b2314f, #7a1c33);
+  border: 1px solid rgba(242, 207, 136, 0.65);
+  color: #fffdf8;
+}
+
+.day-13 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-13 button:focus-visible {
+  outline: 2.5px solid #fce4a6;
+  outline-offset: 3px;
+}
+
+/* Luces navideñas cálidas */
+.day-13 .day13-lights {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.day-13 .day13-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fce2a6;
+  box-shadow: 0 0 10px rgba(252, 226, 166, 0.85);
+  animation: day13Twinkle 3.2s ease-in-out infinite;
+}
+
+.day-13 .day13-lights span:nth-child(2n) {
+  background: #f6c4d0;
+  box-shadow: 0 0 9px rgba(246, 196, 208, 0.8);
+  animation-delay: 0.8s;
+}
+
+.day-13 .day13-lights span:nth-child(3n) {
+  background: #e47892;
+  box-shadow: 0 0 9px rgba(228, 120, 146, 0.75);
+  animation-delay: 1.5s;
+}
+
+@keyframes day13Twinkle {
+  0%, 100% { opacity: 0.5; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+/* Pétalos flotantes suaves en cabecera */
+.day-13 .day13-petals-ambient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.day-13 .day13-petal {
+  position: absolute;
+  top: -14px;
+  font-size: 13px;
+  color: rgba(246, 196, 208, 0.72);
+  animation: day13PetalFall 7s linear infinite;
+}
+
+.day-13 .day13-p1 { left: 10%; animation-delay: 0s; }
+.day-13 .day13-p2 { left: 36%; color: rgba(252, 226, 166, 0.78); animation-delay: 1.6s; }
+.day-13 .day13-p3 { left: 68%; animation-delay: 3.1s; }
+.day-13 .day13-p4 { left: 88%; animation-delay: 4.5s; }
+
+@keyframes day13PetalFall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.78; }
+  85% { opacity: 0.55; }
+  100% { transform: translate(-18px, 150px) rotate(140deg); opacity: 0; }
+}
+
+.day-13 .day13-header { margin-bottom: 14px; }
+
+.day-13 .day13-kicker {
+  margin: 0 0 6px;
+  font: 600 11.5px/1.4 var(--font-ui);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f2cf88;
+}
+
+.day-13 .day13-main-title {
+  margin: 0;
+  font: italic 700 clamp(21px, 5.6vw, 27px)/1.28 var(--font-serif);
+  color: #fff8ec;
+}
+
+/* ================= FASE 1: INTRODUCCIÓN ================= */
+.day-13 .day13-sky-stage {
+  margin: 0 auto 16px;
+  max-width: 370px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(242, 207, 136, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.day-13 .day13-sky-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-13 .day13-const-path {
+  stroke-dashoffset: 190;
+  animation: day13DrawHeart 2.4s ease forwards 0.25s;
+}
+
+@keyframes day13DrawHeart {
+  to { stroke-dashoffset: 0; }
+}
+
+.day-13 .day13-const-kj {
+  opacity: 0;
+  animation: day13FadeIn 1.1s ease forwards 1.2s;
+}
+
+@keyframes day13FadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-13 .day13-intro-env {
+  transition: transform 0.55s ease, opacity 0.5s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.day-13 .day13-env-flap {
+  transform-box: fill-box;
+  transform-origin: top center;
+  transition: transform 0.5s ease;
+}
+
+.day-13 .day13-sky-stage.is-opening .day13-env-flap {
+  transform: scaleY(-0.65);
+}
+
+.day-13 .day13-sky-stage.is-opening .day13-intro-env {
+  transform: translateY(10px) scale(1.04);
+  opacity: 0.3;
+}
+
+.day-13 .day13-phrases {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.day-13 .day13-phrase {
+  margin: 0;
+  font: italic 16.5px/1.48 var(--font-serif);
+  color: #fff6e6;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.day-13 .day13-phrase.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.day-13 .day13-phrase-final {
+  font-size: 18.5px;
+  color: #f6c4d0;
+}
+
+.day-13 .day13-intro-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-13 .day13-open-btn,
+.day-13 .day13-action-btn,
+.day-13 .day13-gn-btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #f5dca5;
+  background: linear-gradient(145deg, #c23959, #861e37);
+  color: #fffdf8;
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.day-13 .day13-open-btn { animation: day13FadeIn 0.5s ease both; }
+.day-13 .day13-open-btn:hover,
+.day-13 .day13-action-btn:hover,
+.day-13 .day13-gn-btn:hover { filter: brightness(1.06); }
+
+.day-13 .day13-skip-btn {
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: #e6d7bd;
+  font: 600 12.5px var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ================= FASE 2: CARTA PROTAGONISTA ================= */
+.day-13 .day13-main {
+  animation: day13FadeIn 0.55s ease both;
+}
+
+.day-13 .day13-letter-sheet {
+  margin: 0 auto 24px;
+  padding: 24px 18px 26px;
+  border-radius: 20px;
+  text-align: left;
+  background:
+    radial-gradient(circle at top right, rgba(246, 196, 208, 0.22), transparent 50%),
+    radial-gradient(circle at bottom left, rgba(242, 207, 136, 0.2), transparent 50%),
+    linear-gradient(175deg, #fffdf8 0%, #f5e6cc 100%);
+  color: #3d2922;
+  border: 2px double rgba(196, 152, 86, 0.78);
+  box-shadow:
+    inset 0 0 28px rgba(176, 136, 78, 0.14),
+    0 18px 36px rgba(0, 0, 0, 0.42);
+}
+
+.day-13 .day13-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #b47c32;
+  font-size: 13px;
+}
+
+.day-13 .day13-sheet-kj {
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: rgba(138, 32, 57, 0.1);
+  border: 1px solid rgba(180, 124, 50, 0.45);
+  color: #8a2039;
+  font: 700 13px var(--font-serif);
+  letter-spacing: 0.14em;
+}
+
+.day-13 .day13-hand-copy {
+  font-family: var(--font-hand);
+  font-size: 17.5px;
+  line-height: 1.84;
+}
+
+.day-13 .day13-hand-copy p {
+  margin: 0 0 15px;
+  font-size: inherit;
+  line-height: 1.84;
+  white-space: normal;
+}
+
+.day-13 .day13-hand-copy p:last-child { margin-bottom: 0; }
+
+.day-13 .day13-ornament {
+  margin: 14px auto;
+  max-width: 126px;
+  opacity: 0.92;
+}
+
+.day-13 .day13-ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-13 .day13-highlight {
+  margin: 14px auto 18px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-align: center;
+  background: rgba(246, 196, 208, 0.25);
+  border-left: 3px solid #c94c6a;
+  border-right: 3px solid #c94c6a;
+  font: italic 700 16px/1.45 var(--font-serif);
+  color: #8a2039;
+}
+
+.day-13 .day13-highlight-gold {
+  margin-top: 16px;
+  margin-bottom: 0;
+  background: linear-gradient(145deg, rgba(242, 207, 136, 0.34), rgba(246, 196, 208, 0.28));
+  border-color: #c8953a;
+  color: #7c1f35;
+}
+
+.day-13 .day13-sign-name {
+  text-align: center;
+  font-weight: 700;
+  color: #8a2039;
+  font-size: 19.5px;
+  margin-bottom: 6px;
+}
+
+.day-13 .day13-sign-closing {
+  text-align: center;
+  font-weight: 700;
+  color: #a6324d;
+  font-size: 18.5px;
+}
+
+/* ================= 5. ¿CUÁNTO ME QUIERE MI NOVIO? ================= */
+.day-13 .day13-love-meter {
+  margin: 0 auto 22px;
+  padding: 20px 15px 22px;
+  border-radius: 20px;
+  background: rgba(255, 248, 235, 0.08);
+  border: 1.5px solid rgba(242, 207, 136, 0.42);
+}
+
+.day-13 .day13-section-title {
+  margin: 0 0 10px;
+  font: italic 700 clamp(19px, 5.2vw, 23px)/1.3 var(--font-serif);
+  color: #fce4a6;
+}
+
+.day-13 .day13-heart-stage {
+  margin: 0 auto 10px;
+  width: 100%;
+  max-width: 260px;
+  overflow: hidden;
+}
+
+.day-13 .day13-grow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-13 .day13-grow-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.62);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.day-13 .day13-infinity-final {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.65);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.day-13 .day13-heart-stage.is-infinity .day13-grow-heart {
+  opacity: 0;
+  transform: scale(1.55);
+}
+
+.day-13 .day13-heart-stage.is-infinity .day13-infinity-final {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.day-13 .day13-love-msg {
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(246, 196, 208, 0.16);
+  border: 1px solid rgba(246, 196, 208, 0.45);
+  color: #ffeaf0;
+  font: italic 16px/1.45 var(--font-serif);
+  animation: day13FadeIn 0.32s ease both;
+}
+
+.day-13 .day13-love-infinity-note {
+  margin: 0 auto 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(242, 207, 136, 0.16);
+  border: 1px solid rgba(242, 207, 136, 0.52);
+  color: #fff6e4;
+  font: 15px/1.55 var(--font-serif);
+  animation: day13FadeIn 0.45s ease both;
+}
+
+.day-13 .day13-love-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-13 .day13-reset-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 207, 136, 0.58);
+  background: transparent;
+  color: #f6e0b3;
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+}
+
+/* ================= 6. AYER, HOY Y MAÑANA ================= */
+.day-13 .day13-trio-section {
+  margin: 0 auto 22px;
+}
+
+.day-13 .day13-trio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.day-13 .day13-trio-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 16px 14px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(242, 207, 136, 0.46);
+  background: linear-gradient(160deg, rgba(255, 248, 235, 0.12), rgba(138, 32, 57, 0.2));
+  color: #fff8ec;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.day-13 .day13-trio-card:hover {
+  transform: translateY(-2px);
+  border-color: #f6c4d0;
+}
+
+.day-13 .day13-trio-card.is-open {
+  background: linear-gradient(165deg, #fffdf8 0%, #f7e9cf 100%);
+  color: #422720;
+  border-color: #d4a246;
+}
+
+.day-13 .day13-trio-heart {
+  color: #e67693;
+  line-height: 1;
+}
+.day-13 .day13-th-1 { font-size: 20px; }
+.day-13 .day13-th-2 { font-size: 28px; color: #d65576; }
+.day-13 .day13-th-3 { font-size: 36px; color: #b92d4d; }
+
+.day-13 .day13-trio-label {
+  font: 700 13px var(--font-ui);
+  letter-spacing: 0.18em;
+  color: #f4d697;
+}
+
+.day-13 .day13-trio-card.is-open .day13-trio-label {
+  color: #8a2039;
+}
+
+.day-13 .day13-trio-hint {
+  font: 600 12px var(--font-ui);
+  color: #f6c4d0;
+}
+
+.day-13 .day13-trio-msg {
+  font-family: var(--font-hand);
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: #422720;
+  animation: day13FadeIn 0.38s ease both;
+}
+
+.day-13 .day13-trio-banner {
+  margin: 14px auto 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(178, 49, 79, 0.42), rgba(242, 207, 136, 0.24));
+  border: 1.5px solid #f2cf88;
+  font: italic 700 18px var(--font-serif);
+  color: #fff6e4;
+  animation: day13FadeIn 0.45s ease both;
+}
+
+/* ================= 7. DESPEDIDA DE BUENAS NOCHES ================= */
+.day-13 .day13-goodnight {
+  padding: 20px 16px 22px;
+  border-radius: 20px;
+  background: linear-gradient(170deg, rgba(16, 26, 51, 0.92), rgba(32, 22, 46, 0.92));
+  border: 1.5px solid rgba(242, 207, 136, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+.day-13 .day13-night-scene {
+  margin: 0 auto 14px;
+  max-width: 290px;
+}
+
+.day-13 .day13-night-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.day-13 .day13-moon-glow {
+  opacity: 0.45;
+  transition: opacity 0.9s ease;
+}
+
+.day-13 .day13-moon-shape {
+  transition: filter 0.9s ease;
+}
+
+.day-13 .day13-gn-stars {
+  opacity: 0.22;
+  transition: opacity 0.95s ease, filter 0.95s ease;
+}
+
+.day-13 .day13-gn-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.day-13 .day13-night-scene.is-lit .day13-moon-glow { opacity: 1; }
+.day-13 .day13-night-scene.is-lit .day13-moon-shape { filter: drop-shadow(0 0 10px rgba(252, 228, 166, 0.9)); }
+.day-13 .day13-night-scene.is-lit .day13-gn-stars {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 229, 153, 0.85));
+}
+.day-13 .day13-night-scene.is-lit .day13-gn-heart {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 8px rgba(246, 196, 208, 0.85));
+}
+
+.day-13 .day13-gn-copy {
+  margin: 0 auto 16px;
+  font-family: var(--font-hand);
+  font-size: 17.5px;
+  line-height: 1.78;
+  color: #fff6e6;
+}
+
+.day-13 .day13-gn-copy p {
+  margin: 0 0 11px;
+  font-size: inherit;
+  line-height: 1.78;
+}
+
+.day-13 .day13-gn-copy p:last-child { margin-bottom: 0; }
+
+.day-13 .day13-gn-sign {
+  color: #f8cad6;
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.day-13 .day13-gn-final {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(246, 196, 208, 0.16);
+  border: 1px solid rgba(242, 207, 136, 0.52);
+  color: #fff8eb;
+  font: italic 16px/1.55 var(--font-serif);
+  animation: day13FadeIn 0.45s ease both;
+}
+
+.day-13 .day13-gn-final p { margin: 0 0 6px; }
+.day-13 .day13-gn-final p:last-child { margin-bottom: 0; }
+.day-13 .day13-gn-dreams { color: #fce4a6; font-weight: 700; font-style: normal; }
+
+/* Partículas aisladas */
+.day-13 .day13-fx-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.day-13 .day13-fx-item {
+  position: fixed;
+  bottom: -24px;
+  animation: day13FxRise var(--dur, 2.5s) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes day13FxRise {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  18% { opacity: 0.96; }
+  100% { transform: translate(var(--sway, 0px), -80vh) scale(1.16) rotate(22deg); opacity: 0; }
+}
+
+/* Móviles estrechos */
+@media (max-width: 380px) {
+  dialog.modal--day-13 { padding: 20px 12px 22px; }
+  .day-13 .day13-letter-sheet { padding: 20px 14px; }
+  .day-13 .day13-hand-copy,
+  .day-13 .day13-gn-copy { font-size: 16px; }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .day-13 *,
+  .day-13 *::before,
+  .day-13 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .day-13 .day13-phrase,
+  .day-13 .day13-const-kj {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
