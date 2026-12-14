@@ -105,6 +105,14 @@ export const SURPRISES = {
     html: 'days/day-12/content.html',
     css: 'days/day-12/style.css',
     script: 'days/day-12/script.js'
+  },
+  13: {
+    id: 'day-13',
+    title: 'Más que ayer, pero menos que mañana',
+    theme: 'modal--day-13',
+    html: 'days/day-13/content.html',
+    css: 'days/day-13/style.css',
+    script: 'days/day-13/script.js'
   }
 };
 

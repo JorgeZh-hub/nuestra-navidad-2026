@@ -1,0 +1,330 @@
+<div class="day-13">
+  <!-- Guirnalda navideña nocturna cálida -->
+  <div class="day13-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Pétalos flotantes sutiles -->
+  <div class="day13-petals-ambient" aria-hidden="true">
+    <span class="day13-petal day13-p1">❀</span>
+    <span class="day13-petal day13-p2">✦</span>
+    <span class="day13-petal day13-p3">✿</span>
+    <span class="day13-petal day13-p4">❀</span>
+  </div>
+
+  <header class="day13-header">
+    <p class="day13-kicker">✦ 13 de diciembre de 2026 · Bajo el cielo estrellado ✦</p>
+    <h2 class="day13-main-title">Más que ayer, pero menos que mañana</h2>
+  </header>
+
+  <!-- ================= FASE 1: INTRODUCCIÓN ANIMADA (<= 4.5s) ================= -->
+  <section class="day13-intro" data-day13-intro aria-label="Introducción en noche estrellada">
+    <div class="day13-sky-stage" data-day13-sky-stage aria-hidden="true">
+      <svg class="day13-sky-svg" viewBox="0 0 340 212" role="img" aria-label="Cielo nocturno donde las estrellas se unen en un corazón con K y J sobre un sobre con sello dorado">
+        <defs>
+          <linearGradient id="day13NightSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d162c" />
+            <stop offset="60%" stop-color="#19294d" />
+            <stop offset="100%" stop-color="#2c243d" />
+          </linearGradient>
+          <radialGradient id="day13MoonHalo" cx="20%" cy="22%" r="32%">
+            <stop offset="0%" stop-color="#fff0c2" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#fff0c2" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect x="0" y="0" width="340" height="212" rx="18" fill="url(#day13NightSky)" />
+        <rect x="0" y="0" width="340" height="212" rx="18" fill="url(#day13MoonHalo)" />
+
+        <!-- Luna iluminada -->
+        <path d="M54 24 A19 19 0 1 0 74 54 A14.5 14.5 0 1 1 54 24 Z" fill="#fce4a6" />
+
+        <!-- Estrellitas de fondo -->
+        <g fill="#fff2cc" opacity="0.82">
+          <circle cx="98" cy="24" r="1.4" />
+          <circle cx="268" cy="28" r="1.7" />
+          <circle cx="304" cy="54" r="1.5" />
+          <circle cx="290" cy="96" r="1.3" />
+          <circle cx="42" cy="86" r="1.5" />
+          <circle cx="246" cy="58" r="1.2" />
+        </g>
+
+        <!-- Constelación de estrellas que se une en forma de corazón con K y J -->
+        <g class="day13-constellation">
+          <path class="day13-const-path" d="M170 46 C170 28 136 22 132 42 C128 62 170 88 170 88 C170 88 212 62 208 42 C204 22 170 28 170 46 Z" fill="rgba(246,196,208,0.1)" stroke="#f6d892" stroke-width="1.5" stroke-dasharray="190" />
+          <g fill="#ffe9b3">
+            <circle cx="170" cy="46" r="2.6" />
+            <circle cx="148" cy="30" r="2.4" />
+            <circle cx="132" cy="44" r="2.5" />
+            <circle cx="142" cy="66" r="2.3" />
+            <circle cx="170" cy="88" r="2.8" />
+            <circle cx="198" cy="66" r="2.3" />
+            <circle cx="208" cy="44" r="2.5" />
+            <circle cx="192" cy="30" r="2.4" />
+          </g>
+          <text class="day13-const-kj" x="170" y="62" text-anchor="middle" fill="#fff5df" font-size="14" font-weight="700" font-family="Georgia, serif" letter-spacing="1.5">K y J</text>
+        </g>
+
+        <!-- Sobre con sello dorado de corazón -->
+        <g transform="translate(106, 114)">
+          <g class="day13-intro-env">
+            <rect x="0" y="10" width="128" height="76" rx="10" fill="#fff8eb" stroke="#e2be79" stroke-width="2" />
+            <path class="day13-env-flap" d="M3 13 L64 52 L125 13" fill="#f4e3c3" stroke="#e2be79" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M5 83 L48 48 M123 83 L80 48" stroke="#e6cc9b" stroke-width="1.3" />
+            <!-- Sello dorado de corazón -->
+            <circle cx="64" cy="50" r="14" fill="#d9a441" stroke="#fff2c4" stroke-width="1.8" />
+            <path d="M64 49 C64 45.5 58 44 58 48 C58 51.5 64 55.5 64 55.5 C64 55.5 70 51.5 70 48 C70 44 64 45.5 64 49 Z" fill="#fff8e8" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="day13-phrases" aria-live="polite">
+      <p class="day13-phrase" data-day13-phrase="0">Hoy se me hizo un poquito tarde, mi amor...</p>
+      <p class="day13-phrase" data-day13-phrase="1">Pero no podía dejar que terminara el día sin regalarte unas palabritas.</p>
+      <p class="day13-phrase day13-phrase-final" data-day13-phrase="2">Hay algo que quiero recordarte hoy.</p>
+    </div>
+
+    <div class="day13-intro-actions">
+      <button type="button" class="day13-open-btn" data-day13-open hidden>
+        Abrir mi cartita
+      </button>
+      <button type="button" class="day13-skip-btn" data-day13-skip>
+        Omitir introducción
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= FASE 2: CARTA PROTAGONISTA E INTERACCIONES ================= -->
+  <div class="day13-main" data-day13-main hidden>
+    <!-- 3 & 4. CARTA PRINCIPAL SOBRE PAPEL CREMA -->
+    <article class="day13-letter-sheet" aria-label="Carta principal del 13 de diciembre">
+      <div class="day13-sheet-header" aria-hidden="true">
+        <span>✦</span>
+        <span class="day13-sheet-kj">K y J</span>
+        <span>✦</span>
+      </div>
+
+      <div class="day13-hand-copy">
+        <p>Buenas noches, mi niña hermosa.</p>
+        <p>Perdóname por haberme tardado tanto en subir tu sorpresita de hoy, mi amor. Se me hizo un poquito tarde, pero no quería que terminara el día sin dejarte unas palabritas y recordarte lo mucho que te quiero.</p>
+        <p>Si me pidieran describir a la chica de mis sueños, simplemente mostraría una fotito tuya, amor mío. Porque no me alcanzan las palabras para describir lo bonito que se siente saber que eres mi novia.</p>
+        <p>En ocasiones aún me sorprende poder decirte «mi amor» sin miedo, saber que tengo a la chica más linda del mundo en mi vida.</p>
+        <p>Quién diría que aquel muchacho que tanto buscaba la manera de coincidir contigo ahora tiene la dicha de llamarte su novia, jjjjj.</p>
+
+        <!-- Ilustración sutil 1: Dos asientos de bus juntos (referencia a la 16) -->
+        <div class="day13-ornament" aria-hidden="true">
+          <svg viewBox="0 0 110 46">
+            <rect x="16" y="10" width="28" height="20" rx="5" fill="#e597ac" stroke="#8f4156" stroke-width="1.5" />
+            <rect x="14" y="28" width="32" height="8" rx="3" fill="#cf768e" stroke="#8f4156" stroke-width="1.4" />
+            <rect x="66" y="10" width="28" height="20" rx="5" fill="#7c98b3" stroke="#3c5670" stroke-width="1.5" />
+            <rect x="64" y="28" width="32" height="8" rx="3" fill="#5e7c99" stroke="#3c5670" stroke-width="1.4" />
+            <path d="M55 15 C55 11.5 49 10 49 13.5 C49 16.8 55 20.5 55 20.5 C55 20.5 61 16.8 61 13.5 C61 10 55 11.5 55 15 Z" fill="#b93250" />
+            <text x="55" y="42" text-anchor="middle" fill="#8b6546" font-size="8.5" font-weight="700" font-family="sans-serif">✦ 16 ✦</text>
+          </svg>
+        </div>
+
+        <p>Eres mi primer pensamiento del día, la razón por la que reviso mi celular con tanta ilusión, la razón por la que canto canciones de amor y uno de mis motivos para sonreír todos los días.</p>
+
+        <blockquote class="day13-highlight">Eres mi primer pensamiento del día.</blockquote>
+
+        <!-- Ilustración sutil 2: Celular recibiendo un corazoncito -->
+        <div class="day13-ornament" aria-hidden="true">
+          <svg viewBox="0 0 96 52">
+            <rect x="33" y="4" width="30" height="44" rx="6" fill="#233457" stroke="#c89a4e" stroke-width="1.6" />
+            <rect x="37" y="9" width="22" height="32" rx="3" fill="#fffaf0" />
+            <path d="M48 22 C48 18.5 42 17 42 20.8 C42 24.2 48 28 48 28 C48 28 54 24.2 54 20.8 C54 17 48 18.5 48 22 Z" fill="#d9536f" />
+            <text x="18" y="24" fill="#d4a046" font-size="11">✦</text>
+            <text x="72" y="24" fill="#d9536f" font-size="11">♥</text>
+          </svg>
+        </div>
+
+        <p>Sé que no nos vemos mucho, pero siempre te llevo aquí, en mi corazoncito. No importa dónde esté, siempre te llevo conmigo.</p>
+
+        <blockquote class="day13-highlight">Siempre te llevo conmigo.</blockquote>
+
+        <p>Te confieso que cuando te extraño me pongo a mirar nuestras fotitos o, a veces, vuelvo a leer nuestros mensajes.</p>
+
+        <!-- Ilustración sutil 3: Dos marcos de fotografías ilustrados -->
+        <div class="day13-ornament" aria-hidden="true">
+          <svg viewBox="0 0 120 52">
+            <g transform="translate(22, 6) rotate(-7)">
+              <rect x="0" y="0" width="34" height="38" rx="3" fill="#fffdf8" stroke="#c89d58" stroke-width="1.4" />
+              <rect x="4" y="4" width="26" height="24" rx="2" fill="#f7e3e8" />
+              <text x="17" y="20" text-anchor="middle" fill="#c94b68" font-size="11">♥</text>
+            </g>
+            <g transform="translate(64, 8) rotate(7)">
+              <rect x="0" y="0" width="34" height="38" rx="3" fill="#fffdf8" stroke="#c89d58" stroke-width="1.4" />
+              <rect x="4" y="4" width="26" height="24" rx="2" fill="#e6eef8" />
+              <text x="17" y="20" text-anchor="middle" fill="#3a5985" font-size="10" font-weight="700" font-family="Georgia, serif">K&amp;J</text>
+            </g>
+          </svg>
+        </div>
+
+        <p>No puedo evitar sonreír al hacerlo y, de vez en cuando, suspirar al recordar los momentos tan lindos que he pasado a tu lado.</p>
+        <p>Y ahí me pongo a pensar en lo suertudo que soy al poder compartir este pedacito de vida contigo.</p>
+        <p>Mi amor, eres todo lo que alguna vez soñé encontrar en una pareja. Y qué bonito es seguir descubriendo cositas de ti que hacen que me enamore aún más.</p>
+
+        <blockquote class="day13-highlight">Qué bonito es seguir enamorándome de ti.</blockquote>
+
+        <!-- Ilustración sutil 4: Reloj rodeado de corazones -->
+        <div class="day13-ornament" aria-hidden="true">
+          <svg viewBox="0 0 110 50">
+            <circle cx="55" cy="25" r="17" fill="#fffdf8" stroke="#c89a4e" stroke-width="1.8" />
+            <line x1="55" y1="25" x2="55" y2="15" stroke="#8a2039" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="55" y1="25" x2="64" y2="27" stroke="#2c446e" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="55" cy="25" r="2" fill="#c94b68" />
+            <text x="24" y="22" fill="#df728f" font-size="11">♥</text>
+            <text x="80" y="22" fill="#df728f" font-size="11">♥</text>
+            <text x="28" y="39" fill="#d4a046" font-size="10">✦</text>
+            <text x="77" y="39" fill="#d4a046" font-size="10">✦</text>
+          </svg>
+        </div>
+
+        <p>Quiero cuidarte mucho y estar para ti cuando lo necesites, porque tú también me has ayudado cuando más lo necesitaba, aunque quizás ni siquiera te hayas dado cuenta.</p>
+        <p>A veces, después de un día cansado, me basta con recibir un mensajito tuyo o conversar contigo de cualquier cosita para terminar sonriendo solito, jjjjj.</p>
+        <p>Tal vez no te imaginas lo mucho que significan para mí esos pequeños ratitos contigo.</p>
+
+        <!-- Ilustración sutil 5: Dos corazones unidos por un hilo rojo -->
+        <div class="day13-ornament" aria-hidden="true">
+          <svg viewBox="0 0 130 44">
+            <path d="M32 22 Q65 36 98 22" fill="none" stroke="#b92d4a" stroke-width="2" stroke-dasharray="3 2" />
+            <path d="M32 20 C32 15.5 25 14 25 18.5 C25 22.5 32 27 32 27 C32 27 39 22.5 39 18.5 C39 14 32 15.5 32 20 Z" fill="#e0708b" />
+            <path d="M98 20 C98 15.5 91 14 91 18.5 C91 22.5 98 27 98 27 C98 27 105 22.5 105 18.5 C105 14 98 15.5 98 20 Z" fill="#a82742" />
+          </svg>
+        </div>
+
+        <p>Qué ganas de verte, mi preciosa, de abrazarte y quedarme un buen ratito a tu ladito. Ya falta poquito, mi amor.</p>
+        <p>Gracias por permitirme conocerte, quererte y compartir tantos momentos bonitos contigo.</p>
+        <p class="day13-sign-name">Te amo, mi Karina.</p>
+        <p class="day13-sign-closing">Más que ayer, pero menos que mañana. &lt;3</p>
+
+        <blockquote class="day13-highlight day13-highlight-gold">Más que ayer, pero menos que mañana.</blockquote>
+      </div>
+    </article>
+
+    <!-- 5. INTERACCIÓN: ¿CUÁNTO ME QUIERE MI NOVIO? -->
+    <section class="day13-love-meter" aria-label="¿Cuánto me quiere mi novio?">
+      <h3 class="day13-section-title">¿Cuánto me quiere mi novio?</h3>
+
+      <div class="day13-heart-stage" data-day13-heart-stage>
+        <svg class="day13-grow-svg" viewBox="0 0 240 160" role="img" aria-label="Corazón con iniciales K y J que crece con cada toque hasta transformarse en infinito">
+          <!-- Corazón creciente -->
+          <g transform="translate(120, 82)">
+            <g class="day13-grow-heart" data-day13-grow-heart>
+              <path d="M0 -18 C0 -42 -42 -48 -42 -16 C-42 12 0 42 0 42 C0 42 42 12 42 -16 C42 -48 0 -42 0 -18 Z" fill="#cf3d5d" stroke="#f7dfa9" stroke-width="2.4" />
+              <text x="0" y="6" text-anchor="middle" fill="#fffaf0" font-size="16" font-weight="700" font-family="Georgia, serif">K y J</text>
+            </g>
+          </g>
+          <!-- Infinito que aparece al sexto toque -->
+          <g class="day13-infinity-final" data-day13-infinity-final>
+            <text x="120" y="88" text-anchor="middle" fill="#fce2a6" font-size="76" font-weight="700" font-family="Georgia, serif">∞</text>
+            <text x="120" y="132" text-anchor="middle" fill="#f8cad6" font-size="16" font-weight="700" font-family="Georgia, serif" letter-spacing="2">K y J ♥</text>
+          </g>
+        </svg>
+      </div>
+
+      <p class="day13-love-msg" data-day13-love-msg aria-live="polite" hidden></p>
+      <p class="day13-love-infinity-note" data-day13-love-final hidden>
+        No sé cómo medir todo lo que siento por ti, mi amor, pero sí sé que cada día te quiero un poquito más.
+      </p>
+
+      <div class="day13-love-controls">
+        <button type="button" class="day13-action-btn" data-day13-discover-btn>
+          Descubrirlo
+        </button>
+        <button type="button" class="day13-reset-btn" data-day13-reset-love hidden>
+          Volver a descubrirlo
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. AYER, HOY Y MAÑANA -->
+    <section class="day13-trio-section" aria-label="Ayer, hoy y mañana">
+      <div class="day13-trio-grid" role="group" aria-label="Tarjetas de ayer, hoy y mañana">
+        <button type="button" class="day13-trio-card" data-day13-trio="0" aria-expanded="false">
+          <span class="day13-trio-heart day13-th-1" aria-hidden="true">♥</span>
+          <span class="day13-trio-label">AYER</span>
+          <span class="day13-trio-hint" data-day13-trio-hint="0">Tocar</span>
+          <span class="day13-trio-msg" data-day13-trio-msg="0" hidden>Qué bonito fue encontrarte.</span>
+        </button>
+
+        <button type="button" class="day13-trio-card" data-day13-trio="1" aria-expanded="false">
+          <span class="day13-trio-heart day13-th-2" aria-hidden="true">♥</span>
+          <span class="day13-trio-label">HOY</span>
+          <span class="day13-trio-hint" data-day13-trio-hint="1">Tocar</span>
+          <span class="day13-trio-msg" data-day13-trio-msg="1" hidden>Qué feliz me hace saber que eres mi novia.</span>
+        </button>
+
+        <button type="button" class="day13-trio-card" data-day13-trio="2" aria-expanded="false">
+          <span class="day13-trio-heart day13-th-3" aria-hidden="true">♥</span>
+          <span class="day13-trio-label">MAÑANA</span>
+          <span class="day13-trio-hint" data-day13-trio-hint="2">Tocar</span>
+          <span class="day13-trio-msg" data-day13-trio-msg="2" hidden>Qué ganas de seguir compartiendo momentitos de mi vida contigo.</span>
+        </button>
+      </div>
+
+      <p class="day13-trio-banner" data-day13-trio-banner aria-live="polite" hidden>
+        Más que ayer, pero menos que mañana.
+      </p>
+    </section>
+
+    <!-- 7. DESPEDIDA DE BUENAS NOCHES -->
+    <section class="day13-goodnight" aria-label="Despedida de buenas noches">
+      <div class="day13-night-scene" data-day13-night-scene aria-hidden="true">
+        <svg class="day13-night-svg" viewBox="0 0 280 132">
+          <rect x="0" y="0" width="280" height="132" rx="16" fill="#121d38" />
+          <circle class="day13-moon-glow" cx="62" cy="48" r="38" fill="rgba(252, 228, 166, 0.24)" />
+          <path class="day13-moon-shape" d="M58 24 A20 20 0 1 0 78 58 A15.5 15.5 0 1 1 58 24 Z" fill="#fce4a6" />
+
+          <!-- Estrellas dispersas -->
+          <g fill="#fff2cc" opacity="0.85">
+            <circle cx="110" cy="24" r="1.5" />
+            <circle cx="242" cy="28" r="1.8" />
+            <circle cx="256" cy="64" r="1.4" />
+            <circle cx="30" cy="96" r="1.4" />
+            <circle cx="230" cy="102" r="1.5" />
+          </g>
+
+          <!-- Corazón iluminado y constelación de estrellas que se forma al tocar -->
+          <g class="day13-gn-stars">
+            <path d="M174 44 C174 30 148 24 144 40 C140 56 174 78 174 78 C174 78 208 56 204 40 C200 24 174 30 174 44 Z" fill="rgba(246,196,208,0.16)" stroke="#ffe599" stroke-width="1.3" stroke-dasharray="3 3" />
+            <g fill="#ffe8aa">
+              <circle cx="174" cy="44" r="2.6" />
+              <circle cx="156" cy="32" r="2.4" />
+              <circle cx="144" cy="42" r="2.5" />
+              <circle cx="152" cy="60" r="2.3" />
+              <circle cx="174" cy="78" r="2.8" />
+              <circle cx="196" cy="60" r="2.3" />
+              <circle cx="204" cy="42" r="2.5" />
+              <circle cx="192" cy="32" r="2.4" />
+            </g>
+          </g>
+
+          <!-- Corazón cálido central -->
+          <path class="day13-gn-heart" d="M174 52 C174 45 162 42 162 50 C162 57 174 65 174 65 C174 65 186 57 186 50 C186 42 174 45 174 52 Z" fill="#e06684" />
+        </svg>
+      </div>
+
+      <div class="day13-gn-copy">
+        <p>Y bueno, mi amor, ahora sí tu novio puede irse tranquilito a dormir, jjjjj.</p>
+        <p>Espero que hayas tenido un bonito domingo, mi preciosa.</p>
+        <p>Ya falta poquito para verte y darte todos.</p>
+        <p>Que descanses mucho, mi niña hermosa.</p>
+        <p class="day13-gn-sign">Te amo. &lt;3</p>
+      </div>
+
+      <button type="button" class="day13-gn-btn" data-day13-gn-btn>
+        Recibir mi besito de buenas noches
+      </button>
+
+      <div class="day13-gn-final" data-day13-gn-final aria-live="polite" hidden>
+        <p>Un besito a la distancia para mi reina hermosa, jjjjj.</p>
+        <p class="day13-gn-dreams">Dulces sueños, mi Karina. &lt;3</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Capa aislada de partículas -->
+  <div class="day13-fx-overlay" data-day13-fx-overlay aria-hidden="true"></div>
+</div>
