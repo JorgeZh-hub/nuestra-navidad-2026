@@ -1,0 +1,360 @@
+/* ==========================================================================
+   DAY-14/STYLE.CSS — Acróstico interactivo K · A · R · I · N · A
+   Aislado a .day-14 y dialog.modal--day-14 · @keyframes con prefijo day14-
+   ========================================================================== */
+
+dialog.modal--day-14 {
+  max-width: 560px;
+  padding: 24px 18px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(239, 206, 141, 0.56);
+  background:
+    radial-gradient(circle at top center, rgba(239, 206, 141, 0.16), transparent 48%),
+    radial-gradient(circle at bottom right, rgba(142, 33, 55, 0.24), transparent 55%),
+    linear-gradient(168deg, #142a22 0%, #1d3a2f 48%, #12241d 100%);
+  color: #fffaf0;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+}
+
+dialog.modal--day-14 #close {
+  margin-top: 20px;
+  background: linear-gradient(145deg, #b5344f, #7d1e33);
+  border: 1px solid rgba(239, 206, 141, 0.65);
+  color: #fffdf8;
+}
+
+.day-14 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-14 button:focus-visible {
+  outline: 2.5px solid #fce4a6;
+  outline-offset: 3px;
+}
+
+/* Luces navideñas cálidas */
+.day-14 .day14-lights {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.day-14 .day14-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fce2a6;
+  box-shadow: 0 0 9px rgba(252, 226, 166, 0.82);
+  animation: day14-twinkle 3.2s ease-in-out infinite;
+}
+
+.day-14 .day14-lights span:nth-child(2n) {
+  background: #f4becb;
+  box-shadow: 0 0 9px rgba(244, 190, 203, 0.78);
+  animation-delay: 0.8s;
+}
+
+.day-14 .day14-lights span:nth-child(3n) {
+  background: #d84b65;
+  box-shadow: 0 0 8px rgba(216, 75, 101, 0.75);
+  animation-delay: 1.5s;
+}
+
+@keyframes day14-twinkle {
+  0%, 100% { opacity: 0.52; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+/* Cabecera e introducción */
+.day-14 .day14-header {
+  margin-bottom: 16px;
+}
+
+.day-14 .day14-kicker {
+  margin: 0 0 6px;
+  font: 600 11.5px/1.4 var(--font-ui);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f3d79e;
+}
+
+.day-14 .day14-title {
+  margin: 0 0 12px;
+  font: 700 clamp(24px, 6.4vw, 31px)/1.2 var(--font-serif);
+  letter-spacing: 0.14em;
+  color: #ffe7b3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.day-14 .day14-intro {
+  margin: 0 auto;
+  max-width: 460px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: rgba(255, 248, 235, 0.08);
+  border: 1px solid rgba(239, 206, 141, 0.32);
+  font: italic 15.5px/1.6 var(--font-serif);
+  color: #fff6e6;
+}
+
+/* Progreso */
+.day-14 .day14-progress-wrap {
+  margin: 0 auto 16px;
+  max-width: 300px;
+}
+
+.day-14 .day14-progress-text {
+  margin: 0 0 6px;
+  font: 600 13px var(--font-ui);
+  color: #f4dca8;
+}
+
+.day-14 .day14-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.15);
+  overflow: hidden;
+}
+
+.day-14 .day14-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f4becb, #efce8d);
+  transition: width 0.4s ease;
+}
+
+/* Lista vertical del acróstico K-A-R-I-N-A */
+.day-14 .day14-acrostic {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  position: relative;
+}
+
+/* Hilo dorado vertical conectando las medallas a la izquierda */
+.day-14 .day14-acrostic::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 34px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(239, 206, 141, 0.25), rgba(239, 206, 141, 0.65), rgba(239, 206, 141, 0.25));
+  pointer-events: none;
+}
+
+.day-14 .day14-row {
+  position: relative;
+  z-index: 1;
+}
+
+.day-14 .day14-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(239, 206, 141, 0.44);
+  background: linear-gradient(155deg, rgba(255, 248, 235, 0.11), rgba(122, 26, 46, 0.22));
+  color: #fff8eb;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  transition: transform 0.2s ease, border-color 0.25s ease, background 0.3s ease, box-shadow 0.25s ease;
+}
+
+.day-14 .day14-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 190, 203, 0.78);
+}
+
+.day-14 .day14-card.is-open {
+  align-items: flex-start;
+  padding: 15px 14px;
+  background:
+    radial-gradient(circle at top right, rgba(244, 190, 203, 0.22), transparent 55%),
+    linear-gradient(172deg, #fffdf8 0%, #f5e6cc 100%);
+  color: #3d2820;
+  border-color: rgba(212, 166, 94, 0.85);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+}
+
+/* Medalla dorada/vino alineada verticalmente a la izquierda */
+.day-14 .day14-medal {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #9f2540, #681529);
+  border: 2px solid #efce8d;
+  color: #ffe8b4;
+  font: 700 22px/1 var(--font-serif);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.day-14 .day14-card.is-open .day14-medal {
+  background: linear-gradient(145deg, #b82c4b, #7d1930);
+  box-shadow: 0 0 0 3px rgba(239, 206, 141, 0.4), 0 6px 14px rgba(0, 0, 0, 0.25);
+  animation: day14-medal-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes day14-medal-pop {
+  0% { transform: scale(0.88); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.day-14 .day14-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+}
+
+.day-14 .day14-closed-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px/1.3 var(--font-ui);
+  color: #f6dfc0;
+  letter-spacing: 0.02em;
+}
+
+.day-14 .day14-seal-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(181, 52, 79, 0.72);
+  border: 1px solid rgba(239, 206, 141, 0.75);
+  color: #fff6e6;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-14 .day14-message {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 17.5px;
+  line-height: 1.72;
+  color: #3d2820;
+  white-space: normal;
+  word-wrap: break-word;
+  animation: day14-unfold 0.42s ease both;
+}
+
+.day-14 .day14-message[hidden],
+.day-14 .day14-closed-hint[hidden] {
+  display: none;
+}
+
+@keyframes day14-unfold {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nota de cierre al completar las 6 letras */
+.day-14 .day14-closing {
+  margin-top: 20px;
+  padding: 18px 16px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at top center, rgba(244, 190, 203, 0.24), transparent 60%),
+    linear-gradient(155deg, rgba(138, 30, 54, 0.78), rgba(26, 56, 45, 0.88));
+  border: 1.5px solid #efce8d;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.36);
+  animation: day14-reveal 0.55s ease both;
+}
+
+@keyframes day14-reveal {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day-14 .day14-closing-ornament {
+  margin-bottom: 8px;
+  color: #ffe3a8;
+  letter-spacing: 0.32em;
+  font-size: 14px;
+}
+
+.day-14 .day14-closing-text {
+  margin: 0;
+  font: italic 600 17.5px/1.6 var(--font-serif);
+  color: #fff8ec;
+}
+
+/* Capa de partículas */
+.day-14 .day14-fx-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.day-14 .day14-fx-item {
+  position: fixed;
+  bottom: -24px;
+  animation: day14-fx-rise var(--dur, 2.4s) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes day14-fx-rise {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  18% { opacity: 0.96; }
+  100% { transform: translate(var(--sway, 0px), -78vh) scale(1.15); opacity: 0; }
+}
+
+/* Ajustes para móviles estrechos (<= 380px) */
+@media (max-width: 380px) {
+  dialog.modal--day-14 {
+    padding: 20px 12px 22px;
+  }
+
+  .day-14 .day14-acrostic::before {
+    left: 30px;
+  }
+
+  .day-14 .day14-card {
+    gap: 11px;
+    padding: 11px 11px;
+  }
+
+  .day-14 .day14-card.is-open {
+    padding: 13px 11px;
+  }
+
+  .day-14 .day14-medal {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .day-14 .day14-message {
+    font-size: 16px;
+    line-height: 1.66;
+  }
+}
+
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .day-14 *,
+  .day-14 *::before,
+  .day-14 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
