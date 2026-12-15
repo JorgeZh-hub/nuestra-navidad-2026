@@ -1,0 +1,235 @@
+<div class="day-15">
+  <!-- Guirnalda cálida navideña -->
+  <div class="day15-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Pequeños corazones flotantes suaves en cabecera -->
+  <div class="day15-ambient" aria-hidden="true">
+    <span class="day15-amb day15-a1">♥</span>
+    <span class="day15-amb day15-a2">✦</span>
+    <span class="day15-amb day15-a3">♡</span>
+    <span class="day15-amb day15-a4">✦</span>
+  </div>
+
+  <header class="day15-header">
+    <p class="day15-kicker">✦ 15 de diciembre de 2026 · Para mi Karina ✦</p>
+    <h2 class="day15-title">10 cositas que me encantan de ti</h2>
+    <p class="day15-subtitle">Aunque seguramente me quedaré cortito, jjjjj.</p>
+  </header>
+
+  <!-- ================= PANTALLA 1: BIENVENIDA ================= -->
+  <section class="day15-welcome" data-day15-welcome aria-label="Bienvenida">
+    <div class="day15-welcome-emblem" aria-hidden="true">
+      <svg viewBox="0 0 180 86">
+        <text x="30" y="34" fill="#f2cf88" font-size="14">✦</text>
+        <text x="144" y="34" fill="#f2cf88" font-size="14">✦</text>
+        <text x="52" y="70" fill="#f6c4d0" font-size="12">♥</text>
+        <text x="122" y="70" fill="#f6c4d0" font-size="12">♥</text>
+        <g transform="translate(90, 44)">
+          <g class="day15-emblem-beat">
+            <path d="M0 -14 C0 -32 -32 -36 -32 -12 C-32 8 0 28 0 28 C0 28 32 8 32 -12 C32 -36 0 -32 0 -14 Z" fill="#d44d6c" stroke="#f6dfa0" stroke-width="2" />
+            <text x="0" y="5" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="700" font-family="Georgia, serif">10 ♡</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <article class="day15-paper-card">
+      <div class="day15-hand-copy">
+        <p>Buenos días, mi niña hermosa. &lt;3</p>
+        <p>Hoy quiero contarte algunas de las cositas que me encantan de ti, mi amor.</p>
+        <p>Aunque seguramente diez sean muy poquitas para describir todo lo que me gusta de mi Karina, he preparado esta pequeña listita con mucho cariño.</p>
+        <p>Y bueno, veamos si mi preciosa ya sabe cuáles son algunas de ellas, jjjjj.</p>
+        <p class="day15-sign">Te amo, mi amor.</p>
+      </div>
+    </article>
+
+    <button type="button" class="day15-primary-btn" data-day15-start>
+      Descubrir las 10 cositas ♡
+    </button>
+  </section>
+
+  <!-- ================= PANTALLA 2: TABLERO DE 10 CORAZONES ================= -->
+  <section class="day15-board" data-day15-board hidden aria-label="Diez corazones interactivos">
+    <div class="day15-progress-wrap">
+      <p class="day15-progress-text" data-day15-progress aria-live="polite">Has descubierto 0 de 10 cositas</p>
+      <div class="day15-progress-track" aria-hidden="true">
+        <div class="day15-progress-fill" data-day15-progress-fill></div>
+      </div>
+    </div>
+
+    <!-- Cuadrícula 3x3 de los primeros 9 corazones -->
+    <div class="day15-hearts-grid" data-day15-grid role="group" aria-label="Primeras nueve cositas">
+      <button type="button" class="day15-heart-btn day15-tone-1" data-day15-heart="1" aria-label="Corazón 1">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">1</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-2" data-day15-heart="2" aria-label="Corazón 2">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">2</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-3" data-day15-heart="3" aria-label="Corazón 3">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">3</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-4" data-day15-heart="4" aria-label="Corazón 4">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">4</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-5" data-day15-heart="5" aria-label="Corazón 5">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">5</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-6" data-day15-heart="6" aria-label="Corazón 6">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">6</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-7" data-day15-heart="7" aria-label="Corazón 7">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">7</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-8" data-day15-heart="8" aria-label="Corazón 8">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">8</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+
+      <button type="button" class="day15-heart-btn day15-tone-9" data-day15-heart="9" aria-label="Corazón 9">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">9</span>
+        <span class="day15-heart-sparkle" aria-hidden="true">✦</span>
+      </button>
+    </div>
+
+    <!-- Mensaje al desbloquear el corazón 10 (o pista si está bloqueado) -->
+    <p class="day15-unlock-banner" data-day15-unlock-banner aria-live="polite" hidden></p>
+
+    <!-- Décimo corazón centrado y ligeramente más grande -->
+    <div class="day15-tenth-wrap">
+      <button type="button" class="day15-heart-btn day15-heart-tenth is-locked" data-day15-heart="10" aria-disabled="true" aria-label="Corazón 10, bloqueado hasta descubrir los nueve anteriores">
+        <svg class="day15-heart-svg" viewBox="0 0 80 74" aria-hidden="true">
+          <path d="M40 20 C40 4 10 2 10 24 C10 44 40 66 40 66 C40 66 70 44 70 24 C70 2 40 4 40 20 Z" />
+        </svg>
+        <span class="day15-heart-num">10</span>
+        <span class="day15-lock-badge" data-day15-lock-badge aria-hidden="true">🔒</span>
+      </button>
+    </div>
+
+    <!-- Acceso directo a la pantalla final una vez leído el corazón 10 -->
+    <div class="day15-board-final-link" data-day15-board-final hidden>
+      <button type="button" class="day15-secondary-btn" data-day15-go-final>
+        Ver mensaje final y mis 10 besitos ♡
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= TRANSICIÓN ESPECIAL CORAZÓN 10 ================= -->
+  <section class="day15-converge-stage" data-day15-converge hidden aria-hidden="true">
+    <svg class="day15-converge-svg" viewBox="0 0 260 180">
+      <g class="day15-conv-mini day15-cm-1"><text font-size="18" fill="#f6c4d0">♥</text></g>
+      <g class="day15-conv-mini day15-cm-2"><text font-size="18" fill="#fce2a6">♥</text></g>
+      <g class="day15-conv-mini day15-cm-3"><text font-size="18" fill="#e57a94">♥</text></g>
+      <g class="day15-conv-mini day15-cm-4"><text font-size="18" fill="#f6c4d0">♥</text></g>
+      <g class="day15-conv-mini day15-cm-5"><text font-size="18" fill="#fce2a6">♥</text></g>
+      <g class="day15-conv-mini day15-cm-6"><text font-size="18" fill="#e57a94">♥</text></g>
+      <g transform="translate(130, 92)">
+        <g class="day15-conv-big">
+          <path d="M0 -18 C0 -46 -48 -52 -48 -18 C-48 14 0 46 0 46 C0 46 48 14 48 -18 C48 -52 0 -46 0 -18 Z" fill="#d94e6f" stroke="#fce2a6" stroke-width="2.6" />
+          <text x="0" y="6" text-anchor="middle" fill="#fffaf0" font-size="15" font-weight="700" font-family="Georgia, serif">Mi Karina</text>
+        </g>
+      </g>
+    </svg>
+  </section>
+
+  <!-- ================= VISOR DE DEDICATORIA INDIVIDUAL ================= -->
+  <section class="day15-card-view" data-day15-card-view hidden aria-label="Dedicatoria del corazón seleccionado">
+    <article class="day15-detail-card" data-day15-detail-card>
+      <p class="day15-detail-badge" data-day15-detail-badge></p>
+      <div class="day15-detail-art" data-day15-detail-art aria-hidden="true"></div>
+      <h3 class="day15-detail-title" data-day15-detail-title tabindex="-1"></h3>
+      <div class="day15-detail-body day15-hand-copy" data-day15-detail-body></div>
+    </article>
+
+    <div class="day15-detail-actions">
+      <button type="button" class="day15-primary-btn" data-day15-to-final hidden>
+        Continuar al mensaje final ♡
+      </button>
+      <button type="button" class="day15-secondary-btn" data-day15-back-board>
+        ← Volver a los corazones
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA 3: CIERRE Y 10 BESITOS ================= -->
+  <section class="day15-final" data-day15-final hidden aria-label="Mensaje final y diez besitos">
+    <article class="day15-paper-card day15-final-card">
+      <div class="day15-final-ornament" aria-hidden="true">✦ ♥ ✦</div>
+      <div class="day15-hand-copy">
+        <p>Y pensar que solamente te he contado diez de las muchísimas razones por las que estoy tan enamorado de ti, jjjjj.</p>
+        <p>Qué bonito es tenerte en mi vida, mi preciosa.</p>
+        <p>Espero que tengas un día muy lindo, mi amor. Que te vaya súper bien en todas tus cositas y que no olvides lo mucho que te quiere tu noviecito.</p>
+        <p>Ya faltan solamente cuatro diítas para nuestra cita.</p>
+        <p>Te mando diez besitos, uno por cada cosita que me encanta de ti, aunque te debo muchísimos más para el sábado, jjjjj.</p>
+        <p class="day15-sign">Te amo, mi Karina. &lt;3</p>
+      </div>
+      <p class="day15-final-signature">Con mucho amor, tu noviecito.</p>
+    </article>
+
+    <!-- Interacción de los 10 besitos -->
+    <div class="day15-kisses-box">
+      <button type="button" class="day15-primary-btn day15-kiss-btn" data-day15-kiss-btn>
+        Recibir mis 10 besitos
+      </button>
+      <p class="day15-kiss-counter" data-day15-kiss-counter aria-live="polite">Besitos recibidos: 0 de 10</p>
+      <div class="day15-kiss-dots" data-day15-kiss-dots aria-hidden="true">
+        <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+        <span>♡</span><span>♡</span><span>♡</span><span>♡</span><span>♡</span>
+      </div>
+      <p class="day15-kiss-done" data-day15-kiss-done aria-live="polite" hidden>
+        Los demás te los doy el sábado, mi amor, jjjjj. &lt;3
+      </p>
+    </div>
+
+    <div class="day15-final-actions">
+      <button type="button" class="day15-secondary-btn" data-day15-reread>
+        Volver a leer las 10 cositas
+      </button>
+    </div>
+  </section>
+
+  <!-- Capa aislada de partículas -->
+  <div class="day15-fx-overlay" data-day15-fx-overlay aria-hidden="true"></div>
+</div>
