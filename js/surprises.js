@@ -121,6 +121,14 @@ export const SURPRISES = {
     html: 'days/day-14/content.html',
     css: 'days/day-14/style.css',
     script: 'days/day-14/script.js'
+  },
+  15: {
+    id: 'day-15',
+    title: '10 cositas que me encantan de ti',
+    theme: 'modal--day-15',
+    html: 'days/day-15/content.html',
+    css: 'days/day-15/style.css',
+    script: 'days/day-15/script.js'
   }
 };
 

@@ -1,0 +1,644 @@
+/* ==========================================================================
+   DAY-15/STYLE.CSS — "10 cositas que me encantan de ti"
+   Aislado a .day-15 y dialog.modal--day-15 · @keyframes con prefijo day15
+   Paleta: rosa pastel, rojo suave, crema y dorado con acento navideño
+   ========================================================================== */
+
+dialog.modal--day-15 {
+  max-width: 560px;
+  padding: 24px 18px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(242, 207, 136, 0.56);
+  background:
+    radial-gradient(circle at top center, rgba(246, 196, 208, 0.22), transparent 50%),
+    radial-gradient(circle at bottom right, rgba(216, 90, 115, 0.22), transparent 55%),
+    linear-gradient(168deg, #2a1822 0%, #3a202c 48%, #21151d 100%);
+  color: #fffaf2;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+}
+
+dialog.modal--day-15 #close {
+  margin-top: 20px;
+  background: linear-gradient(145deg, #cf4c6a, #942641);
+  border: 1px solid rgba(242, 207, 136, 0.68);
+  color: #fffdf8;
+}
+
+.day-15 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-15 button:focus-visible,
+.day-15 [tabindex="-1"]:focus-visible {
+  outline: 2.5px solid #fce4a6;
+  outline-offset: 3px;
+}
+
+/* Luces navideñas cálidas */
+.day-15 .day15-lights {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.day-15 .day15-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fce2a6;
+  box-shadow: 0 0 9px rgba(252, 226, 166, 0.85);
+  animation: day15Twinkle 3.1s ease-in-out infinite;
+}
+
+.day-15 .day15-lights span:nth-child(2n) {
+  background: #f7c5d2;
+  box-shadow: 0 0 9px rgba(247, 197, 210, 0.82);
+  animation-delay: 0.8s;
+}
+
+.day-15 .day15-lights span:nth-child(3n) {
+  background: #e56d88;
+  box-shadow: 0 0 9px rgba(229, 109, 136, 0.78);
+  animation-delay: 1.5s;
+}
+
+@keyframes day15Twinkle {
+  0%, 100% { opacity: 0.52; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Destellos suaves en cabecera */
+.day-15 .day15-ambient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.day-15 .day15-amb {
+  position: absolute;
+  top: 10px;
+  font-size: 13px;
+  color: rgba(247, 197, 210, 0.7);
+  animation: day15FloatSoft 5.4s ease-in-out infinite;
+}
+
+.day-15 .day15-a1 { left: 10%; }
+.day-15 .day15-a2 { left: 28%; color: rgba(252, 226, 166, 0.8); animation-delay: 1.2s; }
+.day-15 .day15-a3 { right: 26%; animation-delay: 2.2s; }
+.day-15 .day15-a4 { right: 10%; color: rgba(252, 226, 166, 0.8); animation-delay: 0.6s; }
+
+@keyframes day15FloatSoft {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-10px); opacity: 0.95; }
+}
+
+/* Cabecera */
+.day-15 .day15-header { margin-bottom: 16px; }
+
+.day-15 .day15-kicker {
+  margin: 0 0 6px;
+  font: 600 11.5px/1.4 var(--font-ui);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f3d79e;
+}
+
+.day-15 .day15-title {
+  margin: 0 0 6px;
+  font: italic 700 clamp(22px, 5.8vw, 27px)/1.25 var(--font-serif);
+  color: #fff7ec;
+}
+
+.day-15 .day15-subtitle {
+  margin: 0;
+  font: italic 15.5px/1.4 var(--font-serif);
+  color: #f7c8d5;
+}
+
+/* ================= PANTALLA 1: BIENVENIDA ================= */
+.day-15 .day15-welcome,
+.day-15 .day15-board,
+.day-15 .day15-card-view,
+.day-15 .day15-final {
+  animation: day15FadeSlide 0.42s ease both;
+}
+
+@keyframes day15FadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-15 .day15-welcome-emblem {
+  margin: 0 auto 12px;
+  max-width: 170px;
+}
+
+.day-15 .day15-welcome-emblem svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-15 .day15-emblem-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day15Heartbeat 2.2s ease-in-out infinite;
+}
+
+@keyframes day15Heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.07); }
+  45% { transform: scale(0.98); }
+  65% { transform: scale(1.05); }
+}
+
+.day-15 .day15-paper-card {
+  margin: 0 auto 18px;
+  padding: 20px 17px;
+  border-radius: 20px;
+  text-align: left;
+  background:
+    radial-gradient(circle at top right, rgba(246, 196, 208, 0.28), transparent 55%),
+    linear-gradient(174deg, #fffdf9 0%, #f7e9d0 100%);
+  color: #42262c;
+  border: 1.5px solid rgba(220, 179, 118, 0.75);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+}
+
+.day-15 .day15-hand-copy {
+  font-family: var(--font-hand);
+  font-size: 17.5px;
+  line-height: 1.8;
+}
+
+.day-15 .day15-hand-copy p {
+  margin: 0 0 13px;
+  font-size: inherit;
+  line-height: 1.8;
+  white-space: normal;
+}
+
+.day-15 .day15-hand-copy p:last-child { margin-bottom: 0; }
+
+.day-15 .day15-sign {
+  text-align: center;
+  font-weight: 700;
+  color: #a82c48;
+  font-size: 19px;
+}
+
+.day-15 .day15-primary-btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #f7dfa9;
+  background: linear-gradient(145deg, #da5876, #a42b47);
+  color: #fffdf8;
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.day-15 .day15-primary-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.day-15 .day15-secondary-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242, 207, 136, 0.65);
+  background: rgba(255, 248, 238, 0.12);
+  color: #fff7ea;
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.day-15 .day15-secondary-btn:hover { background: rgba(255, 248, 238, 0.22); }
+
+/* ================= PANTALLA 2: 10 CORAZONES ================= */
+.day-15 .day15-progress-wrap {
+  margin: 0 auto 16px;
+  max-width: 300px;
+}
+
+.day-15 .day15-progress-text {
+  margin: 0 0 6px;
+  font: 600 13.5px var(--font-ui);
+  color: #f6dca6;
+}
+
+.day-15 .day15-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.16);
+  overflow: hidden;
+}
+
+.day-15 .day15-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f6c4d0, #f2cf88);
+  transition: width 0.38s ease;
+}
+
+/* Cuadrícula 3x3 móvil de los primeros 9 corazones */
+.day-15 .day15-hearts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 10px;
+  justify-items: center;
+  margin: 0 auto 14px;
+  max-width: 340px;
+}
+
+.day-15 .day15-heart-btn {
+  position: relative;
+  width: 86px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: day15Heartbeat 3s ease-in-out infinite;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.day-15 .day15-heart-btn:nth-child(2n) { animation-delay: 0.45s; }
+.day-15 .day15-heart-btn:nth-child(3n) { animation-delay: 0.9s; }
+
+.day-15 .day15-heart-btn:hover {
+  transform: scale(1.07);
+}
+
+.day-15 .day15-heart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.32));
+}
+
+.day-15 .day15-heart-svg path {
+  stroke: rgba(247, 223, 169, 0.82);
+  stroke-width: 2.2;
+  transition: stroke 0.3s ease, fill 0.3s ease;
+}
+
+/* Tonalidades de rosa, rojo suave y crema */
+.day-15 .day15-tone-1 .day15-heart-svg path { fill: #e77b96; }
+.day-15 .day15-tone-2 .day15-heart-svg path { fill: #f2a5b8; }
+.day-15 .day15-tone-3 .day15-heart-svg path { fill: #d45470; }
+.day-15 .day15-tone-4 .day15-heart-svg path { fill: #f5dfb8; stroke: #d4a246; }
+.day-15 .day15-tone-5 .day15-heart-svg path { fill: #e38ea5; }
+.day-15 .day15-tone-6 .day15-heart-svg path { fill: #c84563; }
+.day-15 .day15-tone-7 .day15-heart-svg path { fill: #f4b7c6; }
+.day-15 .day15-tone-8 .day15-heart-svg path { fill: #dd6a85; }
+.day-15 .day15-tone-9 .day15-heart-svg path { fill: #f6e4c5; stroke: #d4a246; }
+
+.day-15 .day15-heart-num {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 700 18px/1 var(--font-serif);
+  color: #fffdf8;
+  text-shadow: 0 1px 4px rgba(60, 18, 28, 0.45);
+  pointer-events: none;
+}
+
+.day-15 .day15-tone-4 .day15-heart-num,
+.day-15 .day15-tone-9 .day15-heart-num {
+  color: #7c243a;
+  text-shadow: none;
+}
+
+/* Marca visual de corazón descubierto */
+.day-15 .day15-heart-btn.is-discovered .day15-heart-svg path {
+  stroke: #ffe6a8;
+  stroke-width: 3;
+}
+
+.day-15 .day15-heart-btn.is-discovered::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f2cf88;
+  color: #5b1d2e;
+  font: 700 11px/20px var(--font-ui);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.day-15 .day15-heart-sparkle {
+  position: absolute;
+  top: -4px;
+  left: 6px;
+  font-size: 13px;
+  color: #ffe7a8;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.day-15 .day15-hearts-grid.is-sparkling .day15-heart-sparkle {
+  animation: day15SparklePop 1.4s ease-in-out 2;
+}
+
+@keyframes day15SparklePop {
+  0%, 100% { opacity: 0; transform: scale(0.5) translateY(4px); }
+  50% { opacity: 1; transform: scale(1.2) translateY(-4px); }
+}
+
+/* Banner de desbloqueo del corazón 10 */
+.day-15 .day15-unlock-banner {
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  max-width: 340px;
+  border-radius: 14px;
+  background: rgba(242, 207, 136, 0.18);
+  border: 1px solid rgba(242, 207, 136, 0.6);
+  font: italic 600 15.5px/1.45 var(--font-serif);
+  color: #ffe8b5;
+  animation: day15FadeSlide 0.4s ease both;
+}
+
+/* Décimo corazón centrado y ligeramente más grande */
+.day-15 .day15-tenth-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.day-15 .day15-heart-tenth {
+  width: 112px;
+  height: 104px;
+}
+
+.day-15 .day15-heart-tenth .day15-heart-num {
+  font-size: 22px;
+}
+
+.day-15 .day15-heart-tenth.is-locked {
+  animation: none;
+  opacity: 0.68;
+  filter: grayscale(0.35);
+}
+
+.day-15 .day15-heart-tenth.is-locked .day15-heart-svg path {
+  fill: #6d4a57;
+  stroke: rgba(242, 207, 136, 0.45);
+}
+
+.day-15 .day15-heart-tenth.is-unlocked .day15-heart-svg path {
+  fill: #d94c6e;
+  stroke: #ffe5a3;
+  stroke-width: 3.2;
+}
+
+.day-15 .day15-heart-tenth.is-unlocked {
+  filter: drop-shadow(0 0 14px rgba(242, 207, 136, 0.6));
+  animation: day15TenthUnlock 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, day15Heartbeat 2s ease-in-out 0.7s infinite;
+}
+
+@keyframes day15TenthUnlock {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+.day-15 .day15-lock-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  font-size: 16px;
+}
+
+.day-15 .day15-board-final-link {
+  margin-top: 12px;
+}
+
+/* ================= TRANSICIÓN ESPECIAL CORAZÓN 10 ================= */
+.day-15 .day15-converge-stage {
+  padding: 18px 0;
+}
+
+.day-15 .day15-converge-svg {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.day-15 .day15-conv-mini {
+  animation: day15ConvergeIn 0.85s ease-in forwards;
+}
+
+.day-15 .day15-cm-1 { --sx: 36px; --sy: 34px; }
+.day-15 .day15-cm-2 { --sx: 210px; --sy: 34px; }
+.day-15 .day15-cm-3 { --sx: 28px; --sy: 140px; }
+.day-15 .day15-cm-4 { --sx: 214px; --sy: 140px; }
+.day-15 .day15-cm-5 { --sx: 122px; --sy: 20px; }
+.day-15 .day15-cm-6 { --sx: 122px; --sy: 162px; }
+
+@keyframes day15ConvergeIn {
+  0% { opacity: 1; transform: translate(var(--sx), var(--sy)) scale(1); }
+  80% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(122px, 92px) scale(0.3); }
+}
+
+.day-15 .day15-conv-big {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day15BigHeartBloom 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes day15BigHeartBloom {
+  0% { opacity: 0; transform: scale(0.3); }
+  60% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ================= VISOR DE DEDICATORIA ================= */
+.day-15 .day15-detail-card {
+  margin: 0 auto 16px;
+  padding: 20px 17px 22px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top center, rgba(246, 196, 208, 0.25), transparent 55%),
+    linear-gradient(174deg, #fffdf9 0%, #f7e8ce 100%);
+  color: #42252c;
+  border: 1.5px solid rgba(218, 174, 108, 0.8);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.38);
+}
+
+/* Presentación dorada/rosa más emotiva para el Corazón 10 */
+.day-15 .day15-detail-card.is-tenth {
+  background:
+    radial-gradient(circle at top center, rgba(252, 226, 166, 0.42), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(246, 196, 208, 0.38), transparent 58%),
+    linear-gradient(172deg, #fffef9 0%, #fae6d4 52%, #f9dce4 100%);
+  border: 2px solid #e0b055;
+  box-shadow: 0 0 28px rgba(242, 207, 136, 0.34), 0 18px 38px rgba(0, 0, 0, 0.42);
+}
+
+.day-15 .day15-detail-badge {
+  margin: 0 0 10px;
+  font: 700 11.5px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b04662;
+}
+
+.day-15 .day15-detail-art {
+  margin: 0 auto 12px;
+  max-width: 190px;
+}
+
+.day-15 .day15-detail-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.day-15 .day15-detail-title {
+  margin: 0 0 14px;
+  font: italic 700 clamp(20px, 5.4vw, 24px)/1.28 var(--font-serif);
+  color: #962642;
+}
+
+.day-15 .day15-detail-body {
+  text-align: left;
+}
+
+.day-15 .day15-detail-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= PANTALLA 3: CIERRE Y 10 BESITOS ================= */
+.day-15 .day15-final-ornament {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #c68d3a;
+  letter-spacing: 0.32em;
+  font-size: 14px;
+}
+
+.day-15 .day15-final-signature {
+  margin: 14px 0 0;
+  text-align: right;
+  font: italic 700 16px var(--font-serif);
+  color: #922742;
+}
+
+.day-15 .day15-kisses-box {
+  margin: 0 auto 16px;
+  padding: 18px 14px;
+  border-radius: 20px;
+  background: rgba(255, 248, 238, 0.1);
+  border: 1.5px solid rgba(242, 207, 136, 0.46);
+}
+
+.day-15 .day15-kiss-counter {
+  margin: 10px 0 8px;
+  font: 700 14px var(--font-ui);
+  color: #ffe4a8;
+}
+
+.day-15 .day15-kiss-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 17px;
+  color: rgba(247, 197, 210, 0.38);
+}
+
+.day-15 .day15-kiss-dots span.is-lit {
+  color: #f48ca7;
+  text-shadow: 0 0 8px rgba(244, 140, 167, 0.72);
+}
+
+.day-15 .day15-kiss-done {
+  margin: 12px auto 0;
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: rgba(246, 196, 208, 0.22);
+  border: 1px solid rgba(242, 207, 136, 0.6);
+  font: italic 600 16px/1.5 var(--font-serif);
+  color: #fff8ec;
+  animation: day15FadeSlide 0.4s ease both;
+}
+
+.day-15 .day15-final-actions {
+  margin-top: 6px;
+}
+
+/* Partículas aisladas */
+.day-15 .day15-fx-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.day-15 .day15-fx-item {
+  position: fixed;
+  bottom: -24px;
+  animation: day15FxRise var(--dur, 2.3s) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes day15FxRise {
+  0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+  18% { opacity: 0.96; }
+  100% { transform: translate(var(--sway, 0px), -78vh) scale(1.16); opacity: 0; }
+}
+
+/* Responsivo para celulares pequeños (320px - 380px) */
+@media (max-width: 380px) {
+  dialog.modal--day-15 { padding: 20px 12px 22px; }
+  .day-15 .day15-paper-card,
+  .day-15 .day15-detail-card { padding: 17px 13px; }
+  .day-15 .day15-hand-copy { font-size: 16px; }
+  .day-15 .day15-hearts-grid { gap: 10px 6px; }
+  .day-15 .day15-heart-btn { width: 76px; height: 70px; }
+  .day-15 .day15-heart-tenth { width: 102px; height: 95px; }
+}
+
+@media (max-width: 335px) {
+  dialog.modal--day-15 { padding: 18px 10px 20px; }
+  .day-15 .day15-heart-btn { width: 68px; height: 64px; }
+  .day-15 .day15-heart-tenth { width: 94px; height: 88px; }
+}
+
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .day-15 *,
+  .day-15 *::before,
+  .day-15 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
