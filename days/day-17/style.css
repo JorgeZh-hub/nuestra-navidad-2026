@@ -1,0 +1,673 @@
+/* ==========================================================================
+   DAY-17/STYLE.CSS — "Nuestra pequeña cápsula del tiempo"
+   Aislado a .day-17 y dialog.modal--day-17 · keyframes prefijo day17
+   Paleta: crema antiguo, madera cálida, verde navideño, rojo vino y dorado
+   ========================================================================== */
+
+dialog.modal--day-17 {
+  max-width: 580px;
+  padding: 24px 16px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(233, 196, 114, 0.56);
+  background:
+    radial-gradient(circle at top center, rgba(233, 196, 114, 0.14), transparent 52%),
+    radial-gradient(circle at bottom right, rgba(140, 33, 50, 0.22), transparent 55%),
+    linear-gradient(170deg, #162920 0%, #242d24 46%, #241914 100%);
+  color: #fbf3e3;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62);
+}
+
+dialog.modal--day-17 #close {
+  margin-top: 20px;
+  background: linear-gradient(145deg, #a8283b, #731827);
+  border: 1px solid rgba(233, 196, 114, 0.65);
+  color: #fffaf0;
+}
+
+.day-17 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-17 button:focus-visible,
+.day-17 [tabindex="-1"]:focus-visible {
+  outline: 2.5px solid #f7da8d;
+  outline-offset: 2px;
+}
+
+/* Luces navideñas cálidas */
+.day-17 .day17-lights {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.day-17 .day17-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f8de9d;
+  box-shadow: 0 0 9px rgba(248, 222, 157, 0.85);
+  animation: day17GoldenSparkles 3.4s ease-in-out infinite;
+}
+
+.day-17 .day17-lights span:nth-child(2n) {
+  background: #d85164;
+  box-shadow: 0 0 8px rgba(216, 81, 100, 0.72);
+  animation-delay: 0.9s;
+}
+
+.day-17 .day17-lights span:nth-child(3n) {
+  background: #92be9f;
+  box-shadow: 0 0 8px rgba(146, 190, 159, 0.68);
+  animation-delay: 1.7s;
+}
+
+@keyframes day17GoldenSparkles {
+  0%, 100% { opacity: 0.52; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+/* Cabecera */
+.day-17 .day17-header { margin-bottom: 14px; }
+
+.day-17 .day17-kicker {
+  margin: 0 0 5px;
+  font: 600 11px/1.4 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+.day-17 .day17-title {
+  margin: 0 0 5px;
+  font-family: var(--font-hand);
+  font-size: clamp(26px, 6.8vw, 33px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: #fff6e4;
+}
+
+.day-17 .day17-subtitle {
+  margin: 0;
+  font: italic 15.5px/1.4 var(--font-serif);
+  color: #e5d2b2;
+}
+
+/* ================= ESCENA 1: CÁPSULA CERRADA ================= */
+.day-17 .day17-table-stage,
+.day-17 .day17-sealed-stage {
+  margin: 0 auto 16px;
+  max-width: 390px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(233, 196, 114, 0.52);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+
+.day-17 .day17-capsule-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-17 .day17-ribbon-bow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s ease, opacity 0.45s ease;
+}
+
+.day-17 .day17-lock-clasp {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s ease, opacity 0.4s ease;
+}
+
+.day-17 .day17-box-lid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.day-17 .day17-box-glow,
+.day-17 .day17-lid-peek-text,
+.day-17 .day17-ribbon-front,
+.day-17 .day17-ribbon-lid {
+  transition: opacity 0.55s ease;
+}
+
+/* Secuencia animada de apertura (lazo -> cerradura -> tapa -> luz cálida) */
+.day-17 .day17-table-stage.is-untying .day17-ribbon-bow {
+  transform: translateY(-20px) scale(0.45) rotate(16deg);
+  opacity: 0;
+}
+.day-17 .day17-table-stage.is-untying .day17-ribbon-front,
+.day-17 .day17-table-stage.is-untying .day17-ribbon-lid {
+  opacity: 0.15;
+}
+
+.day-17 .day17-table-stage.is-unlocked .day17-lock-clasp {
+  transform: translateY(8px) rotate(-18deg);
+  opacity: 0.25;
+}
+
+.day-17 .day17-table-stage.is-lid-open .day17-box-lid {
+  transform: translateY(-42px) scaleY(0.75);
+  opacity: 0.2;
+}
+
+.day-17 .day17-table-stage.is-glowing .day17-box-glow,
+.day-17 .day17-table-stage.is-glowing .day17-lid-peek-text {
+  opacity: 1;
+}
+
+/* Papel antiguo altamente legible */
+.day-17 .day17-parchment-card,
+.day-17 .day17-antique-sheet {
+  margin: 0 auto 18px;
+  padding: 20px 17px;
+  border-radius: 16px;
+  text-align: left;
+  background:
+    radial-gradient(circle at top left, rgba(233, 196, 114, 0.22), transparent 52%),
+    radial-gradient(circle at bottom right, rgba(164, 114, 62, 0.16), transparent 55%),
+    linear-gradient(174deg, #fcf5e7 0%, #f1e0c2 100%);
+  color: #362317;
+  border: 1.5px solid #c99d56;
+  box-shadow:
+    inset 0 0 26px rgba(145, 98, 46, 0.14),
+    0 14px 30px rgba(0, 0, 0, 0.36);
+}
+
+.day-17 .day17-letter-copy {
+  font-family: var(--font-serif);
+  font-size: 15.8px;
+  line-height: 1.75;
+  color: #352216;
+}
+
+.day-17 .day17-letter-copy p {
+  margin: 0 0 13px;
+  font-size: inherit;
+  line-height: 1.75;
+  white-space: normal;
+}
+
+.day-17 .day17-letter-copy p:last-child { margin-bottom: 0; }
+
+/* Botones principales */
+.day-17 .day17-primary-btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #f2cf84;
+  background: linear-gradient(145deg, #ad293c, #7a1928);
+  color: #fffdf8;
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.day-17 .day17-primary-btn:hover { filter: brightness(1.07); }
+
+.day-17 .day17-gold-btn {
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #fff2c4;
+  background: linear-gradient(145deg, #e5b752, #b68022);
+  color: #2c1808;
+  font: 700 14.5px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.day-17 .day17-secondary-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(233, 196, 114, 0.65);
+  background: rgba(255, 246, 230, 0.1);
+  color: #fff6e5;
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* ================= ESCENA 2: INTERIOR DE LA CÁPSULA ================= */
+.day-17 .day17-scene-open,
+.day-17 .day17-scene-sealed {
+  animation: day17BoxOpen 0.45s ease both;
+}
+
+@keyframes day17BoxOpen {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tapa abierta grabada persistente */
+.day-17 .day17-open-lid-banner {
+  position: relative;
+  margin: 0 auto 14px;
+  padding: 12px 18px;
+  border-radius: 16px 16px 8px 8px;
+  background: linear-gradient(172deg, #7c4c2d 0%, #5b351e 100%);
+  border: 2px solid #d4a44e;
+  box-shadow:
+    inset 0 2px 14px rgba(0, 0, 0, 0.32),
+    0 8px 20px rgba(0, 0, 0, 0.34);
+}
+
+.day-17 .day17-corner-pin {
+  position: absolute;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0cb78;
+}
+.day-17 .day17-cp-tl { left: 9px; }
+.day-17 .day17-cp-tr { right: 9px; }
+
+.day-17 .day17-engraved-quote {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.25;
+  color: #fce5ae;
+  text-shadow: 0 1px 3px rgba(32, 16, 8, 0.65);
+}
+
+/* Caja interior aterciopelada para los 5 objetos */
+.day-17 .day17-tray-view {
+  padding: 16px 12px 18px;
+  border-radius: 10px 10px 18px 18px;
+  background:
+    radial-gradient(circle at top center, rgba(233, 196, 114, 0.14), transparent 60%),
+    linear-gradient(175deg, #2b1a13 0%, #3a2319 100%);
+  border: 2px solid #b6843d;
+  box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.day-17 .day17-progress-row {
+  margin: 0 auto 14px;
+  max-width: 280px;
+}
+
+.day-17 .day17-progress-text {
+  margin: 0 0 6px;
+  font: 600 13px var(--font-ui);
+  color: #f4d694;
+}
+
+.day-17 .day17-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 245, 226, 0.16);
+  overflow: hidden;
+}
+
+.day-17 .day17-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c64758, #f0cb78);
+  transition: width 0.4s ease;
+}
+
+.day-17 .day17-objects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.day-17 .day17-obj-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(233, 196, 114, 0.36);
+  background: linear-gradient(168deg, rgba(255, 247, 232, 0.1), rgba(24, 52, 40, 0.42));
+  color: #fbf3e3;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.day-17 .day17-obj-btn:hover {
+  border-color: rgba(240, 203, 120, 0.8);
+}
+
+.day-17 .day17-obj-btn.is-lifting {
+  transform: translateY(-10px) scale(1.04);
+  border-color: #ffe39e;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.day-17 .day17-obj-btn.is-discovered {
+  border-color: rgba(240, 203, 120, 0.82);
+  background: linear-gradient(168deg, rgba(233, 196, 114, 0.18), rgba(24, 52, 40, 0.56));
+}
+
+.day-17 .day17-obj-wide {
+  grid-column: 1 / -1;
+}
+
+.day-17 .day17-obj-art {
+  width: 78px;
+  height: 64px;
+  display: block;
+  animation: day17ObjFloat 4.2s ease-in-out infinite;
+}
+
+.day-17 .day17-obj-btn:nth-child(2n) .day17-obj-art { animation-delay: 0.7s; }
+
+@keyframes day17ObjFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.day-17 .day17-obj-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.day-17 .day17-obj-num {
+  font: 700 10.5px var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+.day-17 .day17-obj-label {
+  font: 700 13.5px/1.25 var(--font-serif);
+  color: #fff8eb;
+}
+
+.day-17 .day17-obj-status {
+  margin-top: 2px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 248, 232, 0.12);
+  font: 600 10.5px var(--font-ui);
+  color: #e2cfa9;
+}
+
+.day-17 .day17-obj-btn.is-discovered .day17-obj-status {
+  background: rgba(233, 196, 114, 0.28);
+  color: #ffe8b0;
+}
+
+.day-17 .day17-seal-unlock {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(233, 196, 114, 0.45);
+  animation: day17BoxOpen 0.45s ease both;
+}
+
+.day-17 .day17-seal-unlock-note {
+  margin: 0 0 11px;
+  font: italic 15px var(--font-serif);
+  color: #fae2a8;
+}
+
+/* ================= CARTA ANTIGUA DESPLEGADA ================= */
+.day-17 .day17-antique-sheet {
+  transform-origin: top center;
+  animation: day17LetterUnfold 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.42s ease, opacity 0.38s ease;
+}
+
+.day-17 .day17-antique-sheet.is-folding {
+  transform: scaleY(0.18) translateY(34px);
+  opacity: 0;
+}
+
+@keyframes day17LetterUnfold {
+  from { opacity: 0; transform: scaleY(0.86) translateY(14px); }
+  to { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+.day-17 .day17-memory-code {
+  margin: 0 0 4px;
+  text-align: center;
+  font: 700 11px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #932234;
+}
+
+.day-17 .day17-memory-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: clamp(23px, 6vw, 27px);
+  line-height: 1.25;
+  color: #204a36;
+}
+
+.day-17 .day17-memory-art {
+  margin: 0 auto 14px;
+  max-width: 240px;
+}
+
+.day-17 .day17-memory-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Animaciones específicas de cada recuerdo */
+.day-17 .day17-pz-left { animation: day17PuzzleLeft 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.day-17 .day17-pz-right { animation: day17PuzzleRight 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes day17PuzzleLeft {
+  from { transform: translateX(-22px); }
+  to { transform: translateX(0); }
+}
+@keyframes day17PuzzleRight {
+  from { transform: translateX(22px); }
+  to { transform: translateX(0); }
+}
+
+.day-17 .day17-sand-stream {
+  animation: day17SandFlow 1.4s ease-out forwards;
+}
+
+@keyframes day17SandFlow {
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  75% { stroke-dashoffset: 18; opacity: 0.9; }
+  100% { stroke-dashoffset: 18; opacity: 0.25; }
+}
+
+.day-17 .day17-env-flap-open {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: day17FlapLift 0.9s ease forwards;
+}
+.day-17 .day17-env-note-rise {
+  animation: day17NoteRise 1s ease 0.25s both;
+}
+
+@keyframes day17FlapLift {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.6); }
+}
+@keyframes day17NoteRise {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.day-17 .day17-tree-bulb {
+  opacity: 0.25;
+  animation: day17TreeLightOn 0.65s ease forwards;
+}
+.day-17 .day17-tb-1 { animation-delay: 0.15s; }
+.day-17 .day17-tb-2 { animation-delay: 0.35s; }
+.day-17 .day17-tb-3 { animation-delay: 0.55s; }
+.day-17 .day17-tb-4 { animation-delay: 0.75s; }
+.day-17 .day17-tb-5 { animation-delay: 0.95s; }
+
+@keyframes day17TreeLightOn {
+  to { opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 224, 130, 0.9)); }
+}
+
+/* Destaque de la frase final del Recuerdo 05 */
+.day-17 .day17-wish-highlight {
+  margin-top: 14px;
+  padding: 10px 12px;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(233, 196, 114, 0.24);
+  border: 1px solid rgba(196, 146, 62, 0.55);
+  font-family: var(--font-hand);
+  font-size: 22px;
+  line-height: 1.35;
+  color: #8c2032;
+  animation: day17MottoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes day17MottoGlow {
+  from { box-shadow: 0 0 0 rgba(233, 196, 114, 0); }
+  to { box-shadow: 0 0 14px rgba(233, 196, 114, 0.45); }
+}
+
+/* ================= ESCENA 3: SELLADA, DEDICATORIA Y CERTIFICADO ================= */
+.day-17 .day17-wax-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day17SealPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes day17SealPop {
+  from { opacity: 0; transform: scale(1.45) rotate(-14deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.day-17 .day17-ded-head {
+  font-weight: 700;
+  color: #8c2032;
+  margin-bottom: 2px;
+}
+
+.day-17 .day17-ded-date {
+  font-size: 13.5px;
+  color: #7c5634;
+  margin-bottom: 14px;
+}
+
+.day-17 .day17-ded-love {
+  font-weight: 700;
+  color: #8c2032;
+}
+
+.day-17 .day17-main-motto {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(176, 132, 66, 0.55);
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 24px;
+  color: #204935;
+}
+
+/* Certificado antiguo */
+.day-17 .day17-certificate {
+  margin: 0 auto 18px;
+  padding: 9px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #e5bf6e, #ad7c2c, #f0d087);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+}
+
+.day-17 .day17-cert-frame {
+  padding: 20px 16px 18px;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at top center, rgba(233, 196, 114, 0.2), transparent 55%),
+    linear-gradient(175deg, #fcf6e8 0%, #f1e1c3 100%);
+  color: #382417;
+  border: 2px double #b68436;
+}
+
+.day-17 .day17-cert-title {
+  margin: 0 0 4px;
+  font: 700 15px var(--font-serif);
+  letter-spacing: 0.2em;
+  color: #8c2032;
+}
+
+.day-17 .day17-cert-kj {
+  margin: 0 0 14px;
+  font-family: var(--font-hand);
+  font-size: 25px;
+  color: #204935;
+}
+
+.day-17 .day17-cert-fields {
+  margin: 0 0 14px;
+  text-align: left;
+  font: 14.5px/1.65 var(--font-serif);
+}
+
+.day-17 .day17-cert-fields > div { margin-bottom: 5px; }
+.day-17 .day17-cert-fields dt { display: inline; font-weight: 700; color: #204935; }
+.day-17 .day17-cert-fields dd { display: inline; margin: 0 0 0 5px; }
+
+.day-17 .day17-cert-seal {
+  margin: 0 auto;
+  width: fit-content;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #b68022;
+  background: linear-gradient(145deg, #fbe7b1, #e4b855);
+  color: #5a340b;
+  font: 700 11.5px var(--font-ui);
+  letter-spacing: 0.14em;
+}
+
+.day-17 .day17-sealed-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-17 .day17-download-status {
+  margin: 10px 0 0;
+  font: 600 13px var(--font-ui);
+  color: #f4d694;
+}
+
+/* Responsivo móvil (320px - 380px) */
+@media (max-width: 380px) {
+  dialog.modal--day-17 { padding: 20px 11px 22px; }
+  .day-17 .day17-parchment-card,
+  .day-17 .day17-antique-sheet { padding: 17px 13px; }
+  .day-17 .day17-letter-copy { font-size: 15px; }
+  .day-17 .day17-objects-grid { gap: 8px; }
+  .day-17 .day17-obj-art { width: 66px; height: 54px; }
+}
+
+@media (max-width: 335px) {
+  .day-17 .day17-objects-grid { grid-template-columns: 1fr; }
+}
+
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .day-17 *,
+  .day-17 *::before,
+  .day-17 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
