@@ -137,6 +137,14 @@ export const SURPRISES = {
     html: 'days/day-16/content.html',
     css: 'days/day-16/style.css',
     script: 'days/day-16/script.js'
+  },
+  17: {
+    id: 'day-17',
+    title: 'Nuestra pequeña cápsula del tiempo',
+    theme: 'modal--day-17',
+    html: 'days/day-17/content.html',
+    css: 'days/day-17/style.css',
+    script: 'days/day-17/script.js'
   }
 };
 

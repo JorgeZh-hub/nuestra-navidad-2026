@@ -1,0 +1,355 @@
+<div class="day-17">
+  <!-- Guirnalda cálida navideña -->
+  <div class="day17-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="day17-header">
+    <p class="day17-kicker">✦ 17 de diciembre de 2026 · Recuerdo artesanal ✦</p>
+    <h2 class="day17-title">Nuestra pequeña cápsula del tiempo</h2>
+    <p class="day17-subtitle">Cinco cositas que quiero guardar contigo.</p>
+  </header>
+
+  <!-- ================= ESCENA 1: LA CÁPSULA CERRADA ================= -->
+  <section class="day17-scene-closed" data-day17-closed aria-label="Cápsula del tiempo cerrada sobre la mesa">
+    <div class="day17-table-stage" data-day17-closed-stage>
+      <svg class="day17-capsule-svg" viewBox="0 0 360 250" role="img" aria-label="Cajita antigua de madera sobre una mesa navideña con lazo rojo, cerradura dorada y placa grabada K y J, Diciembre de 2026">
+        <defs>
+          <linearGradient id="day17RoomWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#172b22" />
+            <stop offset="100%" stop-color="#29211d" />
+          </linearGradient>
+          <linearGradient id="day17TableWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6d4329" />
+            <stop offset="100%" stop-color="#432615" />
+          </linearGradient>
+          <linearGradient id="day17BoxWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8c5736" />
+            <stop offset="55%" stop-color="#6e4126" />
+            <stop offset="100%" stop-color="#4e2c18" />
+          </linearGradient>
+          <linearGradient id="day17LidWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a86d45" />
+            <stop offset="100%" stop-color="#7c4a2b" />
+          </linearGradient>
+          <radialGradient id="day17InnerGlow" cx="50%" cy="60%" r="55%">
+            <stop offset="0%" stop-color="#ffeaad" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#f0bd62" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#f0bd62" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Fondo acogedor con luces cálidas -->
+        <rect x="0" y="0" width="360" height="184" fill="url(#day17RoomWall)" />
+        <g fill="#fce3a6" opacity="0.72">
+          <circle cx="40" cy="24" r="3" />
+          <circle cx="96" cy="34" r="2.6" />
+          <circle cx="180" cy="20" r="3.2" />
+          <circle cx="264" cy="34" r="2.6" />
+          <circle cx="320" cy="24" r="3" />
+        </g>
+        <path d="M0 18 Q90 42 180 20 T360 18" fill="none" stroke="rgba(233, 196, 114, 0.3)" stroke-width="1.3" />
+
+        <!-- Mesa de madera -->
+        <rect x="0" y="182" width="360" height="68" fill="url(#day17TableWood)" />
+        <line x1="0" y1="183" x2="360" y2="183" stroke="#966341" stroke-width="2" />
+        <line x1="0" y1="212" x2="360" y2="212" stroke="rgba(32, 16, 8, 0.35)" stroke-width="1.2" />
+
+        <!-- Ramitas navideñas en los costados de la mesa -->
+        <g stroke="#24533c" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18 206 L58 190 M30 201 L50 205 M42 196 L35 186" />
+          <path d="M342 206 L302 190 M330 201 L310 205 M318 196 L325 186" />
+        </g>
+        <circle cx="48" cy="197" r="3.2" fill="#b4293c" />
+        <circle cx="56" cy="202" r="2.5" fill="#e9c472" />
+        <circle cx="312" cy="197" r="3.2" fill="#b4293c" />
+        <circle cx="304" cy="202" r="2.5" fill="#e9c472" />
+
+        <!-- Sombra de la caja -->
+        <ellipse cx="180" cy="208" rx="118" ry="15" fill="rgba(0, 0, 0, 0.38)" />
+
+        <!-- Iluminación cálida emergente al abrir la tapa -->
+        <ellipse class="day17-box-glow" cx="180" cy="118" rx="108" ry="64" fill="url(#day17InnerGlow)" opacity="0" />
+
+        <!-- Interior de la caja visible al levantar tapa -->
+        <rect x="78" y="114" width="204" height="22" rx="4" fill="#2c170d" />
+        <text class="day17-lid-peek-text" x="180" y="96" text-anchor="middle" fill="#fce8b8" font-size="11.5" font-style="italic" font-family="Georgia, serif" opacity="0">Yo quiero un mundo contigo &lt;3</text>
+
+        <!-- Cuerpo de la cajita antigua de madera -->
+        <rect x="70" y="120" width="220" height="84" rx="8" fill="url(#day17BoxWood)" stroke="#c6963c" stroke-width="1.8" />
+        <!-- Textura vetas de madera -->
+        <g stroke="rgba(255, 232, 198, 0.12)" stroke-width="1.3" fill="none">
+          <path d="M80 140 Q170 135 280 142" />
+          <path d="M80 166 Q190 172 280 164" />
+          <path d="M80 188 Q165 184 280 190" />
+        </g>
+
+        <!-- Esquinas doradas ornamentales (cuerpo) -->
+        <path d="M70 190 L70 204 L84 204 M290 190 L290 204 L276 204" fill="none" stroke="#f0cc7a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Cinta roja vertical frontal -->
+        <rect class="day17-ribbon-front" x="169" y="120" width="22" height="84" fill="#9c2235" />
+
+        <!-- Placa dorada grabada: K & J · Diciembre de 2026 -->
+        <rect x="116" y="148" width="128" height="40" rx="6" fill="#3f2314" stroke="#e9c472" stroke-width="1.6" />
+        <text x="180" y="166" text-anchor="middle" fill="#fce7b2" font-size="13.5" font-weight="700" font-family="Georgia, serif" letter-spacing="1.6">K &amp; J</text>
+        <text x="180" y="180" text-anchor="middle" fill="#e6cfa0" font-size="8.6" font-family="sans-serif" letter-spacing="0.8">Diciembre de 2026</text>
+
+        <!-- Cerradura decorativa de latón -->
+        <g transform="translate(180, 126)">
+          <g class="day17-lock-clasp">
+            <rect x="-11" y="-8" width="22" height="22" rx="5" fill="#e9c472" stroke="#7d5418" stroke-width="1.4" />
+            <circle cx="0" cy="0" r="3" fill="#462812" />
+            <path d="M-1.5 2 L1.5 2 L2.5 9 L-2.5 9 Z" fill="#462812" />
+          </g>
+        </g>
+
+        <!-- Tapa de la caja con esquinas doradas -->
+        <g class="day17-box-lid">
+          <rect x="64" y="76" width="232" height="46" rx="8" fill="url(#day17LidWood)" stroke="#e9c472" stroke-width="2" />
+          <path d="M76 92 Q180 87 284 93" stroke="rgba(255, 238, 210, 0.16)" stroke-width="1.3" fill="none" />
+          <path d="M64 90 L64 76 L78 76 M296 90 L296 76 L282 76" fill="none" stroke="#f6d88b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect class="day17-ribbon-lid" x="169" y="76" width="22" height="46" fill="#b4293d" />
+        </g>
+
+        <!-- Lazo rojo sobre la tapa (se desata al abrir) -->
+        <g transform="translate(180, 74)">
+          <g class="day17-ribbon-bow">
+            <path d="M-4 0 C-26 -24 -44 -2 -26 10 C-14 16 -4 6 -2 2 Z" fill="#b92a3f" stroke="#f0cc80" stroke-width="1.1" />
+            <path d="M4 0 C26 -24 44 -2 26 10 C14 16 4 6 2 2 Z" fill="#b92a3f" stroke="#f0cc80" stroke-width="1.1" />
+            <path d="M-5 4 L-22 22 L-12 20 L-1 7 Z" fill="#8c1c2d" />
+            <path d="M5 4 L22 22 L12 20 L1 7 Z" fill="#8c1c2d" />
+            <circle cx="0" cy="2" r="7" fill="#d1364c" stroke="#f4d48c" stroke-width="1.2" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <article class="day17-parchment-card">
+      <div class="day17-letter-copy">
+        <p>Buenos días, mi amor. &lt;3</p>
+        <p>Hoy quise prepararte un regalito un poquito diferente. Una pequeña cápsula del tiempo en la que quiero guardar algunos recuerdos, pensamientos y deseos que tengo contigo.</p>
+        <p>Quizás dentro de algunos añitos podamos volver a leer estas palabritas, reírnos de algunas cositas y recordar cómo fueron nuestros primeros meses juntos.</p>
+        <p>Veamos qué guardé dentro de nuestra capsulita, mi reina.</p>
+      </div>
+    </article>
+
+    <button type="button" class="day17-primary-btn" data-day17-open-capsule>
+      Abrir nuestra cápsula
+    </button>
+  </section>
+
+  <!-- ================= ESCENA 2: CÁPSULA ABIERTA Y 5 OBJETOS ================= -->
+  <section class="day17-scene-open" data-day17-open hidden aria-label="Interior de la cápsula del tiempo">
+    <!-- Tapa abierta permanente con la inscripción grabada -->
+    <div class="day17-open-lid-banner" aria-label="Inscripción grabada en la tapa">
+      <span class="day17-corner-pin day17-cp-tl" aria-hidden="true"></span>
+      <span class="day17-corner-pin day17-cp-tr" aria-hidden="true"></span>
+      <p class="day17-engraved-quote">Yo quiero un mundo contigo &lt;3</p>
+    </div>
+
+    <!-- Bandeja interior de madera con los 5 objetos -->
+    <div class="day17-tray-view" data-day17-tray-view>
+      <div class="day17-progress-row">
+        <p class="day17-progress-text" data-day17-progress aria-live="polite">Recuerdos descubiertos: 0 de 5</p>
+        <div class="day17-progress-track" aria-hidden="true">
+          <div class="day17-progress-fill" data-day17-progress-fill></div>
+        </div>
+      </div>
+
+      <div class="day17-objects-grid" role="group" aria-label="Cinco objetos de nuestra cápsula del tiempo">
+        <!-- Objeto 1: Bandera de Ecuador -->
+        <button type="button" class="day17-obj-btn" data-day17-obj="1" aria-label="Recuerdo 1: Pequeña bandera de Ecuador, Un recuerdo de nuestra infancia">
+          <span class="day17-obj-art" aria-hidden="true">
+            <svg viewBox="0 0 88 74">
+              <line x1="20" y1="64" x2="20" y2="10" stroke="#c8963c" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="20" cy="9" r="3.6" fill="#f3ca66" />
+              <path d="M22 14 Q44 9 68 16 L68 33 Q44 26 22 31 Z" fill="#f5cc4c" />
+              <path d="M22 31 Q44 26 68 33 L68 42 Q44 35 22 40 Z" fill="#2c5aa0" />
+              <path d="M22 40 Q44 35 68 42 L68 50 Q44 43 22 48 Z" fill="#c6313e" />
+              <circle cx="45" cy="31" r="4.5" fill="#e9c472" stroke="#7c541d" stroke-width="1" />
+            </svg>
+          </span>
+          <span class="day17-obj-num">Recuerdo 01</span>
+          <span class="day17-obj-label">Bandera de Ecuador</span>
+          <span class="day17-obj-status" data-day17-status="1">Por descubrir</span>
+        </button>
+
+        <!-- Objeto 2: Dos piezas de rompecabezas -->
+        <button type="button" class="day17-obj-btn" data-day17-obj="2" aria-label="Recuerdo 2: Dos piezas de rompecabezas, Algo que nunca imaginé que sucedería">
+          <span class="day17-obj-art" aria-hidden="true">
+            <svg viewBox="0 0 88 74">
+              <path d="M12 22 H36 V32 A5 5 0 1 1 36 42 V52 H12 Z" fill="#a62b3d" stroke="#f0cc80" stroke-width="1.4" />
+              <path d="M48 22 H74 V52 H48 V42 A5 5 0 1 0 48 32 Z" fill="#23573f" stroke="#f0cc80" stroke-width="1.4" />
+              <text x="23" y="41" text-anchor="middle" fill="#fff7e8" font-size="11" font-weight="700" font-family="Georgia, serif">K</text>
+              <text x="62" y="41" text-anchor="middle" fill="#fff7e8" font-size="11" font-weight="700" font-family="Georgia, serif">J</text>
+            </svg>
+          </span>
+          <span class="day17-obj-num">Recuerdo 02</span>
+          <span class="day17-obj-label">Rompecabezas K &amp; J</span>
+          <span class="day17-obj-status" data-day17-status="2">Por descubrir</span>
+        </button>
+
+        <!-- Objeto 3: Reloj de arena -->
+        <button type="button" class="day17-obj-btn" data-day17-obj="3" aria-label="Recuerdo 3: Reloj de arena, Mi momento favorito contigo">
+          <span class="day17-obj-art" aria-hidden="true">
+            <svg viewBox="0 0 88 74">
+              <rect x="24" y="10" width="40" height="5" rx="2" fill="#c8963c" />
+              <rect x="24" y="59" width="40" height="5" rx="2" fill="#c8963c" />
+              <path d="M29 15 H59 L47 37 L59 59 H29 L41 37 Z" fill="rgba(255,248,232,0.22)" stroke="#e9c472" stroke-width="1.8" stroke-linejoin="round" />
+              <polygon points="34,20 54,20 44,35" fill="#e9c472" />
+              <polygon points="34,58 54,58 44,47" fill="#d9a441" />
+              <line x1="44" y1="35" x2="44" y2="50" stroke="#f4d68c" stroke-width="1.5" stroke-dasharray="2 2" />
+            </svg>
+          </span>
+          <span class="day17-obj-num">Recuerdo 03</span>
+          <span class="day17-obj-label">Reloj de arena</span>
+          <span class="day17-obj-status" data-day17-status="3">Por descubrir</span>
+        </button>
+
+        <!-- Objeto 4: Sobre antiguo sellado con cera -->
+        <button type="button" class="day17-obj-btn" data-day17-obj="4" aria-label="Recuerdo 4: Sobre antiguo sellado, Algo que agradezco de tenerte en mi vida">
+          <span class="day17-obj-art" aria-hidden="true">
+            <svg viewBox="0 0 88 74">
+              <rect x="12" y="18" width="64" height="42" rx="5" fill="#f7ebd2" stroke="#c89a50" stroke-width="1.8" />
+              <path d="M14 20 L44 42 L74 20" fill="#ecd8b2" stroke="#c89a50" stroke-width="1.4" />
+              <circle cx="44" cy="40" r="10" fill="#9c2235" stroke="#f0cc80" stroke-width="1.2" />
+              <text x="44" y="43.5" text-anchor="middle" fill="#fff7e8" font-size="7.2" font-weight="700" font-family="Georgia, serif">K&amp;J</text>
+            </svg>
+          </span>
+          <span class="day17-obj-num">Recuerdo 04</span>
+          <span class="day17-obj-label">Sobre sellado</span>
+          <span class="day17-obj-status" data-day17-status="4">Por descubrir</span>
+        </button>
+
+        <!-- Objeto 5: Pequeño árbol de Navidad -->
+        <button type="button" class="day17-obj-btn day17-obj-wide" data-day17-obj="5" aria-label="Recuerdo 5: Pequeño árbol de Navidad, Un deseo para nuestro futuro">
+          <span class="day17-obj-art" aria-hidden="true">
+            <svg viewBox="0 0 88 74">
+              <polygon points="44,10 26,38 35,38 20,58 68,58 53,38 62,38" fill="#21553b" stroke="#e9c472" stroke-width="1.5" stroke-linejoin="round" />
+              <rect x="40" y="58" width="8" height="9" rx="1.5" fill="#6b4128" />
+              <path d="M44 4 L46 9 L51 10 L47 13 L48 18 L44 15 L40 18 L41 13 L37 10 L42 9 Z" fill="#f5cc5b" />
+              <circle cx="38" cy="34" r="2.2" fill="#ffe49c" />
+              <circle cx="50" cy="42" r="2.2" fill="#c93245" />
+              <circle cx="34" cy="50" r="2.2" fill="#ffe49c" />
+              <circle cx="54" cy="52" r="2.2" fill="#ffe49c" />
+            </svg>
+          </span>
+          <span class="day17-obj-num">Recuerdo 05</span>
+          <span class="day17-obj-label">Arbolito de Navidad</span>
+          <span class="day17-obj-status" data-day17-status="5">Por descubrir</span>
+        </button>
+      </div>
+
+      <!-- Botón final habilitado al descubrir los 5 recuerdos -->
+      <div class="day17-seal-unlock" data-day17-seal-unlock hidden>
+        <p class="day17-seal-unlock-note">Ya descubriste los cinco recuerdos de nuestra cápsula.</p>
+        <button type="button" class="day17-gold-btn" data-day17-seal-btn>
+          Guardar nuestra cápsula del tiempo
+        </button>
+      </div>
+    </div>
+
+    <!-- Vista interna de lectura de carta antigua -->
+    <div class="day17-letter-view" data-day17-letter-view hidden aria-label="Carta del recuerdo seleccionado">
+      <article class="day17-antique-sheet" data-day17-antique-sheet>
+        <p class="day17-memory-code" data-day17-memory-code></p>
+        <h3 class="day17-memory-title" data-day17-memory-title tabindex="-1"></h3>
+        <div class="day17-memory-art" data-day17-memory-art aria-hidden="true"></div>
+        <div class="day17-letter-copy" data-day17-memory-body></div>
+      </article>
+
+      <div class="day17-letter-actions">
+        <button type="button" class="day17-primary-btn" data-day17-save-memory>
+          Guardar este recuerdo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESCENA 3: CÁPSULA SELLADA, DEDICATORIA Y CERTIFICADO ================= -->
+  <section class="day17-scene-sealed" data-day17-sealed hidden aria-label="Cápsula guardada y certificado oficial">
+    <!-- Ilustración de la cápsula sellada con etiqueta física -->
+    <div class="day17-sealed-stage" data-day17-sealed-stage>
+      <svg class="day17-capsule-svg" viewBox="0 0 360 245" role="img" aria-label="Cápsula del tiempo cerrada con lazo rojo, sello dorado K y J y etiqueta Para abrir en alguna Navidad del futuro">
+        <rect x="0" y="0" width="360" height="176" fill="#182a22" />
+        <rect x="0" y="176" width="360" height="69" fill="#593520" />
+        <ellipse cx="180" cy="194" rx="112" ry="13" fill="rgba(0,0,0,0.36)" />
+
+        <!-- Caja cerrada -->
+        <rect x="74" y="106" width="212" height="82" rx="8" fill="#6d4026" stroke="#c8963c" stroke-width="1.8" />
+        <rect x="68" y="66" width="224" height="44" rx="8" fill="#8f5937" stroke="#e9c472" stroke-width="2" />
+        <!-- Esquinas doradas -->
+        <path d="M68 80 L68 66 L82 66 M292 80 L292 66 L278 66 M74 174 L74 188 L88 188 M286 174 L286 188 L272 188" fill="none" stroke="#f2cf7c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Lazo rojo -->
+        <rect x="170" y="66" width="20" height="122" fill="#9f2235" />
+        <g transform="translate(180, 64)">
+          <path d="M-4 0 C-24 -22 -40 -2 -24 9 C-13 14 -4 6 -2 2 Z" fill="#b92a3f" stroke="#f0cc80" stroke-width="1" />
+          <path d="M4 0 C24 -22 40 -2 24 9 C13 14 4 6 2 2 Z" fill="#b92a3f" stroke="#f0cc80" stroke-width="1" />
+          <circle cx="0" cy="2" r="6.5" fill="#d1364c" stroke="#f2cf7c" stroke-width="1.1" />
+        </g>
+
+        <!-- Sello dorado K y J animado -->
+        <g transform="translate(180, 128)">
+          <g class="day17-wax-stamp">
+            <circle cx="0" cy="0" r="22" fill="#e4b754" stroke="#fff2c2" stroke-width="2" />
+            <circle cx="0" cy="0" r="16.5" fill="none" stroke="#996719" stroke-width="1.1" stroke-dasharray="3 2" />
+            <text x="0" y="4.5" text-anchor="middle" fill="#4f2d0d" font-size="11.5" font-weight="700" font-family="Georgia, serif">K y J</text>
+          </g>
+        </g>
+
+        <!-- Fecha de creación -->
+        <text x="180" y="176" text-anchor="middle" fill="#fce8b8" font-size="9.5" font-family="sans-serif" letter-spacing="1">17 DE DICIEMBRE DE 2026</text>
+
+        <!-- Etiqueta física colgante ilustrada -->
+        <line x1="258" y1="112" x2="274" y2="144" stroke="#e9c472" stroke-width="1.4" />
+        <g transform="translate(180, 214)">
+          <rect x="-122" y="-15" width="244" height="28" rx="6" fill="#fbf2df" stroke="#c8963c" stroke-width="1.5" />
+          <circle cx="-110" cy="-1" r="3" fill="#8c5736" />
+          <text x="4" y="3" text-anchor="middle" fill="#5b341d" font-size="10.5" font-style="italic" font-weight="700" font-family="Georgia, serif">Para abrir en alguna Navidad del futuro.</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Dedicatoria final literal -->
+    <article class="day17-parchment-card day17-final-dedication">
+      <div class="day17-letter-copy">
+        <p class="day17-ded-head">Guardado con cariño.</p>
+        <p class="day17-ded-date">17 de diciembre de 2026.</p>
+        <p>Quién sabe cuántas cositas habremos vivido cuando volvamos a abrir esta cajita, mi amor.</p>
+        <p>Quizás tengamos muchas más anécdotas que contar, muchos más recuerdos y hasta nuevas cositas de las que reírnos juntos.</p>
+        <p>Por ahora, quería guardar este pedacito de nuestra historia y regalártelo.</p>
+        <p>Espero que tengas un día muy lindo, amor.</p>
+        <p class="day17-ded-love">Te amo, mi preciosa. &lt;3</p>
+      </div>
+      <p class="day17-main-motto">Yo quiero un mundo contigo.</p>
+    </article>
+
+    <!-- Certificado oficial de la cápsula -->
+    <article class="day17-certificate" aria-label="Certificado oficial de la cápsula del tiempo">
+      <div class="day17-cert-frame">
+        <p class="day17-cert-title">CÁPSULA DEL TIEMPO</p>
+        <p class="day17-cert-kj">K &amp; J</p>
+        <dl class="day17-cert-fields">
+          <div><dt>Fecha de creación:</dt><dd>17 de diciembre de 2026.</dd></div>
+          <div><dt>Contenido:</dt><dd>cinco pedacitos de nuestra historia.</dd></div>
+          <div><dt>Propietarios:</dt><dd>Karina y Jorge.</dd></div>
+          <div><dt>Fecha de reapertura:</dt><dd>alguna Navidad del futuro.</dd></div>
+          <div><dt>Estado:</dt><dd>guardada con mucho cariño.</dd></div>
+        </dl>
+        <div class="day17-cert-seal" aria-hidden="true">K &amp; J · 2026</div>
+      </div>
+    </article>
+
+    <div class="day17-sealed-actions">
+      <button type="button" class="day17-gold-btn" data-day17-download-cert>
+        Guardar nuestro certificado
+      </button>
+      <button type="button" class="day17-secondary-btn" data-day17-reopen-capsule>
+        Volver a abrir nuestra cápsula
+      </button>
+    </div>
+
+    <p class="day17-download-status" data-day17-download-status aria-live="polite" hidden></p>
+  </section>
+</div>
