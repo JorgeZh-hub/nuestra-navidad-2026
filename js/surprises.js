@@ -129,6 +129,14 @@ export const SURPRISES = {
     html: 'days/day-15/content.html',
     css: 'days/day-15/style.css',
     script: 'days/day-15/script.js'
+  },
+  16: {
+    id: 'day-16',
+    title: 'Nuestro arbolito de Navidad',
+    theme: 'modal--day-16',
+    html: 'days/day-16/content.html',
+    css: 'days/day-16/style.css',
+    script: 'days/day-16/script.js'
   }
 };
 
