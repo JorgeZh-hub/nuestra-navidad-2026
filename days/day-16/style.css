@@ -1,0 +1,694 @@
+/* ==========================================================================
+   DAY-16/STYLE.CSS — "Nuestro arbolito de Navidad"
+   Aislado a .day-16 y dialog.modal--day-16 · @keyframes con prefijo day16
+   Paleta: verde bosque, rojo navideño, dorado, marrón cálido, crema, azul nocturno
+   ========================================================================== */
+
+dialog.modal--day-16 {
+  max-width: 600px;
+  padding: 22px 16px 24px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(241, 203, 124, 0.56);
+  background:
+    radial-gradient(circle at top center, rgba(241, 203, 124, 0.14), transparent 50%),
+    radial-gradient(circle at bottom left, rgba(140, 34, 46, 0.2), transparent 55%),
+    linear-gradient(170deg, #162a21 0%, #22382c 48%, #1a1f28 100%);
+  color: #fff9ee;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62);
+}
+
+dialog.modal--day-16 #close {
+  margin-top: 18px;
+  background: linear-gradient(145deg, #b52635, #7d1924);
+  border: 1px solid rgba(241, 203, 124, 0.65);
+  color: #fffaf0;
+}
+
+.day-16 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-16 button:focus-visible,
+.day-16 [tabindex]:focus-visible {
+  outline: 2.5px solid #f7d98b;
+  outline-offset: 2px;
+}
+
+/* Cabecera */
+.day-16 .day16-header { margin-bottom: 14px; }
+
+.day-16 .day16-kicker {
+  margin: 0 0 5px;
+  font: 600 11.5px/1.4 var(--font-ui);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f1cb7c;
+}
+
+.day-16 .day16-title {
+  margin: 0 0 4px;
+  font: italic 700 clamp(22px, 5.8vw, 27px)/1.25 var(--font-serif);
+  color: #fff8eb;
+}
+
+.day-16 .day16-subtitle {
+  margin: 0;
+  font: italic 15.5px/1.4 var(--font-serif);
+  color: #e7d4b3;
+}
+
+/* ================= BIENVENIDA ================= */
+.day-16 .day16-welcome,
+.day-16 .day16-workshop {
+  animation: day16FadeIn 0.45s ease both;
+}
+
+@keyframes day16FadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-16 .day16-welcome-emblem {
+  margin: 0 auto 12px;
+  max-width: 132px;
+}
+
+.day-16 .day16-welcome-emblem svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-16 .day16-welcome-card {
+  margin: 0 auto 18px;
+  padding: 20px 17px;
+  border-radius: 18px;
+  text-align: left;
+  background: linear-gradient(174deg, #fffdf7 0%, #f4e6cc 100%);
+  color: #3a261b;
+  border: 1.5px solid rgba(206, 166, 102, 0.78);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+}
+
+.day-16 .day16-welcome-copy {
+  font-family: var(--font-hand);
+  font-size: 17.5px;
+  line-height: 1.8;
+}
+
+.day-16 .day16-welcome-copy p {
+  margin: 0 0 12px;
+  font-size: inherit;
+  line-height: 1.8;
+}
+
+.day-16 .day16-welcome-copy p:last-child { margin-bottom: 0; }
+
+.day-16 .day16-welcome-sign {
+  text-align: center;
+  font-weight: 700;
+  color: #8f1f2b;
+  font-size: 19px;
+}
+
+.day-16 .day16-primary-btn {
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #f4d692;
+  background: linear-gradient(145deg, #ba2837, #851a25);
+  color: #fffdf8;
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+}
+
+.day-16 .day16-primary-btn:hover { filter: brightness(1.07); }
+
+/* ================= ESCENA HABITACIÓN NAVIDEÑA ================= */
+.day-16 .day16-hint-bar {
+  margin: 0 auto 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(241, 203, 124, 0.14);
+  border: 1px solid rgba(241, 203, 124, 0.42);
+  color: #f9e4b4;
+  font: 600 13px/1.4 var(--font-ui);
+}
+
+.day-16 .day16-room-frame {
+  position: relative;
+  margin: 0 auto 12px;
+  max-width: 440px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(212, 162, 78, 0.65);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.day-16 .day16-room-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+/* Nieve animada detrás de la ventana */
+.day-16 .day16-flake {
+  animation: day16Snowfall 5.4s linear infinite;
+}
+
+.day-16 .day16-fl-2 { animation-delay: 0.9s; animation-duration: 6.2s; }
+.day-16 .day16-fl-3 { animation-delay: 1.7s; animation-duration: 5s; }
+.day-16 .day16-fl-4 { animation-delay: 2.4s; animation-duration: 5.8s; }
+.day-16 .day16-fl-5 { animation-delay: 3.1s; animation-duration: 6.4s; }
+.day-16 .day16-fl-6 { animation-delay: 0.4s; animation-duration: 5.2s; }
+.day-16 .day16-fl-7 { animation-delay: 2.0s; animation-duration: 5.9s; }
+.day-16 .day16-fl-8 { animation-delay: 3.8s; animation-duration: 5.5s; }
+
+@keyframes day16Snowfall {
+  0% { transform: translate(0, -10px); opacity: 0; }
+  12% { opacity: 0.92; }
+  85% { opacity: 0.85; }
+  100% { transform: translate(-8px, 118px); opacity: 0; }
+}
+
+.day-16 .day16-room-frame.is-snow-off .day16-window-snow {
+  opacity: 0;
+}
+
+/* Fuego animado de la chimenea */
+.day-16 .day16-flame-outer {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: day16FireGlow 1.9s ease-in-out infinite alternate;
+}
+
+.day-16 .day16-flame-inner {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: day16FireGlow 1.35s ease-in-out infinite alternate-reverse;
+}
+
+.day-16 .day16-fire-halo {
+  animation: day16HaloPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes day16FireGlow {
+  0% { transform: scaleY(0.94) skewX(-2deg); }
+  50% { transform: scaleY(1.06) skewX(2deg); }
+  100% { transform: scaleY(0.98) skewX(-1deg); }
+}
+
+@keyframes day16HaloPulse {
+  0% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+/* Luces del árbol (apagadas -> encendidas con variaciones suaves) */
+.day-16 .day16-room-dim,
+.day-16 .day16-tree-halo {
+  transition: opacity 0.85s ease;
+}
+
+.day-16 .day16-bulb {
+  fill: rgba(210, 198, 174, 0.32);
+  opacity: 0.4;
+  transition: opacity 0.7s ease, fill 0.7s ease;
+}
+
+.day-16 .day16-room-frame.is-lights-on .day16-room-dim {
+  opacity: 0.3;
+}
+
+.day-16 .day16-room-frame.is-lights-on .day16-tree-halo {
+  opacity: 1;
+}
+
+.day-16 .day16-room-frame.is-lights-on .day16-bulb {
+  fill: #ffe394;
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(255, 224, 130, 0.95));
+  animation: day16BulbTwinkle 2.8s ease-in-out infinite;
+}
+
+.day-16 .day16-room-frame.is-lights-on .day16-bulb:nth-child(2n) {
+  fill: #ffd06d;
+  animation-delay: 0.55s;
+}
+
+.day-16 .day16-room-frame.is-lights-on .day16-bulb:nth-child(3n) {
+  fill: #fff6d4;
+  animation-delay: 1.15s;
+}
+
+@keyframes day16BulbTwinkle {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+/* Adornos colocados en el árbol */
+.day-16 .day16-placed-orn {
+  cursor: grab;
+  touch-action: none;
+}
+
+.day-16 .day16-placed-orn.is-dragging {
+  cursor: grabbing;
+}
+
+.day-16 .day16-orn-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: day16OrnamentSway 0.75s ease-out;
+}
+
+@keyframes day16OrnamentSway {
+  0% { transform: rotate(-10deg) scale(0.75); }
+  45% { transform: rotate(6deg) scale(1.06); }
+  75% { transform: rotate(-3deg) scale(1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.day-16 .day16-room-frame.is-lights-on .day16-orn-glow {
+  filter: drop-shadow(0 0 3px rgba(255, 226, 150, 0.6));
+}
+
+.day-16 .day16-orn-select-ring {
+  fill: none;
+  stroke: #ffe69e;
+  stroke-width: 1.8;
+  stroke-dasharray: 3 2;
+}
+
+/* Estrella principal & regalo especial */
+.day-16 .day16-star-slot {
+  cursor: pointer;
+}
+
+.day-16 .day16-star-slot-ring {
+  animation: day16HaloPulse 1.5s ease-in-out infinite alternate;
+}
+
+.day-16 .day16-top-star.is-just-placed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day16StarReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes day16StarReveal {
+  0% { opacity: 0; transform: scale(0.35) rotate(-35deg); }
+  65% { opacity: 1; transform: scale(1.16) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.day-16 .day16-special-gift {
+  cursor: pointer;
+}
+
+.day-16 .day16-gift-lid {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.day-16 .day16-special-gift.is-opened .day16-gift-lid {
+  transform: translateY(-9px) rotate(-22deg);
+}
+
+/* Barras de hitos (estrella y regalo) */
+.day-16 .day16-milestone-bar {
+  margin: 0 auto 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(181, 38, 53, 0.38), rgba(241, 203, 124, 0.18));
+  border: 1.5px solid rgba(241, 203, 124, 0.72);
+  animation: day16FadeIn 0.4s ease both;
+}
+
+.day-16 .day16-milestone-text {
+  margin: 0 0 9px;
+  font: italic 600 15.5px/1.4 var(--font-serif);
+  color: #fff6e2;
+}
+
+.day-16 .day16-gold-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #fff2c4;
+  background: linear-gradient(145deg, #e7b852, #b98223);
+  color: #2b1808;
+  font: 700 14px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+/* Tarjeta breve de mensaje escondido */
+.day-16 .day16-toast {
+  margin: 0 auto 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  text-align: left;
+  background: linear-gradient(170deg, #fffdf7 0%, #f5e7cd 100%);
+  color: #3c261b;
+  border: 1.5px solid #d7aa58;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+  animation: day16FadeIn 0.32s ease both;
+}
+
+.day-16 .day16-toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.day-16 .day16-toast-title {
+  font: 700 12px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93222f;
+}
+
+.day-16 .day16-toast-close {
+  border: 0;
+  background: transparent;
+  color: #6b4c39;
+  font: 700 14px var(--font-ui);
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.day-16 .day16-toast-body {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+/* ================= CAJITA DE ADORNOS ================= */
+.day-16 .day16-tray-box {
+  margin: 0 auto 12px;
+  padding: 13px 11px 12px;
+  border-radius: 18px;
+  background: linear-gradient(170deg, rgba(78, 49, 32, 0.85), rgba(48, 30, 20, 0.92));
+  border: 1.5px solid rgba(212, 162, 78, 0.52);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.day-16 .day16-tray-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.day-16 .day16-tray-label {
+  font: 700 13px var(--font-serif);
+  color: #f6dca4;
+}
+
+.day-16 .day16-ornament-count {
+  font: 600 12px var(--font-ui);
+  color: #e4d2b4;
+}
+
+.day-16 .day16-tray-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.day-16 .day16-orn-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 62px;
+  padding: 6px 3px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(241, 203, 124, 0.28);
+  background: rgba(255, 248, 234, 0.08);
+  color: #fff8eb;
+  cursor: grab;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.day-16 .day16-orn-btn:hover {
+  border-color: rgba(241, 203, 124, 0.72);
+  background: rgba(255, 248, 234, 0.15);
+}
+
+.day-16 .day16-orn-btn.is-selected {
+  border-color: #ffe396;
+  background: rgba(241, 203, 124, 0.24);
+  box-shadow: 0 0 0 2px rgba(241, 203, 124, 0.35);
+  transform: translateY(-2px);
+}
+
+.day-16 .day16-orn-btn svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.day-16 .day16-orn-name {
+  font: 600 9.5px/1.15 var(--font-ui);
+  color: #f6ead4;
+  text-align: center;
+}
+
+.day-16 .day16-tray-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px 0;
+  border-top: 1px dashed rgba(241, 203, 124, 0.28);
+}
+
+.day-16 .day16-mini-link {
+  border: 0;
+  background: transparent;
+  color: #f4d694;
+  font: 600 12px var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+/* ================= BARRA DE HERRAMIENTAS ================= */
+.day-16 .day16-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.day-16 .day16-tool-btn {
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(241, 203, 124, 0.45);
+  background: rgba(255, 248, 235, 0.1);
+  color: #fff8eb;
+  font: 600 12.5px/1.25 var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.18s ease, opacity 0.18s ease;
+}
+
+.day-16 .day16-tool-btn:hover:not(:disabled) {
+  background: rgba(255, 248, 235, 0.2);
+}
+
+.day-16 .day16-tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.day-16 .day16-lights-btn:not(:disabled) {
+  background: linear-gradient(145deg, rgba(212, 158, 61, 0.42), rgba(164, 110, 26, 0.45));
+  border-color: #f6d586;
+  color: #fff9e6;
+}
+
+.day-16 .day16-tool-danger {
+  border-color: rgba(214, 96, 108, 0.5);
+  color: #fbd4d8;
+}
+
+.day-16 .day16-lights-note {
+  margin: 0 0 8px;
+  font: 12px var(--font-ui);
+  color: #dec9a6;
+}
+
+.day-16 .day16-confirm-bar {
+  margin: 8px auto;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(126, 26, 38, 0.72);
+  border: 1px solid rgba(241, 203, 124, 0.65);
+  color: #fff8ec;
+  font: 600 13.5px/1.4 var(--font-ui);
+}
+
+.day-16 .day16-confirm-bar p { margin: 0 0 10px; }
+
+.day-16 .day16-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.day-16 .day16-confirm-yes,
+.day-16 .day16-confirm-no {
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+}
+
+.day-16 .day16-confirm-yes {
+  border: 1px solid #f6d78e;
+  background: #b52635;
+  color: #fff;
+}
+
+.day-16 .day16-confirm-no {
+  border: 1px solid rgba(255, 248, 235, 0.55);
+  background: transparent;
+  color: #fff8eb;
+}
+
+.day-16 .day16-status-note {
+  margin: 6px 0 0;
+  font: 600 12.5px var(--font-ui);
+  color: #f6dca4;
+}
+
+/* ================= PANEL INTERNO DE DEDICATORIAS ================= */
+.day-16 .day16-story-overlay {
+  margin-top: 14px;
+  animation: day16FadeIn 0.4s ease both;
+}
+
+.day-16 .day16-story-card {
+  padding: 20px 16px;
+  border-radius: 20px;
+  text-align: left;
+  background: linear-gradient(174deg, #fffdf7 0%, #f4e6cc 100%);
+  color: #3a261b;
+  border: 2px solid #d4a147;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.day-16 .day16-story-badge {
+  margin: 0 0 6px;
+  text-align: center;
+  font: 700 11.5px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9b2230;
+}
+
+.day-16 .day16-story-title {
+  margin: 0 0 14px;
+  text-align: center;
+  font: italic 700 20px/1.3 var(--font-serif);
+  color: #204935;
+}
+
+.day-16 .day16-story-body {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 1.78;
+  margin-bottom: 16px;
+}
+
+.day-16 .day16-story-body p {
+  margin: 0 0 11px;
+  font-size: inherit;
+  line-height: 1.78;
+}
+
+.day-16 .day16-story-body p:last-child { margin-bottom: 0; }
+
+.day-16 .day16-discovered-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.day-16 .day16-discovered-list li {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(206, 166, 102, 0.45);
+}
+
+.day-16 .day16-discovered-list strong {
+  display: block;
+  color: #8f1f2b;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.day-16 .day16-story-close {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Responsivo móvil */
+@media (max-width: 410px) {
+  dialog.modal--day-16 { padding: 18px 11px 20px; }
+  .day-16 .day16-tray-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .day-16 .day16-orn-btn { min-height: 56px; padding: 5px 2px; }
+  .day-16 .day16-orn-btn svg { width: 25px; height: 25px; }
+  .day-16 .day16-orn-name { font-size: 8.5px; }
+  .day-16 .day16-welcome-copy,
+  .day-16 .day16-story-body { font-size: 16px; }
+}
+
+@media (max-width: 340px) {
+  .day-16 .day16-tray-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .day-16 .day16-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .day-16 *,
+  .day-16 *::before,
+  .day-16 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
