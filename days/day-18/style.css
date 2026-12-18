@@ -1,0 +1,923 @@
+/* ==========================================================================
+   DAY-18/STYLE.CSS — "A unas horitas de nuestros tres meses"
+   Aislado a .day-18 y dialog.modal--day-18 · keyframes prefijo day18
+   Paleta: azul noche, dorado cálido, verde bosque, crema y rojo vino
+   ========================================================================== */
+
+dialog.modal--day-18 {
+  max-width: 560px;
+  padding: 24px 16px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(233, 196, 114, 0.52);
+  background:
+    radial-gradient(circle at top center, rgba(233, 196, 114, 0.14), transparent 48%),
+    radial-gradient(circle at bottom left, rgba(24, 58, 42, 0.28), transparent 52%),
+    radial-gradient(circle at bottom right, rgba(132, 31, 49, 0.24), transparent 52%),
+    linear-gradient(172deg, #0b1527 0%, #13233e 48%, #101b30 100%);
+  color: #fbf4e6;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
+}
+
+dialog.modal--day-18 #close {
+  margin-top: 22px;
+  background: linear-gradient(145deg, #982438, #6e1626);
+  border: 1px solid rgba(233, 196, 114, 0.65);
+  color: #fffaf0;
+}
+
+.day-18 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-18 *,
+.day-18 *::before,
+.day-18 *::after {
+  box-sizing: border-box;
+}
+
+.day-18 button:focus-visible {
+  outline: 2.5px solid #f7dc92;
+  outline-offset: 2px;
+}
+
+/* ================= LUCES NAVIDEÑAS Y ESTRELLAS ================= */
+.day-18 .day18-lights {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.day-18 .day18-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f5d88f;
+  box-shadow: 0 0 8px rgba(245, 216, 143, 0.72);
+  animation: day18LightTwinkle 3.2s ease-in-out infinite;
+  transition: box-shadow 0.6s ease, transform 0.6s ease, background-color 0.6s ease;
+}
+
+.day-18 .day18-lights span:nth-child(2n) {
+  background: #cf465c;
+  box-shadow: 0 0 8px rgba(207, 70, 92, 0.65);
+  animation-delay: 0.8s;
+}
+
+.day-18 .day18-lights span:nth-child(3n) {
+  background: #7bb48d;
+  box-shadow: 0 0 8px rgba(123, 180, 141, 0.62);
+  animation-delay: 1.5s;
+}
+
+.day-18.is-anniversary .day18-lights span {
+  box-shadow: 0 0 14px rgba(252, 228, 152, 0.98), 0 0 24px rgba(233, 196, 114, 0.55);
+  animation-duration: 2s;
+}
+
+.day-18.is-anniversary .day18-lights span:nth-child(2n) {
+  background: #e6586e;
+  box-shadow: 0 0 14px rgba(230, 88, 110, 0.92);
+}
+
+@keyframes day18LightTwinkle {
+  0%, 100% { opacity: 0.56; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+.day-18 .day18-stars-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.day-18 .day18-star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5cf 0%, #e9c472 58%, transparent 100%);
+  opacity: 0.35;
+  animation: day18StarFloat 4.4s ease-in-out infinite;
+}
+
+.day-18 .day18-star--1 { top: 6%; left: 10%; animation-delay: 0s; }
+.day-18 .day18-star--2 { top: 14%; right: 11%; animation-delay: 0.9s; }
+.day-18 .day18-star--3 { top: 38%; left: 5%; animation-delay: 1.7s; }
+.day-18 .day18-star--4 { top: 52%; right: 6%; animation-delay: 2.3s; }
+.day-18 .day18-star--5 { top: 76%; left: 8%; animation-delay: 1.2s; }
+.day-18 .day18-star--6 { top: 88%; right: 9%; animation-delay: 2.8s; }
+
+.day-18.is-anniversary .day18-star {
+  opacity: 0.85;
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 10px rgba(248, 224, 152, 0.85);
+}
+
+@keyframes day18StarFloat {
+  0%, 100% { opacity: 0.28; transform: scale(0.85); }
+  50% { opacity: 0.92; transform: scale(1.25); }
+}
+
+/* Capa de confeti breve */
+.day-18 .day18-fx-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.day-18 .day18-confetti {
+  position: absolute;
+  top: -12px;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: day18ConfettiFall var(--d18-dur, 2.8s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--d18-delay, 0s) forwards;
+}
+
+.day-18 .day18-confetti--star {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(249, 224, 146, 0.9);
+}
+
+@keyframes day18ConfettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--d18-drift, 18px), 420px, 0) rotate(var(--d18-rot, 300deg));
+  }
+}
+
+/* ================= CABECERA ================= */
+.day-18 .day18-header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 16px;
+}
+
+.day-18 .day18-kicker {
+  margin: 0 0 5px;
+  font: 600 11px/1.4 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+.day-18 .day18-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(25px, 6.6vw, 33px);
+  line-height: 1.18;
+  font-weight: 700;
+  color: #fff6e4;
+}
+
+/* ================= ESCENA 1: INTRODUCCIÓN ANIMADA ================= */
+.day-18 .day18-intro {
+  position: relative;
+  z-index: 2;
+  animation: day18FadeIn 0.55s ease;
+}
+
+.day-18 .day18-intro-stage {
+  margin: 0 auto 16px;
+  max-width: 390px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(233, 196, 114, 0.5);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
+}
+
+.day-18 .day18-intro-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-18 .day18-clock-hour {
+  animation: day18ClockSweepHour 4.6s linear infinite;
+}
+
+.day-18 .day18-clock-minute {
+  animation: day18ClockSweepMin 2.4s linear infinite;
+}
+
+@keyframes day18ClockSweepHour {
+  from { transform: rotate(-45deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes day18ClockSweepMin {
+  from { transform: rotate(-180deg); }
+  to { transform: rotate(0deg); }
+}
+
+.day-18 .day18-svg-stars circle {
+  animation: day18SvgTwinkle 2.6s ease-in-out infinite;
+}
+
+.day-18 .day18-svg-stars circle:nth-child(2n) {
+  animation-delay: 0.7s;
+}
+
+.day-18 .day18-svg-stars circle:nth-child(3n) {
+  animation-delay: 1.3s;
+}
+
+@keyframes day18SvgTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.day-18 .day18-intro-phrases {
+  min-height: 82px;
+  margin: 0 auto 16px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+}
+
+.day-18 .day18-phrase {
+  margin: 0;
+  font: italic 15.5px/1.42 var(--font-serif);
+  color: #f4e6c9;
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.day-18 .day18-phrase.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.day-18 .day18-phrase:last-child {
+  color: #f8de9c;
+  font-weight: 600;
+}
+
+.day-18 .day18-intro-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botones reutilizables */
+.day-18 .day18-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font: 600 14.5px/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.day-18 .day18-btn--primary {
+  border: 1.5px solid rgba(250, 224, 152, 0.85);
+  background: linear-gradient(145deg, #d7a84c, #a97928);
+  color: #161007;
+  box-shadow: 0 8px 22px rgba(215, 168, 76, 0.28);
+}
+
+.day-18 .day18-btn--primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.day-18 .day18-btn-link {
+  background: none;
+  border: 0;
+  padding: 6px 10px;
+  font: 500 13px/1.2 var(--font-ui);
+  color: #d7c7a8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.day-18 .day18-btn-link:hover {
+  color: #f8de9c;
+}
+
+.day-18 .day18-btn-subtle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 196, 114, 0.48);
+  background: rgba(233, 196, 114, 0.12);
+  color: #f6df9f;
+  font: 500 12.5px/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.day-18 .day18-btn-subtle:hover {
+  background: rgba(233, 196, 114, 0.22);
+  border-color: rgba(246, 223, 159, 0.78);
+}
+
+/* ================= CONTENIDO PRINCIPAL ================= */
+.day-18 .day18-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: day18FadeIn 0.6s ease;
+}
+
+@keyframes day18FadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= CONTADOR PRINCIPAL ================= */
+.day-18 .day18-countdown-card {
+  position: relative;
+  padding: 22px 14px 20px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(233, 196, 114, 0.56);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(233, 196, 114, 0.14), transparent 62%),
+    linear-gradient(165deg, #132542 0%, #0d1a30 58%, #162a24 100%);
+  box-shadow:
+    inset 0 0 26px rgba(233, 196, 114, 0.08),
+    0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+.day-18 .day18-countdown-head {
+  margin-bottom: 14px;
+}
+
+.day-18 .day18-countdown-eyebrow {
+  margin: 0 0 4px;
+  font: 600 12px/1.35 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f3d282;
+}
+
+.day-18 .day18-monogram {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 5.5vw, 27px);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff6e2;
+}
+
+.day-18 .day18-since {
+  margin: 0;
+  font: 400 13.5px/1.35 var(--font-serif);
+  color: #d6c8ad;
+}
+
+/* Anillo dorado + reloj */
+.day-18 .day18-clock-wrap {
+  position: relative;
+  width: min(268px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+}
+
+.day-18 .day18-ring-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.38));
+}
+
+.day-18 .day18-ring-progress {
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 6px rgba(242, 203, 109, 0.55));
+}
+
+.day-18 .day18-digits {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 24px;
+}
+
+.day-18 .day18-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+}
+
+.day-18 .day18-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(24px, 7.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff8e8;
+  text-shadow: 0 2px 12px rgba(233, 196, 114, 0.35);
+}
+
+.day-18 .day18-num.is-ticking {
+  animation: day18DigitTick 0.36s ease;
+}
+
+@keyframes day18DigitTick {
+  0% { opacity: 0.45; transform: translateY(-4px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day-18 .day18-label {
+  margin-top: 5px;
+  font: 600 9px/1.1 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e4c173;
+}
+
+.day-18 .day18-sep {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 5.4vw, 26px);
+  font-weight: 700;
+  color: rgba(233, 196, 114, 0.78);
+  transform: translateY(-8px);
+}
+
+.day-18 .day18-tz-note {
+  margin: 0 0 12px;
+  font: 500 11.5px/1.3 var(--font-ui);
+  letter-spacing: 0.04em;
+  color: #b7c4d8;
+}
+
+.day-18 .day18-countdown-foot {
+  max-width: 390px;
+  margin: 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(233, 196, 114, 0.24);
+}
+
+.day-18 .day18-countdown-lead {
+  margin: 0 0 4px;
+  font-family: var(--font-hand);
+  font-size: clamp(21px, 5.4vw, 25px);
+  line-height: 1.2;
+  color: #f8e0a0;
+}
+
+.day-18 .day18-countdown-sub {
+  margin: 0;
+  font: 400 14.5px/1.5 var(--font-serif);
+  color: #e8dcc5;
+}
+
+/* ================= TARJETA DE ANIVERSARIO ================= */
+.day-18 .day18-anniversary-card {
+  position: relative;
+  padding: 22px 16px 20px;
+  border-radius: 22px;
+  border: 1.8px solid rgba(246, 212, 128, 0.78);
+  background:
+    radial-gradient(circle at top center, rgba(246, 212, 128, 0.2), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(145, 33, 52, 0.28), transparent 55%),
+    linear-gradient(168deg, #162949 0%, #1a2c38 56%, #1f222c 100%);
+  box-shadow:
+    0 0 28px rgba(233, 196, 114, 0.22),
+    0 18px 40px rgba(0, 0, 0, 0.48);
+  animation: day18AnniversaryReveal 0.7s ease;
+}
+
+@keyframes day18AnniversaryReveal {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.day-18 .day18-anniversary-crest {
+  margin: 0 auto 8px;
+  max-width: 180px;
+}
+
+.day-18 .day18-crest-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-18 .day18-anniversary-title {
+  margin: 0 0 14px;
+  font-family: var(--font-hand);
+  font-size: clamp(27px, 7vw, 35px);
+  line-height: 1.18;
+  color: #fce5a6;
+}
+
+.day-18 .day18-anniversary-body {
+  text-align: left;
+  max-width: 430px;
+  margin: 0 auto 16px;
+  padding: 16px 16px;
+  border-radius: 16px;
+  background: rgba(252, 245, 232, 0.96);
+  color: #2f231b;
+  border: 1px solid rgba(212, 168, 83, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.day-18 .day18-anniversary-body p {
+  margin: 0 0 11px;
+  font: 400 15.5px/1.62 var(--font-serif);
+}
+
+.day-18 .day18-anniversary-body p:last-child {
+  margin-bottom: 0;
+}
+
+.day-18 .day18-anniversary-sign {
+  font-family: var(--font-hand) !important;
+  font-size: 22px !important;
+  color: #821f31;
+  text-align: right;
+}
+
+.day-18 .day18-anniversary-dates {
+  margin-bottom: 14px;
+}
+
+.day-18 .day18-date-range {
+  margin: 0 0 4px;
+  font: 600 13.5px/1.3 var(--font-ui);
+  letter-spacing: 0.14em;
+  color: #f3d282;
+}
+
+.day-18 .day18-date-tagline {
+  margin: 0;
+  font: italic 15px/1.4 var(--font-serif);
+  color: #efe2c8;
+}
+
+.day-18 .day18-replay-wrap {
+  margin-bottom: 14px;
+}
+
+.day-18 .day18-day19-box {
+  padding-top: 14px;
+  border-top: 1px solid rgba(233, 196, 114, 0.28);
+}
+
+.day-18 .day18-day19-pending {
+  margin: 0;
+  font: italic 14.5px/1.48 var(--font-serif);
+  color: #f4dfaa;
+}
+
+/* ================= CARTA PRINCIPAL ================= */
+.day-18 .day18-letter {
+  text-align: left;
+  padding: 20px 18px 22px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(211, 170, 92, 0.62);
+  background:
+    radial-gradient(circle at top right, rgba(233, 196, 114, 0.16), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(47, 94, 68, 0.08), transparent 45%),
+    linear-gradient(180deg, #fdf7eb 0%, #f6ead4 100%);
+  color: #2f231b;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+}
+
+.day-18 .day18-letter-deco {
+  margin: 0 auto 14px;
+  max-width: 220px;
+}
+
+.day-18 .day18-letter-divider {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-18 .day18-letter-content p {
+  margin: 0 0 13px;
+  font: 400 15.5px/1.68 var(--font-serif);
+  color: #2f231b;
+}
+
+.day-18 .day18-letter-content p:last-child {
+  margin-bottom: 0;
+}
+
+.day-18 .day18-letter-salutation {
+  font-family: var(--font-hand) !important;
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  color: #7c1d2e !important;
+}
+
+.day-18 .day18-letter-sign {
+  margin-top: 16px !important;
+  font-family: var(--font-hand) !important;
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  color: #7c1d2e !important;
+  text-align: right;
+}
+
+/* ================= LÍNEA DEL TIEMPO ================= */
+.day-18 .day18-timeline {
+  text-align: left;
+  padding: 20px 15px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(233, 196, 114, 0.42);
+  background: linear-gradient(170deg, rgba(19, 36, 62, 0.92), rgba(20, 42, 33, 0.9));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.day-18 .day18-timeline-head {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.day-18 .day18-timeline-title {
+  margin: 0 0 4px;
+  font-family: var(--font-hand);
+  font-size: clamp(23px, 6vw, 28px);
+  line-height: 1.2;
+  color: #fce5a8;
+}
+
+.day-18 .day18-timeline-hint {
+  margin: 0;
+  font: 400 13px/1.4 var(--font-ui);
+  color: #cfbfa2;
+}
+
+.day-18 .day18-timeline-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Hilo dorado que conecta las cuatro fechas */
+.day-18 .day18-timeline-list::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 21px;
+  width: 2px;
+  background: linear-gradient(180deg, #f3d282 0%, #c8983e 72%, rgba(233, 196, 114, 0.35) 100%);
+  pointer-events: none;
+}
+
+.day-18.is-anniversary .day18-timeline-list::before {
+  background: linear-gradient(180deg, #f8e2a3 0%, #e6b859 55%, #fff0bd 100%);
+  box-shadow: 0 0 8px rgba(246, 214, 128, 0.55);
+}
+
+.day-18 .day18-milestone {
+  position: relative;
+  z-index: 1;
+}
+
+.day-18 .day18-milestone-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 3px;
+  border-radius: 14px;
+  border: 1px solid rgba(233, 196, 114, 0.26);
+  background: rgba(11, 22, 40, 0.56);
+  color: #fbf4e6;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+.day-18 .day18-milestone-btn:hover {
+  border-color: rgba(246, 215, 134, 0.65);
+  background: rgba(22, 40, 68, 0.72);
+}
+
+.day-18 .day18-milestone-btn[aria-expanded="true"] {
+  border-color: rgba(246, 215, 134, 0.72);
+  background: rgba(25, 45, 72, 0.8);
+}
+
+.day-18 .day18-heart-node {
+  position: relative;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #13243f;
+  border: 1.5px solid #e9c472;
+  box-shadow: 0 0 12px rgba(233, 196, 114, 0.34);
+  transition: all 0.55s ease;
+}
+
+.day-18 .day18-heart-svg {
+  width: 22px;
+  height: 22px;
+  fill: #c93b52;
+  stroke: #f6dc99;
+  stroke-width: 1.2;
+  transition: fill 0.55s ease, stroke 0.55s ease, filter 0.55s ease;
+}
+
+/* Estado apagado del cuarto corazón antes de medianoche */
+.day-18 .day18-milestone.is-unlit .day18-heart-node {
+  background: #101b2e;
+  border-color: rgba(183, 195, 214, 0.35);
+  box-shadow: none;
+}
+
+.day-18 .day18-milestone.is-unlit .day18-heart-svg {
+  fill: rgba(154, 166, 186, 0.24);
+  stroke: rgba(206, 214, 228, 0.45);
+}
+
+.day-18 .day18-milestone.is-unlit .day18-milestone-name {
+  color: #cfd8e5;
+}
+
+/* Estado iluminado con destellos dorados al llegar a medianoche */
+.day-18 .day18-milestone.is-lit .day18-heart-node--fourth {
+  background: radial-gradient(circle, #382a13 0%, #172a47 100%);
+  border-color: #ffe9a8;
+  box-shadow: 0 0 18px rgba(252, 222, 134, 0.85), 0 0 30px rgba(233, 196, 114, 0.42);
+  animation: day18HeartGlow 2.4s ease-in-out infinite;
+}
+
+.day-18 .day18-milestone.is-lit .day18-heart-node--fourth .day18-heart-svg {
+  fill: #e0465e;
+  stroke: #fff1be;
+  filter: drop-shadow(0 0 6px rgba(252, 225, 146, 0.8));
+}
+
+.day-18 .day18-heart-sparkles {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.day-18 .day18-milestone.is-lit .day18-heart-sparkles {
+  opacity: 1;
+}
+
+.day-18 .day18-heart-sparkles i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff2be;
+  box-shadow: 0 0 8px #f5cf72;
+  animation: day18SparklePulse 1.8s ease-in-out infinite;
+}
+
+.day-18 .day18-heart-sparkles i:nth-child(1) { top: 0; left: 50%; animation-delay: 0s; }
+.day-18 .day18-heart-sparkles i:nth-child(2) { top: 50%; right: 0; animation-delay: 0.45s; }
+.day-18 .day18-heart-sparkles i:nth-child(3) { bottom: 0; left: 50%; animation-delay: 0.9s; }
+.day-18 .day18-heart-sparkles i:nth-child(4) { top: 50%; left: 0; animation-delay: 1.35s; }
+
+@keyframes day18HeartGlow {
+  0%, 100% { box-shadow: 0 0 14px rgba(252, 222, 134, 0.72), 0 0 24px rgba(233, 196, 114, 0.32); }
+  50% { box-shadow: 0 0 22px rgba(255, 236, 168, 0.95), 0 0 36px rgba(233, 196, 114, 0.58); }
+}
+
+@keyframes day18SparklePulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.day-18 .day18-milestone-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.day-18 .day18-milestone-date {
+  font: 600 11.5px/1.25 var(--font-ui);
+  letter-spacing: 0.04em;
+  color: #e9c472;
+}
+
+.day-18 .day18-milestone-name {
+  font: 600 15px/1.3 var(--font-serif);
+  color: #fff6e4;
+}
+
+.day-18 .day18-milestone-status {
+  font: italic 12px/1.3 var(--font-serif);
+  color: #b7c4d8;
+}
+
+.day-18 .day18-milestone.is-lit .day18-milestone-status {
+  color: #f8de9c;
+}
+
+.day-18 .day18-milestone-body {
+  margin: 7px 0 0 46px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border-left: 2.5px solid #e9c472;
+  background: rgba(252, 245, 232, 0.95);
+  color: #2f231b;
+  animation: day18FadeIn 0.35s ease;
+}
+
+.day-18 .day18-milestone-body p {
+  margin: 0;
+  font: 400 14.5px/1.55 var(--font-serif);
+}
+
+/* ================= RESPONSIVE MÓVIL PEQUEÑO (320px–380px) ================= */
+@media (max-width: 380px) {
+  dialog.modal--day-18 {
+    padding: 20px 12px 22px;
+  }
+
+  .day-18 .day18-clock-wrap {
+    width: min(244px, 100%);
+  }
+
+  .day-18 .day18-unit {
+    min-width: 48px;
+  }
+
+  .day-18 .day18-letter {
+    padding: 17px 14px 19px;
+  }
+
+  .day-18 .day18-milestone-body {
+    margin-left: 24px;
+  }
+}
+
+/* ================= PREFERS-REDUCED-MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+  .day-18 .day18-lights span,
+  .day-18 .day18-star,
+  .day-18 .day18-clock-hour,
+  .day-18 .day18-clock-minute,
+  .day-18 .day18-svg-stars circle,
+  .day-18 .day18-num.is-ticking,
+  .day-18 .day18-intro,
+  .day-18 .day18-main,
+  .day-18 .day18-anniversary-card,
+  .day-18 .day18-milestone-body,
+  .day-18 .day18-milestone.is-lit .day18-heart-node--fourth,
+  .day-18 .day18-heart-sparkles i,
+  .day-18 .day18-confetti {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .day-18 .day18-phrase {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
