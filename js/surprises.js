@@ -145,6 +145,14 @@ export const SURPRISES = {
     html: 'days/day-17/content.html',
     css: 'days/day-17/style.css',
     script: 'days/day-17/script.js'
+  },
+  18: {
+    id: 'day-18',
+    title: 'A unas horitas de nuestros tres meses',
+    theme: 'modal--day-18',
+    html: 'days/day-18/content.html',
+    css: 'days/day-18/style.css',
+    script: 'days/day-18/script.js'
   }
 };
 

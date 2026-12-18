@@ -1,0 +1,445 @@
+<section class="day-18" aria-label="Sorpresa del día 18: A unas horitas de nuestros tres meses">
+  <!-- Luces navideñas cálidas -->
+  <div class="day18-lights" data-day18-lights aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Estrellas doradas decorativas (se intensifican al llegar a medianoche) -->
+  <div class="day18-stars-bg" aria-hidden="true">
+    <span class="day18-star day18-star--1"></span>
+    <span class="day18-star day18-star--2"></span>
+    <span class="day18-star day18-star--3"></span>
+    <span class="day18-star day18-star--4"></span>
+    <span class="day18-star day18-star--5"></span>
+    <span class="day18-star day18-star--6"></span>
+  </div>
+
+  <!-- Capa aislada de celebración breve (confeti y destellos) -->
+  <div class="day18-fx-overlay" data-day18-fx aria-hidden="true"></div>
+
+  <!-- Cabecera -->
+  <header class="day18-header">
+    <p class="day18-kicker">18 de diciembre de 2026</p>
+    <h2 class="day18-title">A unas horitas de nuestros tres meses</h2>
+  </header>
+
+  <!-- ================================================================
+       ESCENA 1: INTRODUCCIÓN ANIMADA (máx. 5s, acceso directo disponible)
+       ================================================================ -->
+  <div class="day18-intro" data-day18-intro>
+    <div class="day18-intro-stage">
+      <svg class="day18-intro-svg" viewBox="0 0 360 220" role="img" aria-label="Escena nocturna navideña con reloj antiguo dorado, luna, calendario de septiembre a diciembre, iniciales K y J y tres corazones">
+        <defs>
+          <linearGradient id="d18Sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0a1426" />
+            <stop offset="58%" stop-color="#142542" />
+            <stop offset="100%" stop-color="#1c2f4b" />
+          </linearGradient>
+          <radialGradient id="d18MoonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.72" />
+            <stop offset="55%" stop-color="#e9c472" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#e9c472" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="d18Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8e3a8" />
+            <stop offset="50%" stop-color="#ddb057" />
+            <stop offset="100%" stop-color="#a8792c" />
+          </linearGradient>
+          <linearGradient id="d18Dial" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff9ec" />
+            <stop offset="100%" stop-color="#ebd9b4" />
+          </linearGradient>
+          <linearGradient id="d18Paper" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fcf5e6" />
+            <stop offset="100%" stop-color="#efe0c2" />
+          </linearGradient>
+        </defs>
+
+        <!-- Fondo nocturno -->
+        <rect width="360" height="220" fill="url(#d18Sky)" />
+
+        <!-- Guirnalda superior de luces navideñas cálidas -->
+        <path d="M0 16 Q90 34 180 18 T360 18" fill="none" stroke="#365445" stroke-width="2" />
+        <g class="day18-svg-lights">
+          <circle cx="38" cy="24" r="3.4" fill="#f8df9b" />
+          <circle cx="88" cy="25" r="3.2" fill="#d94e63" />
+          <circle cx="142" cy="21" r="3.4" fill="#f8df9b" />
+          <circle cx="198" cy="20" r="3.2" fill="#8bc29d" />
+          <circle cx="256" cy="24" r="3.4" fill="#f8df9b" />
+          <circle cx="314" cy="23" r="3.2" fill="#d94e63" />
+        </g>
+
+        <!-- Estrellas nocturnas -->
+        <g class="day18-svg-stars" fill="#fae5ad">
+          <circle cx="32" cy="54" r="1.4" />
+          <circle cx="72" cy="42" r="1.1" />
+          <circle cx="122" cy="48" r="1.5" />
+          <circle cx="176" cy="40" r="1.2" />
+          <circle cx="236" cy="46" r="1.4" />
+          <circle cx="326" cy="64" r="1.3" />
+          <circle cx="206" cy="76" r="1.1" />
+          <circle cx="48" cy="108" r="1.1" />
+        </g>
+
+        <!-- Luna iluminada -->
+        <g transform="translate(292, 56)">
+          <circle cx="0" cy="0" r="34" fill="url(#d18MoonGlow)" />
+          <circle cx="0" cy="0" r="15" fill="#fdf2cc" />
+          <circle cx="6" cy="-4" r="13" fill="#132440" />
+        </g>
+
+        <!-- Reloj antiguo con detalles dorados (izquierda) -->
+        <g transform="translate(114, 122)">
+          <!-- Corona superior del reloj -->
+          <rect x="-7" y="-56" width="14" height="9" rx="3" fill="url(#d18Gold)" />
+          <circle cx="0" cy="-61" r="8" fill="none" stroke="url(#d18Gold)" stroke-width="2.6" />
+          <!-- Caja dorada -->
+          <circle cx="0" cy="0" r="47" fill="url(#d18Gold)" />
+          <circle cx="0" cy="0" r="41.5" fill="#15243e" />
+          <circle cx="0" cy="0" r="38" fill="url(#d18Dial)" />
+          <!-- Marcas de hora -->
+          <g stroke="#7a5824" stroke-linecap="round">
+            <line x1="0" y1="-34" x2="0" y2="-28" stroke-width="2.2" />
+            <line x1="34" y1="0" x2="28" y2="0" stroke-width="2.2" />
+            <line x1="0" y1="34" x2="0" y2="28" stroke-width="2.2" />
+            <line x1="-34" y1="0" x2="-28" y2="0" stroke-width="2.2" />
+            <line x1="17" y1="-29" x2="14.5" y2="-25" stroke-width="1.3" />
+            <line x1="29" y1="-17" x2="25" y2="-14.5" stroke-width="1.3" />
+            <line x1="29" y1="17" x2="25" y2="14.5" stroke-width="1.3" />
+            <line x1="17" y1="29" x2="14.5" y2="25" stroke-width="1.3" />
+            <line x1="-17" y1="29" x2="-14.5" y2="25" stroke-width="1.3" />
+            <line x1="-29" y1="17" x2="-25" y2="14.5" stroke-width="1.3" />
+            <line x1="-29" y1="-17" x2="-25" y2="-14.5" stroke-width="1.3" />
+            <line x1="-17" y1="-29" x2="-14.5" y2="-25" stroke-width="1.3" />
+          </g>
+          <!-- Manecillas animadas (envueltas en <g> propio sin transform SVG) -->
+          <g class="day18-clock-hour">
+            <line x1="0" y1="3" x2="0" y2="-18" stroke="#2d2014" stroke-width="2.6" stroke-linecap="round" />
+          </g>
+          <g class="day18-clock-minute">
+            <line x1="0" y1="4" x2="0" y2="-26" stroke="#8b2234" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+          <circle cx="0" cy="0" r="3.2" fill="#a8792c" />
+        </g>
+
+        <!-- Calendario antiguo que pasa de septiembre a diciembre (derecha) -->
+        <g transform="translate(248, 124)">
+          <rect x="-42" y="-36" width="84" height="74" rx="8" fill="#0d182b" opacity="0.4" transform="translate(3, 5)" />
+          <rect x="-42" y="-36" width="84" height="74" rx="8" fill="url(#d18Paper)" stroke="url(#d18Gold)" stroke-width="1.8" />
+          <!-- Encabezado vino del calendario -->
+          <path d="M-42 -28 Q-42 -36 -34 -36 H34 Q42 -36 42 -28 V-14 H-42 Z" fill="#821f31" />
+          <!-- Argollas doradas -->
+          <rect x="-24" y="-42" width="6" height="12" rx="3" fill="url(#d18Gold)" />
+          <rect x="18" y="-42" width="6" height="12" rx="3" fill="url(#d18Gold)" />
+          <!-- Meses animados de septiembre a diciembre -->
+          <text x="0" y="-21" text-anchor="middle" fill="#fff6e4" font-family="Georgia, serif" font-size="9.5" font-weight="700" letter-spacing="1.2" data-day18-cal-month>SEP</text>
+          <text x="0" y="16" text-anchor="middle" fill="#2b1e16" font-family="Georgia, serif" font-size="27" font-weight="700">19</text>
+          <text x="0" y="30" text-anchor="middle" fill="#7d5d2d" font-family="Georgia, serif" font-size="8.5" letter-spacing="1">2026</text>
+        </g>
+
+        <!-- Tres pequeños corazones e iniciales K y J en la base -->
+        <g transform="translate(180, 194)">
+          <g class="day18-intro-hearts" fill="#e9c472">
+            <path d="M-58 -4 c-2 -3 -6 -3 -6 1 c0 3.5 6 7 6 7 s6 -3.5 6 -7 c0 -4 -4 -4 -6 -1 z" fill="#cf455c" />
+            <path d="M0 -5 c-2.2 -3.3 -6.6 -3.3 -6.6 1.1 c0 3.8 6.6 7.7 6.6 7.7 s6.6 -3.9 6.6 -7.7 c0 -4.4 -4.4 -4.4 -6.6 -1.1 z" fill="#f2cf7e" />
+            <path d="M58 -4 c-2 -3 -6 -3 -6 1 c0 3.5 6 7 6 7 s6 -3.5 6 -7 c0 -4 -4 -4 -6 -1 z" fill="#cf455c" />
+          </g>
+          <text x="-29" y="3" text-anchor="middle" fill="#f7e5bc" font-family="Georgia, serif" font-size="11.5" font-style="italic">K</text>
+          <text x="29" y="3" text-anchor="middle" fill="#f7e5bc" font-family="Georgia, serif" font-size="11.5" font-style="italic">J</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="day18-intro-phrases" aria-live="polite">
+      <p class="day18-phrase" data-day18-phrase="0">Hace tres meses comenzó una etapa muy bonita...</p>
+      <p class="day18-phrase" data-day18-phrase="1">Y ya faltan solamente unas horitas...</p>
+      <p class="day18-phrase" data-day18-phrase="2">Para celebrar nuestros primeros tres meses.</p>
+    </div>
+
+    <div class="day18-intro-actions">
+      <button type="button" class="day18-btn day18-btn--primary" data-day18-enter>
+        Ver el contador y mi carta
+      </button>
+      <button type="button" class="day18-btn-link" data-day18-skip>
+        Ir directo al contenido
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       CONTENIDO PRINCIPAL: CONTADOR / ANIVERSARIO + CARTA + LÍNEA DEL TIEMPO
+       ================================================================ -->
+  <div class="day18-main" data-day18-main hidden>
+    <!-- 1. CONTADOR PRINCIPAL (Elemento visual protagónico antes de medianoche) -->
+    <section class="day18-countdown-card" data-day18-countdown-panel aria-label="Cuenta regresiva para nuestros primeros tres meses">
+      <div class="day18-card-ornament day18-card-ornament--top" aria-hidden="true"></div>
+
+      <div class="day18-countdown-head">
+        <p class="day18-countdown-eyebrow">Nuestros primeros tres meses</p>
+        <p class="day18-monogram">K &amp; J</p>
+        <p class="day18-since">Desde el 19 de septiembre de 2026</p>
+      </div>
+
+      <!-- Reloj antiguo + anillo de progreso dorado + dígitos modernos -->
+      <div class="day18-clock-wrap">
+        <svg class="day18-ring-svg" viewBox="0 0 280 280" aria-hidden="true">
+          <defs>
+            <linearGradient id="d18RingGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fce9b0" />
+              <stop offset="50%" stop-color="#e5b858" />
+              <stop offset="100%" stop-color="#c48e32" />
+            </linearGradient>
+            <radialGradient id="d18ClockBg" cx="50%" cy="45%" r="54%">
+              <stop offset="0%" stop-color="#1d3357" />
+              <stop offset="100%" stop-color="#0e1a30" />
+            </radialGradient>
+          </defs>
+
+          <!-- Fondo del reloj antiguo -->
+          <circle cx="140" cy="140" r="126" fill="url(#d18ClockBg)" stroke="rgba(233, 196, 114, 0.3)" stroke-width="1.5" />
+          <circle cx="140" cy="140" r="108" fill="none" stroke="rgba(233, 196, 114, 0.22)" stroke-width="1" stroke-dasharray="2 6" />
+
+          <!-- Marcas cardinales de reloj antiguo -->
+          <g stroke="rgba(246, 217, 146, 0.65)" stroke-linecap="round">
+            <line x1="140" y1="20" x2="140" y2="28" stroke-width="2.2" />
+            <line x1="260" y1="140" x2="252" y2="140" stroke-width="2.2" />
+            <line x1="140" y1="260" x2="140" y2="252" stroke-width="2.2" />
+            <line x1="20" y1="140" x2="28" y2="140" stroke-width="2.2" />
+            <line x1="200" y1="36" x2="196" y2="42" stroke-width="1.3" />
+            <line x1="244" y1="80" x2="238" y2="84" stroke-width="1.3" />
+            <line x1="244" y1="200" x2="238" y2="196" stroke-width="1.3" />
+            <line x1="200" y1="244" x2="196" y2="238" stroke-width="1.3" />
+            <line x1="80" y1="244" x2="84" y2="238" stroke-width="1.3" />
+            <line x1="36" y1="200" x2="42" y2="196" stroke-width="1.3" />
+            <line x1="36" y1="80" x2="42" y2="84" stroke-width="1.3" />
+            <line x1="80" y1="36" x2="84" y2="42" stroke-width="1.3" />
+          </g>
+
+          <!-- Pista base del anillo de progreso -->
+          <circle cx="140" cy="140" r="118" fill="none" stroke="rgba(233, 196, 114, 0.18)" stroke-width="6" />
+
+          <!-- Anillo dorado de progreso (se completa al acercarse la medianoche) -->
+          <circle
+            class="day18-ring-progress"
+            data-day18-ring
+            cx="140"
+            cy="140"
+            r="118"
+            fill="none"
+            stroke="url(#d18RingGold)"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            transform="rotate(-90 140 140)"
+          />
+        </svg>
+
+        <!-- Lectura numérica centrada -->
+        <div class="day18-digits" role="timer" aria-live="off">
+          <div class="day18-unit">
+            <span class="day18-num" data-day18-hours>00</span>
+            <span class="day18-label">Horas</span>
+          </div>
+          <span class="day18-sep" aria-hidden="true">:</span>
+          <div class="day18-unit">
+            <span class="day18-num" data-day18-minutes>00</span>
+            <span class="day18-label">Minutos</span>
+          </div>
+          <span class="day18-sep" aria-hidden="true">:</span>
+          <div class="day18-unit">
+            <span class="day18-num" data-day18-seconds>00</span>
+            <span class="day18-label">Segundos</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="day18-tz-note">Hora de Ecuador · 19 de diciembre, 00:00</p>
+
+      <div class="day18-countdown-foot">
+        <p class="day18-countdown-lead">Ya falta poquito, mi amor.</p>
+        <p class="day18-countdown-sub">No quería esperar hasta mañana para decirte lo feliz que me hace estar contigo.</p>
+      </div>
+    </section>
+
+    <!-- 1B. TARJETA DE ANIVERSARIO (se muestra automáticamente a medianoche o después) -->
+    <section class="day18-anniversary-card" data-day18-anniversary-panel hidden aria-label="Celebración de nuestros primeros tres meses">
+      <div class="day18-anniversary-crest" aria-hidden="true">
+        <svg class="day18-crest-svg" viewBox="0 0 180 76">
+          <defs>
+            <linearGradient id="d18CrestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0bc" />
+              <stop offset="55%" stop-color="#e5b858" />
+              <stop offset="100%" stop-color="#b8842d" />
+            </linearGradient>
+          </defs>
+          <!-- Estrellas doradas -->
+          <path d="M26 26 l2.5 5 5.5 0.8 -4 3.8 1 5.4 -5 -2.6 -5 2.6 1 -5.4 -4 -3.8 5.5 -0.8 z" fill="#f7de97" />
+          <path d="M154 26 l2.5 5 5.5 0.8 -4 3.8 1 5.4 -5 -2.6 -5 2.6 1 -5.4 -4 -3.8 5.5 -0.8 z" fill="#f7de97" />
+          <circle cx="48" cy="14" r="2" fill="#f7de97" />
+          <circle cx="132" cy="14" r="2" fill="#f7de97" />
+          <!-- Medallón K y J -->
+          <circle cx="90" cy="38" r="29" fill="#172c4b" stroke="url(#d18CrestGold)" stroke-width="2.4" />
+          <circle cx="90" cy="38" r="24" fill="none" stroke="rgba(247, 222, 151, 0.45)" stroke-width="1" stroke-dasharray="2 3" />
+          <text x="90" y="43" text-anchor="middle" fill="#fff3d1" font-family="Georgia, serif" font-size="16" font-style="italic" font-weight="700">K y J</text>
+        </svg>
+      </div>
+
+      <h3 class="day18-anniversary-title">¡Felices tres meses, mi amor!</h3>
+
+      <div class="day18-anniversary-body">
+        <p>Qué feliz me siento de ser tu novio, amor.</p>
+        <p>Gracias por estos tres mesecitos, por nuestras conversaciones, por los momentos que hemos compartido y por permitirme formar parte de tu vida.</p>
+        <p>Espero que sean los primeros de muchísimos más.</p>
+        <p>Todavía tenemos mucha historia por escribir, mi reina.</p>
+        <p class="day18-anniversary-sign">Te amo, mi Karina. &lt;3</p>
+      </div>
+
+      <div class="day18-anniversary-dates">
+        <p class="day18-date-range">19.09.2026 — 19.12.2026</p>
+        <p class="day18-date-tagline">Nuestra historia apenas comienza.</p>
+      </div>
+
+      <!-- Botón opcional para volver a ver la celebración -->
+      <div class="day18-replay-wrap">
+        <button type="button" class="day18-btn-subtle" data-day18-replay>
+          Volver a ver la celebración
+        </button>
+      </div>
+
+      <!-- Conexión con el Día 19 -->
+      <div class="day18-day19-box" data-day18-day19-box>
+        <button type="button" class="day18-btn day18-btn--primary" data-day18-open-day19 hidden>
+          Descubrir mi sorpresa de aniversario
+        </button>
+        <p class="day18-day19-pending" data-day18-day19-pending>
+          Tu regalito de aniversario estará en la siguiente casillita, amor.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. CARTA PRINCIPAL (sobre papel crema con detalles navideños) -->
+    <article class="day18-letter" aria-label="Carta del día 18">
+      <div class="day18-letter-deco" aria-hidden="true">
+        <svg viewBox="0 0 220 26" class="day18-letter-divider">
+          <line x1="12" y1="13" x2="84" y2="13" stroke="#c9a156" stroke-width="1" />
+          <path d="M98 13 Q104 6 110 13 Q116 6 122 13" fill="none" stroke="#2f5e44" stroke-width="1.6" />
+          <circle cx="110" cy="13" r="3" fill="#9a2538" />
+          <circle cx="104" cy="15" r="1.8" fill="#c9a156" />
+          <circle cx="116" cy="15" r="1.8" fill="#c9a156" />
+          <line x1="136" y1="13" x2="208" y2="13" stroke="#c9a156" stroke-width="1" />
+        </svg>
+      </div>
+
+      <div class="day18-letter-content">
+        <p class="day18-letter-salutation">Buenos días, mi amor. &lt;3</p>
+
+        <p>Quién diría que ya estamos a unas horitas de cumplir nuestros primeros tres meses siendo novios.</p>
+
+        <p>Qué rápido ha pasado el tiempo, mi reina. En ocasiones todavía me cuesta creer que aquella niña que conocí hace tantos años sea ahora mi novia, jjjjj.</p>
+
+        <p>Me hace mucha ilusión llegar a esta pequeña fecha contigo. Han sido tres meses en los que he disfrutado mucho de conocerte un poquito más, de nuestras conversaciones, de nuestras ocurrencias y de todos esos ratitos que hemos podido compartir.</p>
+
+        <p>Y aunque no siempre pueda estar a tu ladito, quiero que sepas que estoy aquí para ti, amor. Para escucharte, acompañarte, celebrar tus logros y apoyarte cuando lo necesites.</p>
+
+        <p>También sé que todavía tengo muchas cositas que aprender como novio, amor. Quiero seguir conociéndote, aprender a comprenderte mejor y saber cómo acompañarte en cada etapa de tu vida.</p>
+
+        <p>No quiero dejar de tener detalles contigo ni perder esa ilusión que siento cada vez que hablamos.</p>
+
+        <p>Me da curiosidad pensar en todas las anécdotas que tendremos dentro de unos meses o unos añitos. Las cosas que todavía no conocemos el uno del otro, los lugares que nos faltan conocer y todas esas ocurrencias de las que algún día nos reiremos.</p>
+
+        <p>Qué bonito saber que todavía tenemos mucha historia por escribir, mi reina.</p>
+
+        <p>Y bueno, hoy quise prepararte un pequeño contador para esperar juntitos nuestros primeros tres meses, aunque sea de lejitos.</p>
+
+        <p>Si hace algunos años alguien me hubiera dicho que estaría preparando un calendario de Adviento para aquella niña de la escuela, seguramente no le habría creído.</p>
+
+        <p>Y mírame ahora, contando hasta los segunditos para cumplir tres meses siendo tu novio, jjjjj.</p>
+
+        <p>Qué suertudo soy, amor.</p>
+
+        <p class="day18-letter-sign">Te amo, mi Karina. &lt;3</p>
+      </div>
+    </article>
+
+    <!-- 3. NUESTRA PEQUEÑA LÍNEA DEL TIEMPO -->
+    <section class="day18-timeline" aria-label="Nuestra pequeña línea del tiempo">
+      <header class="day18-timeline-head">
+        <h3 class="day18-timeline-title">Nuestra pequeña línea del tiempo</h3>
+        <p class="day18-timeline-hint">Toca cada corazón para leer su dedicatoria</p>
+      </header>
+
+      <ol class="day18-timeline-list">
+        <li class="day18-milestone is-lit" data-day18-milestone="1">
+          <button type="button" class="day18-milestone-btn" data-day18-heart="1" aria-expanded="true" aria-controls="day18-ms-body-1">
+            <span class="day18-heart-node" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="day18-heart-svg">
+                <path d="M18 29.5 C18 29.5 6.5 22.2 6.5 13.8 C6.5 9.8 9.6 7 13.3 7 C15.6 7 17.2 8.2 18 9.7 C18.8 8.2 20.4 7 22.7 7 C26.4 7 29.5 9.8 29.5 13.8 C29.5 22.2 18 29.5 18 29.5 Z" />
+              </svg>
+            </span>
+            <span class="day18-milestone-meta">
+              <span class="day18-milestone-date">19 de septiembre de 2026</span>
+              <span class="day18-milestone-name">El comienzo</span>
+            </span>
+          </button>
+          <div class="day18-milestone-body" id="day18-ms-body-1">
+            <p>Qué bonito fue comenzar esta historia contigo, mi amor.</p>
+          </div>
+        </li>
+
+        <li class="day18-milestone is-lit" data-day18-milestone="2">
+          <button type="button" class="day18-milestone-btn" data-day18-heart="2" aria-expanded="false" aria-controls="day18-ms-body-2">
+            <span class="day18-heart-node" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="day18-heart-svg">
+                <path d="M18 29.5 C18 29.5 6.5 22.2 6.5 13.8 C6.5 9.8 9.6 7 13.3 7 C15.6 7 17.2 8.2 18 9.7 C18.8 8.2 20.4 7 22.7 7 C26.4 7 29.5 9.8 29.5 13.8 C29.5 22.2 18 29.5 18 29.5 Z" />
+              </svg>
+            </span>
+            <span class="day18-milestone-meta">
+              <span class="day18-milestone-date">19 de octubre de 2026</span>
+              <span class="day18-milestone-name">Nuestro primer mes</span>
+            </span>
+          </button>
+          <div class="day18-milestone-body" id="day18-ms-body-2" hidden>
+            <p>Qué lindo fue celebrar nuestro primer mes siendo novios.</p>
+          </div>
+        </li>
+
+        <li class="day18-milestone is-lit" data-day18-milestone="3">
+          <button type="button" class="day18-milestone-btn" data-day18-heart="3" aria-expanded="false" aria-controls="day18-ms-body-3">
+            <span class="day18-heart-node" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="day18-heart-svg">
+                <path d="M18 29.5 C18 29.5 6.5 22.2 6.5 13.8 C6.5 9.8 9.6 7 13.3 7 C15.6 7 17.2 8.2 18 9.7 C18.8 8.2 20.4 7 22.7 7 C26.4 7 29.5 9.8 29.5 13.8 C29.5 22.2 18 29.5 18 29.5 Z" />
+              </svg>
+            </span>
+            <span class="day18-milestone-meta">
+              <span class="day18-milestone-date">19 de noviembre de 2026</span>
+              <span class="day18-milestone-name">Nuestro segundo mes</span>
+            </span>
+          </button>
+          <div class="day18-milestone-body" id="day18-ms-body-3" hidden>
+            <p>Dos mesecitos compartiendo una etapa muy bonita de nuestras vidas.</p>
+          </div>
+        </li>
+
+        <li class="day18-milestone is-unlit" data-day18-milestone="4">
+          <button type="button" class="day18-milestone-btn" data-day18-heart="4" aria-expanded="false" aria-controls="day18-ms-body-4">
+            <span class="day18-heart-node day18-heart-node--fourth" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="day18-heart-svg">
+                <path d="M18 29.5 C18 29.5 6.5 22.2 6.5 13.8 C6.5 9.8 9.6 7 13.3 7 C15.6 7 17.2 8.2 18 9.7 C18.8 8.2 20.4 7 22.7 7 C26.4 7 29.5 9.8 29.5 13.8 C29.5 22.2 18 29.5 18 29.5 Z" />
+              </svg>
+              <span class="day18-heart-sparkles">
+                <i></i><i></i><i></i><i></i>
+              </span>
+            </span>
+            <span class="day18-milestone-meta">
+              <span class="day18-milestone-date">19 de diciembre de 2026</span>
+              <span class="day18-milestone-name">Nuestros primeros tres meses</span>
+              <span class="day18-milestone-status" data-day18-fourth-status>Se iluminará a la medianoche</span>
+            </span>
+          </button>
+          <div class="day18-milestone-body" id="day18-ms-body-4" hidden>
+            <p>Y pensar que todavía tenemos muchísimas cositas por vivir juntos, mi reina.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</section>
