@@ -1,0 +1,781 @@
+/* ==========================================================================
+   DAY-19/STYLE.CSS — "Tres meses siendo tu novio"
+   Aislado a .day-19 y dialog.modal--day-19 · keyframes prefijo day19
+   Paleta: verde naturaleza, verde bosque, crema, dorado cálido y rosa suave
+   ========================================================================== */
+
+dialog.modal--day-19 {
+  max-width: 580px;
+  padding: 24px 16px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(233, 196, 114, 0.56);
+  background:
+    radial-gradient(circle at top center, rgba(233, 196, 114, 0.14), transparent 50%),
+    radial-gradient(circle at bottom left, rgba(53, 108, 76, 0.3), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(217, 123, 141, 0.16), transparent 52%),
+    linear-gradient(170deg, #10241b 0%, #193629 52%, #13251d 100%);
+  color: #fbf5e8;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62);
+}
+
+dialog.modal--day-19 #close {
+  margin-top: 22px;
+  background: linear-gradient(145deg, #982438, #6e1626);
+  border: 1px solid rgba(233, 196, 114, 0.65);
+  color: #fffaf0;
+}
+
+.day-19 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-19 *,
+.day-19 *::before,
+.day-19 *::after {
+  box-sizing: border-box;
+}
+
+.day-19 button:focus-visible {
+  outline: 2.5px solid #f7dc92;
+  outline-offset: 2px;
+}
+
+/* ================= LUCES CÁLIDAS ================= */
+.day-19 .day19-lights {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 12px;
+}
+
+.day-19 .day19-lights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f6dc96;
+  box-shadow: 0 0 9px rgba(246, 220, 150, 0.8);
+  animation: day19LightGlow 3.2s ease-in-out infinite;
+}
+
+.day-19 .day19-lights span:nth-child(2n) {
+  background: #e9a3b0;
+  box-shadow: 0 0 8px rgba(233, 163, 176, 0.72);
+  animation-delay: 0.85s;
+}
+
+.day-19 .day19-lights span:nth-child(3n) {
+  background: #84be95;
+  box-shadow: 0 0 8px rgba(132, 190, 149, 0.72);
+  animation-delay: 1.6s;
+}
+
+@keyframes day19LightGlow {
+  0%, 100% { opacity: 0.56; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+/* ================= CABECERA ================= */
+.day-19 .day19-header {
+  margin-bottom: 16px;
+}
+
+.day-19 .day19-kicker {
+  margin: 0 0 5px;
+  font: 600 11px/1.4 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+.day-19 .day19-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(26px, 6.8vw, 34px);
+  line-height: 1.18;
+  font-weight: 700;
+  color: #fff7e6;
+}
+
+/* ================= ESCENA 1: INTRODUCCIÓN ================= */
+.day-19 .day19-intro {
+  animation: day19FadeIn 0.55s ease;
+}
+
+.day-19 .day19-garden-stage {
+  margin: 0 auto 15px;
+  max-width: 396px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(233, 196, 114, 0.54);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+}
+
+.day-19 .day19-garden-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-19 .day19-hearts-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day19HeartBeat 2.8s ease-in-out infinite;
+}
+
+@keyframes day19HeartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.day-19 .day19-butterfly {
+  animation: day19Flutter 3.2s ease-in-out infinite;
+}
+
+.day-19 .day19-butterfly--2 {
+  animation-delay: 1.1s;
+}
+
+@keyframes day19Flutter {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(7px, -7px) rotate(6deg); }
+}
+
+.day-19 .day19-leaf {
+  animation: day19LeafDrift 4s ease-in-out infinite;
+}
+
+.day-19 .day19-leaf--2 {
+  animation-delay: 1.4s;
+}
+
+@keyframes day19LeafDrift {
+  0% { opacity: 0; transform: translate(0, -4px) rotate(0deg); }
+  25% { opacity: 0.9; }
+  80% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(-12px, 28px) rotate(42deg); }
+}
+
+.day-19 .day19-intro-phrases {
+  min-height: 112px;
+  max-width: 380px;
+  margin: 0 auto 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+}
+
+.day-19 .day19-phrase {
+  margin: 0;
+  font: italic 14.5px/1.4 var(--font-serif);
+  color: #efe3c9;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.day-19 .day19-phrase.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.day-19 .day19-phrase--final {
+  margin-top: 4px;
+  font-family: var(--font-hand);
+  font-style: normal;
+  font-size: clamp(23px, 6vw, 28px);
+  color: #fce29d;
+}
+
+.day-19 .day19-intro-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botones compartidos */
+.day-19 .day19-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font: 600 14.5px/1.25 var(--font-ui);
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.day-19 .day19-btn--primary {
+  border: 1.5px solid rgba(250, 224, 152, 0.85);
+  background: linear-gradient(145deg, #d8aa4e, #aa7a28);
+  color: #181108;
+  box-shadow: 0 8px 22px rgba(216, 170, 78, 0.28);
+}
+
+.day-19 .day19-btn--primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.day-19 .day19-btn-link {
+  background: none;
+  border: 0;
+  padding: 6px 10px;
+  font: 500 13px/1.2 var(--font-ui);
+  color: #d6c8ad;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.day-19 .day19-btn-link:hover {
+  color: #f8df9f;
+}
+
+.day-19 .day19-btn-subtle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(166, 120, 39, 0.55);
+  background: rgba(233, 196, 114, 0.16);
+  color: #5c3d12;
+  font: 600 13px/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.day-19 .day19-btn-subtle:hover {
+  background: rgba(233, 196, 114, 0.28);
+}
+
+/* ================= CONTENIDO PRINCIPAL ================= */
+.day-19 .day19-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: day19FadeIn 0.6s ease;
+}
+
+@keyframes day19FadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-19 .day19-section-head {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.day-19 .day19-section-title {
+  margin: 0 0 4px;
+  font-family: var(--font-hand);
+  font-size: clamp(24px, 6.2vw, 30px);
+  line-height: 1.2;
+  color: #fce5a8;
+}
+
+.day-19 .day19-section-sub {
+  margin: 0;
+  font: 400 13.5px/1.42 var(--font-ui);
+  color: #d4c9b2;
+}
+
+/* ================= 1. CARTA PRINCIPAL ================= */
+.day-19 .day19-letter {
+  text-align: left;
+  padding: 20px 18px 22px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(212, 171, 92, 0.65);
+  background:
+    radial-gradient(circle at top right, rgba(233, 196, 114, 0.16), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(50, 102, 72, 0.1), transparent 45%),
+    linear-gradient(180deg, #fdf8ec 0%, #f5ead4 100%);
+  color: #2f241c;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+}
+
+.day-19 .day19-letter-deco {
+  max-width: 240px;
+  margin: 0 auto 14px;
+}
+
+.day-19 .day19-divider-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-19 .day19-letter-content p {
+  margin: 0 0 13px;
+  font: 400 15.5px/1.68 var(--font-serif);
+  color: #2f241c;
+}
+
+.day-19 .day19-letter-content p:last-child {
+  margin-bottom: 0;
+}
+
+.day-19 .day19-letter-salutation {
+  font-family: var(--font-hand) !important;
+  font-size: 25px !important;
+  line-height: 1.25 !important;
+  color: #24573d !important;
+}
+
+.day-19 .day19-letter-sign {
+  margin-top: 16px !important;
+  font-family: var(--font-hand) !important;
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  color: #821f31 !important;
+  text-align: right;
+}
+
+/* ================= 2. TRES REGALOS INTERACTIVOS ================= */
+.day-19 .day19-gifts {
+  padding: 20px 14px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(233, 196, 114, 0.44);
+  background: linear-gradient(170deg, rgba(18, 43, 32, 0.92), rgba(22, 48, 37, 0.88));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.day-19 .day19-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.day-19 .day19-gift-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 7px 12px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(233, 196, 114, 0.36);
+  background: rgba(12, 28, 21, 0.68);
+  color: #fbf4e6;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.day-19 .day19-gift-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(247, 218, 138, 0.82);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+}
+
+.day-19 .day19-gift-box.is-opened {
+  border-color: rgba(247, 218, 138, 0.72);
+  background: rgba(24, 52, 39, 0.85);
+}
+
+.day-19 .day19-gift-box.is-active {
+  border-color: #fce29a;
+  box-shadow: 0 0 16px rgba(248, 220, 142, 0.34);
+}
+
+.day-19 .day19-gift-svg {
+  width: 74px;
+  height: auto;
+  display: block;
+}
+
+.day-19 .day19-gift-lid {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.day-19 .day19-gift-box.is-active .day19-gift-lid,
+.day-19 .day19-gift-box.is-opened .day19-gift-lid {
+  transform: translateY(-7px) rotate(-8deg);
+}
+
+.day-19 .day19-gift-tag {
+  font: 600 10px/1.2 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+.day-19 .day19-gift-name {
+  font: 600 12.5px/1.28 var(--font-serif);
+  color: #fff6e4;
+}
+
+/* Panel lector del regalo */
+.day-19 .day19-gift-reader {
+  margin-top: 16px;
+}
+
+.day-19 .day19-gift-card {
+  text-align: left;
+  padding: 16px 15px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fdf7eb 0%, #f5ead4 100%);
+  color: #2f241c;
+  border: 1.5px solid rgba(212, 171, 92, 0.72);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  animation: day19GiftUnfold 0.42s ease;
+}
+
+@keyframes day19GiftUnfold {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.day-19 .day19-gift-illus {
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 158, 79, 0.48);
+}
+
+.day-19 .day19-gift-illus svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-19 .day19-gift-card-kicker {
+  margin: 0 0 2px;
+  font: 600 10.5px/1.3 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #946822;
+}
+
+.day-19 .day19-gift-card-title {
+  margin: 0 0 11px;
+  font-family: var(--font-hand);
+  font-size: clamp(23px, 6vw, 28px);
+  line-height: 1.2;
+  color: #7c1f30;
+}
+
+.day-19 .day19-gift-card--forest .day19-gift-card-title {
+  color: #1f533a;
+}
+
+.day-19 .day19-gift-card--gold .day19-gift-card-title {
+  color: #8b5f19;
+}
+
+.day-19 .day19-gift-card-body p {
+  margin: 0 0 11px;
+  font: 400 15px/1.62 var(--font-serif);
+  color: #2f241c;
+}
+
+.day-19 .day19-gift-card-body p:last-child {
+  margin-bottom: 14px;
+}
+
+.day-19 .day19-gift-sign {
+  font-family: var(--font-hand) !important;
+  font-size: 22px !important;
+  color: #821f31 !important;
+}
+
+/* ================= 3. CONTADOR ASCENDENTE ================= */
+.day-19 .day19-counter {
+  padding: 20px 14px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(233, 196, 114, 0.56);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(233, 196, 114, 0.14), transparent 60%),
+    linear-gradient(168deg, #163327 0%, #10241c 100%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+}
+
+.day-19 .day19-counter-eyebrow {
+  margin: 0 0 4px;
+  font: 600 11.5px/1.35 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+.day-19 .day19-counter-place {
+  margin: 2px 0 0;
+  font: 400 13px/1.4 var(--font-serif);
+  color: #cfe0d2;
+}
+
+.day-19 .day19-counter-status {
+  display: inline-block;
+  margin: 0 auto 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 196, 114, 0.45);
+  background: rgba(233, 196, 114, 0.12);
+  font: 500 12.5px/1.35 var(--font-ui);
+  color: #f8e2a5;
+}
+
+.day-19 .day19-counter-status.is-complete {
+  border-color: rgba(252, 224, 146, 0.85);
+  background: rgba(233, 196, 114, 0.24);
+  color: #fff3cf;
+  box-shadow: 0 0 14px rgba(233, 196, 114, 0.26);
+}
+
+.day-19 .day19-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 auto 14px;
+}
+
+.day-19 .day19-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(233, 196, 114, 0.34);
+  background: rgba(10, 23, 17, 0.65);
+}
+
+.day-19 .day19-stat--highlight {
+  border-color: rgba(246, 212, 128, 0.72);
+  background: linear-gradient(155deg, rgba(233, 196, 114, 0.2), rgba(15, 34, 26, 0.78));
+}
+
+.day-19 .day19-stat--wide {
+  grid-column: 1 / -1;
+}
+
+.day-19 .day19-stat-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(24px, 6.8vw, 31px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff7e6;
+}
+
+.day-19 .day19-stat-label {
+  margin-top: 4px;
+  font: 600 10.5px/1.2 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e4c173;
+}
+
+.day-19 .day19-counter-foot {
+  margin: 0;
+  font: italic 15px/1.45 var(--font-serif);
+  color: #efe2c6;
+}
+
+/* ================= 4. DETALLE ESPECIAL Y TARJETA PNG ================= */
+.day-19 .day19-special {
+  padding: 22px 15px 20px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(246, 212, 128, 0.62);
+  background:
+    radial-gradient(circle at top center, rgba(246, 212, 128, 0.18), transparent 52%),
+    linear-gradient(170deg, #19382a 0%, #142720 62%, #201a1b 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.day-19 .day19-three-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.day-19 .day19-month-heart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.day-19 .day19-month-heart span {
+  font: 600 11px/1.2 var(--font-ui);
+  letter-spacing: 0.05em;
+  color: #e9c472;
+}
+
+.day-19 .day19-gold-heart-svg {
+  width: 44px;
+  height: 44px;
+  transition: transform 0.6s ease, filter 0.6s ease, fill 0.6s ease;
+}
+
+.day-19 .day19-month-heart.is-lit .day19-gold-heart-svg {
+  fill: #e8bc5c;
+  stroke: #fff3cb;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 10px rgba(245, 207, 114, 0.72));
+  animation: day19GoldenHeartGlow 2.8s ease-in-out infinite;
+}
+
+.day-19 .day19-month-heart.is-lit:nth-child(2) .day19-gold-heart-svg {
+  animation-delay: 0.5s;
+}
+
+.day-19 .day19-month-heart.is-lit:nth-child(3) .day19-gold-heart-svg {
+  animation-delay: 1s;
+}
+
+.day-19 .day19-month-heart.is-pending .day19-gold-heart-svg {
+  fill: rgba(233, 196, 114, 0.18);
+  stroke: rgba(233, 196, 114, 0.5);
+  stroke-width: 1.4;
+}
+
+.day-19 .day19-month-heart.is-pending span {
+  color: #bcc9bf;
+}
+
+@keyframes day19GoldenHeartGlow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(245, 207, 114, 0.65)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 15px rgba(255, 234, 166, 0.92)); }
+}
+
+.day-19 .day19-special-monogram {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff6e3;
+}
+
+.day-19 .day19-special-dates {
+  margin: 0 0 8px;
+  font: 600 13px/1.3 var(--font-ui);
+  letter-spacing: 0.14em;
+  color: #f3d282;
+}
+
+.day-19 .day19-special-quote {
+  margin: 0 auto 16px;
+  max-width: 380px;
+  font: italic 15.5px/1.48 var(--font-serif);
+  color: #efe2c8;
+}
+
+/* Vista previa de tarjeta PNG */
+.day-19 .day19-cert-preview {
+  max-width: 350px;
+  margin: 0 auto 16px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  border: 1.5px solid #d5a64d;
+  background:
+    radial-gradient(circle at top center, rgba(233, 196, 114, 0.2), transparent 55%),
+    linear-gradient(180deg, #fcf6e9 0%, #f3e6cc 100%);
+  color: #2f231b;
+  box-shadow:
+    inset 0 0 0 5px rgba(252, 246, 233, 0.9),
+    inset 0 0 0 6px rgba(201, 156, 72, 0.45),
+    0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.day-19 .day19-cert-mono {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 700;
+  color: #7d1f30;
+}
+
+.day-19 .day19-cert-heading {
+  margin: 0 0 6px;
+  font-family: var(--font-hand);
+  font-size: 25px;
+  line-height: 1.18;
+  color: #214e37;
+}
+
+.day-19 .day19-cert-meta {
+  margin: 0 0 3px;
+  font: 400 13.5px/1.4 var(--font-serif);
+  color: #46372b;
+}
+
+.day-19 .day19-cert-sign {
+  margin: 10px 0 0;
+  font: italic 600 16px/1.3 var(--font-serif);
+  color: #7d1f30;
+}
+
+.day-19 .day19-download-feedback {
+  margin: 10px 0 0;
+  min-height: 18px;
+  font: 500 12.5px/1.35 var(--font-ui);
+  color: #f6df9d;
+}
+
+/* ================= RESPONSIVE MÓVIL PEQUEÑO ================= */
+@media (max-width: 400px) {
+  dialog.modal--day-19 {
+    padding: 20px 12px 22px;
+  }
+
+  .day-19 .day19-gift-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .day-19 .day19-gift-box {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+
+  .day-19 .day19-gift-svg {
+    width: 58px;
+    flex: 0 0 58px;
+  }
+
+  .day-19 .day19-gift-tag {
+    display: none;
+  }
+
+  .day-19 .day19-letter {
+    padding: 17px 14px 19px;
+  }
+
+  .day-19 .day19-three-hearts {
+    gap: 12px;
+  }
+}
+
+/* ================= PREFERS-REDUCED-MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+  .day-19 .day19-lights span,
+  .day-19 .day19-hearts-pulse,
+  .day-19 .day19-butterfly,
+  .day-19 .day19-leaf,
+  .day-19 .day19-intro,
+  .day-19 .day19-main,
+  .day-19 .day19-gift-card,
+  .day-19 .day19-month-heart.is-lit .day19-gold-heart-svg {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .day-19 .day19-phrase {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
