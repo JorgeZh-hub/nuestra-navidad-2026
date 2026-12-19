@@ -153,6 +153,14 @@ export const SURPRISES = {
     html: 'days/day-18/content.html',
     css: 'days/day-18/style.css',
     script: 'days/day-18/script.js'
+  },
+  19: {
+    id: 'day-19',
+    title: 'Tres meses siendo tu novio',
+    theme: 'modal--day-19',
+    html: 'days/day-19/content.html',
+    css: 'days/day-19/style.css',
+    script: 'days/day-19/script.js'
   }
 };
 
