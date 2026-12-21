@@ -1,5 +1,5 @@
-<section class="day-20" data-day20-root>
-  <!-- Estado misterioso: único elemento visible hasta que llegue la hora y exista contenido definitivo -->
+<section class="day-20" data-day20-root data-state="mystery">
+  <!-- ================= ESTADO MISTERIOSO (hasta 2026-12-21T15:00:00-05:00) ================= -->
   <div class="day20-mystery" data-day20-mystery>
     <div class="day20-ambient" aria-hidden="true">
       <span class="day20-halo"></span>
@@ -22,11 +22,6 @@
             <stop offset="32%" stop-color="#f2cd73" />
             <stop offset="68%" stop-color="#d29c3a" />
             <stop offset="100%" stop-color="#f8e09e" />
-          </linearGradient>
-          <linearGradient id="d20Shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#fff7da" stop-opacity="0" />
-            <stop offset="50%" stop-color="#fffbe9" stop-opacity="0.72" />
-            <stop offset="100%" stop-color="#fff7da" stop-opacity="0" />
           </linearGradient>
           <radialGradient id="d20CoreGlow" cx="50%" cy="46%" r="50%">
             <stop offset="0%" stop-color="#f7da8c" stop-opacity="0.34" />
@@ -52,6 +47,289 @@
     </div>
   </div>
 
-  <!-- Contenedor reservado para el contenido definitivo (se habilita únicamente desde 2026-12-21T15:00:00-05:00 cuando exista contenido) -->
-  <div class="day20-final" data-day20-final hidden></div>
+  <!-- ================= ESCENA DE REVELACIÓN (<= 4.5s, omitible) ================= -->
+  <div class="day20-reveal-stage" data-day20-reveal hidden>
+    <div class="day20-particles" data-day20-particles aria-hidden="true"></div>
+
+    <div class="day20-reveal-visual">
+      <!-- Signo ? que brilla y se disuelve en partículas -->
+      <div class="day20-reveal-mark" data-day20-reveal-mark aria-hidden="true">
+        <svg class="day20-mark-svg" viewBox="0 0 220 260">
+          <defs>
+            <linearGradient id="d20GoldRev" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff7d6" />
+              <stop offset="40%" stop-color="#f5d176" />
+              <stop offset="100%" stop-color="#c9902d" />
+            </linearGradient>
+          </defs>
+          <text
+            x="110"
+            y="196"
+            text-anchor="middle"
+            class="day20-reveal-q"
+            fill="url(#d20GoldRev)"
+          >?</text>
+        </svg>
+      </div>
+
+      <!-- Pequeño árbol + cajita de dulces que emergen de las partículas -->
+      <div class="day20-reveal-gift" data-day20-reveal-gift aria-hidden="true">
+        <svg class="day20-gift-svg" viewBox="0 0 320 226">
+          <defs>
+            <radialGradient id="d20RevGlow" cx="42%" cy="46%" r="50%">
+              <stop offset="0%" stop-color="#ffe59e" stop-opacity="0.46" />
+              <stop offset="60%" stop-color="#d89e3c" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#d89e3c" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="d20RevWood" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7c5439" />
+              <stop offset="100%" stop-color="#472d1c" />
+            </linearGradient>
+          </defs>
+          <circle cx="136" cy="112" r="96" fill="url(#d20RevGlow)" />
+          <!-- Superficie de madera -->
+          <ellipse cx="160" cy="196" rx="134" ry="18" fill="url(#d20RevWood)" />
+          <ellipse cx="160" cy="196" rx="134" ry="18" fill="none" stroke="rgba(233, 196, 114, 0.3)" stroke-width="1" />
+
+          <!-- Arbolito simbólico -->
+          <g class="day20-rev-tree" transform="translate(128, 30)">
+            <ellipse cx="0" cy="166" rx="34" ry="6" fill="rgba(0,0,0,0.28)" />
+            <rect x="-12" y="142" width="24" height="24" rx="3" fill="#5b3a24" stroke="#8a5e3c" stroke-width="1" />
+            <rect x="-16" y="158" width="32" height="8" rx="3" fill="#70492e" />
+            <polygon points="0,12 -32,58 32,58" fill="#1f543b" />
+            <polygon points="0,42 -44,96 44,96" fill="#194832" />
+            <polygon points="0,72 -56,142 56,142" fill="#153c2a" />
+
+            <!-- Esferas vino y doradas -->
+            <circle cx="-12" cy="50" r="4" fill="#9c263c" />
+            <circle cx="18" cy="78" r="4.2" fill="#e6b859" />
+            <circle cx="-24" cy="112" r="4.5" fill="#9c263c" />
+            <circle cx="8" cy="126" r="4.3" fill="#e6b859" />
+            <circle cx="30" cy="120" r="4" fill="#9c263c" />
+
+            <!-- Luces encendiéndose progresivamente -->
+            <g class="day20-rev-lights day20-rev-lights--1">
+              <circle cx="8" cy="48" r="3.2" fill="#fff0ad" />
+              <circle cx="-22" cy="84" r="3.4" fill="#ffd978" />
+              <circle cx="24" cy="110" r="3.4" fill="#fff0ad" />
+            </g>
+            <g class="day20-rev-lights day20-rev-lights--2">
+              <circle cx="-16" cy="64" r="3.2" fill="#ffe194" />
+              <circle cx="2" cy="86" r="3.2" fill="#fff2be" />
+              <circle cx="-36" cy="124" r="3.5" fill="#ffd978" />
+              <circle cx="-8" cy="130" r="3.1" fill="#fff0ad" />
+            </g>
+            <g class="day20-rev-lights day20-rev-lights--3">
+              <circle cx="14" cy="62" r="3" fill="#f7c86b" />
+              <circle cx="26" cy="90" r="3.1" fill="#fff3c2" />
+              <circle cx="-4" cy="106" r="3.3" fill="#ffd978" />
+              <circle cx="36" cy="132" r="3.2" fill="#fff0ad" />
+            </g>
+
+            <!-- Estrella dorada -->
+            <g class="day20-rev-star">
+              <circle cx="0" cy="10" r="14" fill="#ffe49c" opacity="0.45" />
+              <path d="M0 -1 L3 6.2 L10.5 7 L5 12 L6.5 19.2 L0 15.6 L-6.5 19.2 L-5 12 L-10.5 7 L-3 6.2 Z" fill="#fff0b5" />
+            </g>
+          </g>
+
+          <!-- Cajita de dulces (envuelta para no mezclar transform SVG y CSS) -->
+          <g transform="translate(230, 146)">
+            <g class="day20-rev-sweets">
+              <ellipse cx="0" cy="48" rx="34" ry="6" fill="rgba(0,0,0,0.3)" />
+              <!-- Dulces envueltos asomando arriba -->
+              <g transform="translate(-14, -4)">
+                <circle cx="0" cy="0" r="8" fill="#d94e67" />
+                <polygon points="-13,-4 -7,0 -13,4" fill="#f4d07d" />
+                <polygon points="13,-4 7,0 13,4" fill="#f4d07d" />
+              </g>
+              <g transform="translate(10, -7)">
+                <circle cx="0" cy="0" r="7.5" fill="#e8b856" />
+                <polygon points="-12,-3.5 -6,0 -12,3.5" fill="#fcf1d5" />
+                <polygon points="12,-3.5 6,0 12,3.5" fill="#fcf1d5" />
+              </g>
+              <rect x="-26" y="4" width="52" height="40" rx="6" fill="#8b2135" stroke="#e9c472" stroke-width="1.5" />
+              <rect x="-5" y="4" width="10" height="40" fill="#e9c472" />
+              <rect x="-29" y="-2" width="58" height="11" rx="4" fill="#a1293f" stroke="#f5d585" stroke-width="1.3" />
+              <rect x="-5" y="-2" width="10" height="11" fill="#f5d585" />
+              <path d="M0 -2 C-8 -12 -18 -9 -12 -2 Z" fill="#f5d585" />
+              <path d="M0 -2 C8 -12 18 -9 12 -2 Z" fill="#f5d585" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <button type="button" class="day20-skip-btn" data-day20-skip>
+      Ir directo a la carta
+    </button>
+  </div>
+
+  <!-- ================= CONTENIDO DEFINITIVO (desde 2026-12-21T15:00:00-05:00) ================= -->
+  <div class="day20-final" data-day20-final hidden>
+    <header class="day20-header">
+      <p class="day20-kicker">20 de diciembre de 2026</p>
+      <h2 class="day20-title">Una sorpresita fuera del calendario</h2>
+    </header>
+
+    <!-- Carta definitiva sobre papel crema -->
+    <article class="day20-letter" aria-label="Carta del día 20">
+      <div class="day20-letter-ornament" aria-hidden="true">
+        <svg viewBox="0 0 220 26" class="day20-divider-svg">
+          <line x1="12" y1="13" x2="82" y2="13" stroke="#c89e4f" stroke-width="1" />
+          <path d="M96 13 Q110 5 124 13" fill="none" stroke="#2d5f43" stroke-width="2" stroke-linecap="round" />
+          <circle cx="106" cy="13" r="2.6" fill="#9a263b" />
+          <circle cx="114" cy="13" r="2.6" fill="#9a263b" />
+          <circle cx="110" cy="10" r="2.2" fill="#c89e4f" />
+          <line x1="138" y1="13" x2="208" y2="13" stroke="#c89e4f" stroke-width="1" />
+        </svg>
+      </div>
+
+      <div class="day20-letter-body">
+        <p class="day20-salutation">Hola, mi amor.</p>
+
+        <p>La sorpresa de este día llegó un día tarde, jjjjj.</p>
+
+        <p>Pero esta vez quería darte un regalito que no estuviera solamente dentro de una pantalla.</p>
+
+        <p>Sé lo mucho que te gusta la Navidad y por eso quise prepararte este pequeño detalle. Espero que te haya gustado mucho, que hayas disfrutado los dulces y que ya hayas encendido tu arbolito.</p>
+
+        <p>Me hacía mucha ilusión poder regalártelo, amor. Espero que le encuentres un lugarcito bonito y que, cada vez que enciendas sus lucecitas, te acuerdes un poquito de mí.</p>
+
+        <p>Gracias por lo de hoy, mi reina. Siempre es lindo verte, hablar contigo y compartir un ratito a tu lado.</p>
+
+        <p>Por más cortitos que sean esos momentos, siempre termino guardando un recuerdo bonito de ellos.</p>
+
+        <p>Qué lindo poder compartir nuestra primera Navidad siendo novios, aunque sea de esta manera, regalándonos pequeños ratitos y disfrutando de las cositas que podemos hacer juntos.</p>
+
+        <p>Espero que disfrutes muchísimo de estos días, mi amor, y que ese pequeño arbolito acompañe un poquito tu Navidad.</p>
+
+        <p>Y bueno, ahora ya sabes qué escondía aquel signo de interrogación de ayer, jjjjj.</p>
+
+        <p class="day20-love-line">Te amo, mi Karina. &lt;3</p>
+
+        <p class="day20-signature">Con mucho amor,<br>Sr. Inge Jorge.</p>
+      </div>
+    </article>
+
+    <!-- Presentación final: arbolito completamente iluminado + cajita de dulces + placa -->
+    <div class="day20-showcase" aria-label="Pequeño árbol de Navidad iluminado, cajita de dulces y placa conmemorativa">
+      <div class="day20-showcase-art">
+        <svg class="day20-showcase-svg" viewBox="0 0 340 232" role="img" aria-label="Pequeño árbol de Navidad completamente iluminado junto a una cajita de dulces">
+          <defs>
+            <radialGradient id="d20FinalGlow" cx="40%" cy="48%" r="54%">
+              <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.48" />
+              <stop offset="52%" stop-color="#dfab4a" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#dfab4a" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="d20WoodBase" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7c5439" />
+              <stop offset="40%" stop-color="#5d3d28" />
+              <stop offset="100%" stop-color="#3c2516" />
+            </linearGradient>
+          </defs>
+
+          <!-- Halo ambiental cálido -->
+          <circle cx="136" cy="116" r="108" fill="url(#d20FinalGlow)" />
+
+          <!-- Destellos sutiles en el fondo -->
+          <g class="day20-final-sparkles" fill="#fbe4a2">
+            <circle cx="48" cy="54" r="2" />
+            <circle cx="72" cy="30" r="1.5" />
+            <circle cx="204" cy="40" r="2" />
+            <circle cx="268" cy="64" r="1.6" />
+            <circle cx="294" cy="108" r="1.8" />
+          </g>
+
+          <!-- Mesa / repisa de madera -->
+          <ellipse cx="170" cy="204" rx="146" ry="18" fill="url(#d20WoodBase)" />
+          <ellipse cx="170" cy="204" rx="146" ry="18" fill="none" stroke="rgba(233, 196, 114, 0.34)" stroke-width="1" />
+
+          <!-- Ramitas discretas de pino sobre la madera -->
+          <path d="M40 198 Q58 190 76 200" fill="none" stroke="#2d5f43" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="54" cy="197" r="2.3" fill="#a1293f" />
+          <path d="M272 200 Q288 192 304 199" fill="none" stroke="#2d5f43" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="288" cy="196" r="2.2" fill="#a1293f" />
+
+          <!-- Pequeño árbol de Navidad iluminado -->
+          <g transform="translate(132, 26)">
+            <ellipse cx="0" cy="174" rx="44" ry="7" fill="rgba(0, 0, 0, 0.3)" />
+            <!-- Base de madera del arbolito -->
+            <rect x="-14" y="148" width="28" height="24" rx="3" fill="#5e3c25" stroke="#916441" stroke-width="1" />
+            <rect x="-20" y="166" width="40" height="8" rx="3" fill="#724a2e" />
+
+            <!-- Ramas -->
+            <polygon points="0,12 -34,60 34,60" fill="#20573d" />
+            <polygon points="0,42 -48,100 48,100" fill="#1b4b34" />
+            <polygon points="0,72 -62,148 62,148" fill="#163e2b" />
+
+            <!-- Esferas decorativas -->
+            <circle cx="-12" cy="52" r="4.4" fill="#a2283e" stroke="#f6d88e" stroke-width="0.7" />
+            <circle cx="16" cy="76" r="4.6" fill="#e8ba59" />
+            <circle cx="-26" cy="112" r="4.8" fill="#a2283e" stroke="#f6d88e" stroke-width="0.7" />
+            <circle cx="4" cy="124" r="4.5" fill="#e8ba59" />
+            <circle cx="34" cy="126" r="4.4" fill="#a2283e" stroke="#f6d88e" stroke-width="0.7" />
+            <circle cx="-40" cy="138" r="4.2" fill="#e8ba59" />
+
+            <!-- Lucecitas cálidas ambientales -->
+            <g class="day20-tree-lights-a">
+              <circle cx="9" cy="48" r="3.2" fill="#fff2b5" />
+              <circle cx="-22" cy="84" r="3.4" fill="#ffd979" />
+              <circle cx="24" cy="108" r="3.4" fill="#fff2b5" />
+              <circle cx="-14" cy="136" r="3.2" fill="#ffe194" />
+            </g>
+            <g class="day20-tree-lights-b">
+              <circle cx="-17" cy="68" r="3.1" fill="#ffe194" />
+              <circle cx="1" cy="88" r="3.3" fill="#fff3c6" />
+              <circle cx="-38" cy="124" r="3.4" fill="#ffd979" />
+              <circle cx="18" cy="138" r="3.2" fill="#fff2b5" />
+              <circle cx="42" cy="138" r="3.2" fill="#ffe194" />
+            </g>
+
+            <!-- Estrella dorada -->
+            <g class="day20-final-star">
+              <circle cx="0" cy="9" r="15" fill="#ffe69e" opacity="0.48" class="day20-final-star-halo" />
+              <path d="M0 -2 L3.1 5.4 L10.8 6.2 L5.1 11.4 L6.7 19 L0 15.2 L-6.7 19 L-5.1 11.4 L-10.8 6.2 L-3.1 5.4 Z" fill="#fff1b8" />
+            </g>
+          </g>
+
+          <!-- Cajita de dulces -->
+          <g transform="translate(242, 150)">
+            <ellipse cx="0" cy="52" rx="38" ry="6.5" fill="rgba(0, 0, 0, 0.32)" />
+            <!-- Dulces envueltos -->
+            <g transform="translate(-16, -5)">
+              <circle cx="0" cy="0" r="8.5" fill="#c93e56" />
+              <polygon points="-14,-4 -7,0 -14,4" fill="#f5d484" />
+              <polygon points="14,-4 7,0 14,4" fill="#f5d484" />
+            </g>
+            <g transform="translate(11, -8)">
+              <circle cx="0" cy="0" r="8" fill="#e8b856" />
+              <polygon points="-13,-3.5 -6.5,0 -13,3.5" fill="#fcf1d5" />
+              <polygon points="13,-3.5 6.5,0 13,3.5" fill="#fcf1d5" />
+            </g>
+            <g transform="translate(-2, -1)">
+              <circle cx="0" cy="0" r="7" fill="#5e9670" />
+              <polygon points="-12,-3 -6,0 -12,3" fill="#f5d484" />
+              <polygon points="12,-3 6,0 12,3" fill="#f5d484" />
+            </g>
+            <!-- Caja vino con lazo dorado -->
+            <rect x="-29" y="5" width="58" height="43" rx="6" fill="#8b2135" stroke="#e9c472" stroke-width="1.6" />
+            <rect x="-5.5" y="5" width="11" height="43" fill="#e9c472" />
+            <rect x="-32" y="-1" width="64" height="11" rx="4" fill="#a2293f" stroke="#f5d585" stroke-width="1.4" />
+            <rect x="-5.5" y="-1" width="11" height="11" fill="#f5d585" />
+            <path d="M0 -1 C-9 -12 -20 -9 -13 -1 Z" fill="#f5d585" />
+            <path d="M0 -1 C9 -12 20 -9 13 -1 Z" fill="#f5d585" />
+            <circle cx="0" cy="-1" r="3.4" fill="#c99535" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Placa decorativa -->
+      <div class="day20-plaque">
+        <p class="day20-plaque-title">Nuestra primera Navidad</p>
+        <p class="day20-plaque-mono">K &amp; J</p>
+        <p class="day20-plaque-date">Diciembre de 2026</p>
+      </div>
+    </div>
+  </div>
 </section>
