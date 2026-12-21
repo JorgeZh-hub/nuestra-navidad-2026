@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DAY-20/STYLE.CSS — Sorpresa misteriosa (estado provisional)
+   DAY-20/STYLE.CSS — "Una sorpresita fuera del calendario"
    Aislado a .day-20 y dialog.modal--day-20 · keyframes prefijo day20
-   Paleta: azul nocturno, verde bosque profundo y dorado cálido
+   Paleta: verde bosque, dorado cálido, crema, rojo vino y marrón madera
    ========================================================================== */
 
 dialog.modal--day-20 {
@@ -17,6 +17,16 @@ dialog.modal--day-20 {
   box-shadow:
     0 28px 68px rgba(0, 0, 0, 0.68),
     inset 0 0 40px rgba(233, 196, 114, 0.06);
+  transition: max-width 0.45s ease, background 0.6s ease;
+}
+
+dialog.modal--day-20.is-revealed {
+  max-width: 560px;
+  padding: 24px 16px 26px;
+  background:
+    radial-gradient(circle at top center, rgba(233, 196, 114, 0.16), transparent 50%),
+    radial-gradient(circle at bottom right, rgba(138, 32, 50, 0.24), transparent 54%),
+    linear-gradient(170deg, #10261d 0%, #183629 52%, #1d1a15 100%);
 }
 
 dialog.modal--day-20 #close {
@@ -30,6 +40,7 @@ dialog.modal--day-20 #close {
   position: relative;
   overflow: hidden;
   border-radius: 18px;
+  text-align: center;
 }
 
 .day-20 *,
@@ -38,6 +49,18 @@ dialog.modal--day-20 #close {
   box-sizing: border-box;
 }
 
+.day-20 [hidden] {
+  display: none !important;
+}
+
+.day-20 button:focus-visible {
+  outline: 2.5px solid #f7dc92;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   ESTADO MISTERIOSO (sin cambios visuales respecto al estado provisional)
+   ========================================================================== */
 .day-20 .day20-mystery {
   position: relative;
   min-height: clamp(290px, 50vh, 380px);
@@ -86,28 +109,15 @@ dialog.modal--day-20 #close {
 }
 
 @keyframes day20HaloPulse {
-  0%, 100% {
-    opacity: 0.72;
-    transform: translate(-50%, -50%) scale(0.94);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.08);
-  }
+  0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.94); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
 }
 
 @keyframes day20RingBreath {
-  0%, 100% {
-    opacity: 0.55;
-    transform: translate(-50%, -50%) scale(0.96);
-  }
-  50% {
-    opacity: 0.92;
-    transform: translate(-50%, -50%) scale(1.04);
-  }
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.96); }
+  50% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.04); }
 }
 
-/* Destellos dorados suaves */
 .day-20 .day20-sparkle {
   position: absolute;
   width: 6px;
@@ -129,17 +139,10 @@ dialog.modal--day-20 #close {
 .day-20 .day20-sparkle--8 { bottom: 11%; left: 48%; width: 4px; height: 4px; animation-delay: 3.1s; }
 
 @keyframes day20SparkleTwinkle {
-  0%, 100% {
-    opacity: 0.14;
-    transform: scale(0.65);
-  }
-  50% {
-    opacity: 0.96;
-    transform: scale(1.3);
-  }
+  0%, 100% { opacity: 0.14; transform: scale(0.65); }
+  50% { opacity: 0.96; transform: scale(1.3); }
 }
 
-/* Signo de interrogación dorado */
 .day-20 .day20-mark-wrap {
   position: relative;
   z-index: 1;
@@ -160,41 +163,384 @@ dialog.modal--day-20 #close {
   animation: day20QuestionFloat 4.2s ease-in-out infinite;
 }
 
-.day-20 .day20-question-text {
+.day-20 .day20-question-text,
+.day-20 .day20-reveal-q {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-size: 204px;
   font-weight: 700;
+}
+
+.day-20 .day20-question-text {
   filter: drop-shadow(0 0 18px rgba(242, 203, 108, 0.48)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
   animation: day20GoldShimmer 4.2s ease-in-out infinite;
 }
 
 @keyframes day20QuestionFloat {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-8px) scale(1.03);
-  }
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.03); }
 }
 
 @keyframes day20GoldShimmer {
-  0%, 100% {
-    filter: drop-shadow(0 0 14px rgba(242, 203, 108, 0.4)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(242, 203, 108, 0.4)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)); }
+  50% { filter: drop-shadow(0 0 28px rgba(255, 229, 152, 0.78)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.34)); }
+}
+
+/* ==========================================================================
+   ESCENA DE REVELACIÓN (? -> partículas doradas -> arbolito + dulces)
+   ========================================================================== */
+.day-20 .day20-reveal-stage {
+  position: relative;
+  min-height: clamp(290px, 50vh, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 10px 8px;
+  overflow: hidden;
+}
+
+.day-20 .day20-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.day-20 .day20-particle {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: var(--d20-size, 6px);
+  height: var(--d20-size, 6px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9de 0%, #f2cb6e 60%, transparent 100%);
+  box-shadow: 0 0 10px rgba(248, 220, 142, 0.9);
+  opacity: 0;
+  animation: day20ParticleBurst var(--d20-dur, 1.5s) cubic-bezier(0.22, 1, 0.36, 1) var(--d20-delay, 0s) forwards;
+}
+
+@keyframes day20ParticleBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
   }
-  50% {
-    filter: drop-shadow(0 0 28px rgba(255, 229, 152, 0.78)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.34));
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+    transform: translate(calc(-50% + var(--d20-tx, 0px)), calc(-50% + var(--d20-ty, 0px))) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--d20-tx2, 0px)), calc(-50% + var(--d20-ty2, 0px))) scale(0.3);
   }
 }
 
+.day-20 .day20-reveal-visual {
+  position: relative;
+  width: min(320px, 100%);
+  min-height: 226px;
+  display: grid;
+  place-items: center;
+}
+
+.day-20 .day20-reveal-mark {
+  position: absolute;
+  width: 170px;
+  z-index: 2;
+  transition: opacity 0.65s ease, transform 0.7s ease, filter 0.6s ease;
+}
+
+.day-20 .day20-reveal-stage.is-glowing .day20-reveal-mark {
+  filter: drop-shadow(0 0 32px rgba(255, 232, 152, 0.95));
+  transform: scale(1.08);
+}
+
+.day-20 .day20-reveal-stage.is-dissolving .day20-reveal-mark {
+  opacity: 0;
+  transform: scale(1.28);
+  filter: blur(5px) drop-shadow(0 0 36px rgba(255, 236, 168, 0.95));
+}
+
+.day-20 .day20-reveal-gift {
+  width: 100%;
+  opacity: 0;
+  transform: scale(0.88) translateY(10px);
+  transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.day-20 .day20-reveal-stage.is-tree-visible .day20-reveal-gift {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.day-20 .day20-gift-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-20 .day20-rev-lights,
+.day-20 .day20-rev-star,
+.day-20 .day20-rev-sweets {
+  opacity: 0;
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.day-20 .day20-rev-sweets {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: translateY(10px) scale(0.92);
+}
+
+.day-20 .day20-reveal-stage[data-lights="1"] .day20-rev-lights--1,
+.day-20 .day20-reveal-stage[data-lights="2"] .day20-rev-lights--1,
+.day-20 .day20-reveal-stage[data-lights="2"] .day20-rev-lights--2,
+.day-20 .day20-reveal-stage[data-lights="3"] .day20-rev-lights {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(255, 224, 134, 0.92));
+}
+
+.day-20 .day20-reveal-stage[data-lights="3"] .day20-rev-star {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 232, 152, 0.96));
+}
+
+.day-20 .day20-reveal-stage.is-sweets-visible .day20-rev-sweets {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.day-20 .day20-skip-btn {
+  background: none;
+  border: 1px solid rgba(233, 196, 114, 0.42);
+  border-radius: 999px;
+  padding: 7px 16px;
+  color: #f4dfaa;
+  font: 500 12.5px/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.day-20 .day20-skip-btn:hover {
+  background: rgba(233, 196, 114, 0.16);
+  border-color: rgba(248, 224, 152, 0.78);
+}
+
+/* ==========================================================================
+   CONTENIDO DEFINITIVO: CARTA + ARBOLITO + CAJITA DE DULCES + PLACA
+   ========================================================================== */
 .day-20 .day20-final {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: day20FadeIn 0.65s ease;
+}
+
+@keyframes day20FadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-20 .day20-header {
+  margin-bottom: -4px;
+}
+
+.day-20 .day20-kicker {
+  margin: 0 0 5px;
+  font: 600 11px/1.4 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+.day-20 .day20-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(25px, 6.4vw, 32px);
+  line-height: 1.2;
+  color: #fff6e4;
+}
+
+/* Carta sobre papel crema */
+.day-20 .day20-letter {
+  text-align: left;
+  padding: 20px 18px 22px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(212, 171, 92, 0.64);
+  background:
+    radial-gradient(circle at top right, rgba(233, 196, 114, 0.16), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(45, 95, 67, 0.1), transparent 45%),
+    linear-gradient(180deg, #fdf8ec 0%, #f5e9d2 100%);
+  color: #2f231b;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+}
+
+.day-20 .day20-letter-ornament {
+  max-width: 220px;
+  margin: 0 auto 14px;
+}
+
+.day-20 .day20-divider-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-20 .day20-letter-body p {
+  margin: 0 0 13px;
+  font: 400 15.5px/1.68 var(--font-serif);
+  color: #2f231b;
+}
+
+.day-20 .day20-letter-body p:last-child {
+  margin-bottom: 0;
+}
+
+.day-20 .day20-salutation {
+  font-family: var(--font-hand) !important;
+  font-size: 25px !important;
+  line-height: 1.25 !important;
+  color: #23563c !important;
+}
+
+.day-20 .day20-love-line {
+  margin-top: 14px !important;
+  font-family: var(--font-hand) !important;
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  color: #821f31 !important;
+}
+
+.day-20 .day20-signature {
+  margin-top: 12px !important;
+  text-align: right;
+  font-family: var(--font-hand) !important;
+  font-size: 21px !important;
+  line-height: 1.32 !important;
+  color: #5b3b24 !important;
+}
+
+/* Presentación final del arbolito iluminado, cajita de dulces y placa */
+.day-20 .day20-showcase {
+  padding: 18px 14px 20px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(233, 196, 114, 0.5);
+  background:
+    radial-gradient(circle at 50% 28%, rgba(242, 200, 108, 0.16), transparent 58%),
+    linear-gradient(170deg, #122a20 0%, #173428 60%, #1f1b16 100%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+}
+
+.day-20 .day20-showcase-art {
+  max-width: 340px;
+  margin: 0 auto 14px;
+}
+
+.day-20 .day20-showcase-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-20 .day20-tree-lights-a {
+  filter: drop-shadow(0 0 5px rgba(255, 224, 134, 0.92));
+  animation: day20LightsSoftA 2.8s ease-in-out infinite;
+}
+
+.day-20 .day20-tree-lights-b {
+  filter: drop-shadow(0 0 5px rgba(255, 224, 134, 0.92));
+  animation: day20LightsSoftB 3.3s ease-in-out infinite 0.7s;
+}
+
+.day-20 .day20-final-star {
+  filter: drop-shadow(0 0 9px rgba(255, 232, 152, 0.94));
+}
+
+.day-20 .day20-final-star-halo {
+  animation: day20StarSoft 2.6s ease-in-out infinite;
+}
+
+.day-20 .day20-final-sparkles circle {
+  animation: day20SparkleAmbient 3.4s ease-in-out infinite;
+}
+
+.day-20 .day20-final-sparkles circle:nth-child(2n) {
+  animation-delay: 1.1s;
+}
+
+@keyframes day20LightsSoftA {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes day20LightsSoftB {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes day20StarSoft {
+  0%, 100% { opacity: 0.34; }
+  50% { opacity: 0.66; }
+}
+
+@keyframes day20SparkleAmbient {
+  0%, 100% { opacity: 0.32; }
+  50% { opacity: 0.92; }
+}
+
+/* Placa decorativa */
+.day-20 .day20-plaque {
+  max-width: 280px;
+  margin: 0 auto;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #d5a64d;
+  background: linear-gradient(160deg, #fcf5e6 0%, #efe1c4 100%);
+  color: #302218;
+  box-shadow:
+    inset 0 0 0 3px rgba(252, 245, 230, 0.85),
+    inset 0 0 0 4px rgba(196, 150, 68, 0.42),
+    0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.day-20 .day20-plaque-title {
+  margin: 0 0 3px;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.2;
+  color: #214e37;
+}
+
+.day-20 .day20-plaque-mono {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 700;
+  color: #7d1f30;
+}
+
+.day-20 .day20-plaque-date {
+  margin: 0;
+  font: 600 11px/1.3 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #825e22;
 }
 
 /* Ajuste para celulares muy estrechos */
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   dialog.modal--day-20 {
     padding: 20px 14px 22px;
+  }
+
+  dialog.modal--day-20.is-revealed {
+    padding: 20px 12px 22px;
   }
 
   .day-20 .day20-mystery {
@@ -204,6 +550,10 @@ dialog.modal--day-20 #close {
   .day-20 .day20-mark-wrap {
     width: min(176px, 68%);
   }
+
+  .day-20 .day20-letter {
+    padding: 17px 14px 19px;
+  }
 }
 
 /* Respeto por prefers-reduced-motion */
@@ -212,8 +562,15 @@ dialog.modal--day-20 #close {
   .day-20 .day20-ring,
   .day-20 .day20-sparkle,
   .day-20 .day20-question-group,
-  .day-20 .day20-question-text {
+  .day-20 .day20-question-text,
+  .day-20 .day20-particle,
+  .day-20 .day20-final,
+  .day-20 .day20-tree-lights-a,
+  .day-20 .day20-tree-lights-b,
+  .day-20 .day20-final-star-halo,
+  .day-20 .day20-final-sparkles circle {
     animation: none !important;
+    transition: none !important;
   }
 
   .day-20 .day20-sparkle {
