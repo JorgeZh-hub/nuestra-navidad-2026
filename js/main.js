@@ -5,6 +5,7 @@
 import { initAccess } from './access.js';
 import { initCalendar } from './calendar.js';
 import { createSurpriseController } from './surprises.js';
+import { initChristmasCountdown } from './christmas-countdown.js';
 
 function initSnow() {
   for (let i = 0; i < 23; i++) {
@@ -24,17 +25,22 @@ function boot() {
   initSnow();
 
   const surprises = createSurpriseController();
+  const christmasCountdown = initChristmasCountdown();
   let accessApi = null;
 
   const calendarApi = initCalendar({
     surprises,
     onLogout: () => {
+      christmasCountdown.stop();
       if (accessApi) accessApi.showGate();
     }
   });
 
   accessApi = initAccess({
-    onEnterCalendar: () => calendarApi.showCalendar()
+    onEnterCalendar: () => {
+      calendarApi.showCalendar();
+      christmasCountdown.start();
+    }
   });
 }
 
