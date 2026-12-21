@@ -1,0 +1,275 @@
+<section class="day-21" data-day21-root data-lit-count="0" aria-label="Sorpresa del día 21: Cuatro deseos para tu Navidad">
+  <!-- ================= VISTA INICIAL ================= -->
+  <div class="day21-intro" data-day21-intro>
+    <div class="day21-intro-art" aria-hidden="true">
+      <svg class="day21-intro-svg" viewBox="0 0 320 156">
+        <defs>
+          <linearGradient id="d21IntroWall" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#10211c" />
+            <stop offset="100%" stop-color="#1a2f26" />
+          </linearGradient>
+          <radialGradient id="d21IntroGlow" cx="50%" cy="62%" r="48%">
+            <stop offset="0%" stop-color="#f6d88d" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#f6d88d" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="320" height="156" rx="14" fill="url(#d21IntroWall)" />
+        <rect width="320" height="156" rx="14" fill="url(#d21IntroGlow)" />
+        <!-- Ventana estrellada pequeña -->
+        <rect x="28" y="20" width="66" height="62" rx="4" fill="#0d1a2c" stroke="#6b4d35" stroke-width="4" />
+        <line x1="61" y1="20" x2="61" y2="82" stroke="#6b4d35" stroke-width="2.5" />
+        <line x1="28" y1="51" x2="94" y2="51" stroke="#6b4d35" stroke-width="2.5" />
+        <circle cx="44" cy="34" r="1.4" fill="#fce8b0" />
+        <circle cx="76" cy="38" r="1.1" fill="#fce8b0" />
+        <circle cx="50" cy="66" r="1.2" fill="#fce8b0" />
+        <circle cx="80" cy="68" r="1.5" fill="#fce8b0" />
+        <!-- Silueta suave de arbolito -->
+        <g transform="translate(248, 28)">
+          <polygon points="0,12 -22,42 22,42" fill="#1b4331" />
+          <polygon points="0,28 -28,64 28,64" fill="#183b2b" />
+          <polygon points="0,46 -34,88 34,88" fill="#143225" />
+          <circle cx="0" cy="10" r="3" fill="#e9c472" opacity="0.55" />
+        </g>
+        <!-- Mesa de madera y cuatro velitas en espera -->
+        <rect x="0" y="114" width="320" height="42" fill="#4f3524" />
+        <line x1="0" y1="115" x2="320" y2="115" stroke="#765239" stroke-width="2" />
+        <g transform="translate(106, 84)">
+          <rect x="0" y="4" width="14" height="30" rx="2" fill="#8b2338" />
+          <line x1="7" y1="4" x2="7" y2="-1" stroke="#2c221d" stroke-width="1.4" />
+        </g>
+        <g transform="translate(136, 78)">
+          <rect x="0" y="4" width="14" height="36" rx="2" fill="#7f9f82" />
+          <line x1="7" y1="4" x2="7" y2="-1" stroke="#2c221d" stroke-width="1.4" />
+        </g>
+        <g transform="translate(166, 80)">
+          <rect x="0" y="4" width="14" height="34" rx="2" fill="#9b85b8" />
+          <line x1="7" y1="4" x2="7" y2="-1" stroke="#2c221d" stroke-width="1.4" />
+        </g>
+        <g transform="translate(196, 76)">
+          <rect x="0" y="4" width="14" height="38" rx="2" fill="#d8ab4c" />
+          <line x1="7" y1="4" x2="7" y2="-1" stroke="#2c221d" stroke-width="1.4" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="day21-intro-copy">
+      <p>Buenos días, mi amor.</p>
+      <p>Hoy comienza una semanita muy especial. Por un lado, porque acabamos de cumplir nuestros primeros tres meses siendo novios, y también porque se acerca una fecha que sé que le gusta muchísimo a mi reina.</p>
+    </div>
+
+    <button type="button" class="day21-btn" data-day21-start>
+      Encendamos nuestras velitas
+    </button>
+  </div>
+
+  <!-- ================= ESCENA DE LA HABITACIÓN Y VELITAS ================= -->
+  <div class="day21-scene-view" data-day21-scene hidden>
+    <header class="day21-header">
+      <h2 class="day21-title">Cuatro deseos para tu Navidad</h2>
+    </header>
+
+    <div class="day21-room" data-day21-room>
+      <!-- Fondo ilustrado SVG de la habitación -->
+      <svg class="day21-room-svg" viewBox="0 0 380 286" role="img" aria-label="Habitación navideña acogedora con ventana estrellada, árbol de Navidad, guirnalda de luces y mesa de madera">
+        <defs>
+          <linearGradient id="d21Wall" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f211c" />
+            <stop offset="65%" stop-color="#173026" />
+            <stop offset="100%" stop-color="#1f3429" />
+          </linearGradient>
+          <radialGradient id="d21RoomWarmth" cx="50%" cy="62%" r="60%">
+            <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.72" />
+            <stop offset="48%" stop-color="#e3a94c" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#e3a94c" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="d21TableGlow" cx="50%" cy="84%" r="48%">
+            <stop offset="0%" stop-color="#ffe09e" stop-opacity="0.62" />
+            <stop offset="55%" stop-color="#d89d42" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#d89d42" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="d21TreeGlow" cx="76%" cy="50%" r="34%">
+            <stop offset="0%" stop-color="#ffdf94" stop-opacity="0.46" />
+            <stop offset="65%" stop-color="#e5ae49" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#e5ae49" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="d21Wood" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#765037" />
+            <stop offset="18%" stop-color="#5d3d28" />
+            <stop offset="100%" stop-color="#3c2618" />
+          </linearGradient>
+          <linearGradient id="d21NightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#091322" />
+            <stop offset="100%" stop-color="#142942" />
+          </linearGradient>
+        </defs>
+
+        <!-- Pared -->
+        <rect width="380" height="286" fill="url(#d21Wall)" />
+
+        <!-- Guirnalda superior de la habitación (se ilumina con la 2da vela) -->
+        <path d="M0 24 Q95 48 190 28 T380 26" fill="none" stroke="#2c4e3d" stroke-width="2.5" />
+        <g class="day21-garland-lights">
+          <circle cx="34" cy="33" r="4" fill="#f9e09b" />
+          <circle cx="82" cy="37" r="3.6" fill="#d95b6e" />
+          <circle cx="132" cy="34" r="4" fill="#f9e09b" />
+          <circle cx="188" cy="29" r="3.8" fill="#8dc49d" />
+          <circle cx="244" cy="33" r="4" fill="#f9e09b" />
+          <circle cx="298" cy="36" r="3.6" fill="#d95b6e" />
+          <circle cx="348" cy="31" r="4" fill="#f9e09b" />
+        </g>
+
+        <!-- Ventana con cielo estrellado -->
+        <g transform="translate(28, 56)">
+          <rect x="0" y="0" width="96" height="106" rx="6" fill="url(#d21NightSky)" stroke="#684831" stroke-width="6" />
+          <!-- Estrellas -->
+          <g fill="#fce9b8">
+            <circle cx="20" cy="22" r="1.4" />
+            <circle cx="58" cy="18" r="1.6" />
+            <circle cx="78" cy="38" r="1.2" />
+            <circle cx="32" cy="48" r="1.1" />
+            <circle cx="72" cy="74" r="1.4" />
+            <circle cx="26" cy="84" r="1.5" />
+          </g>
+          <!-- Luna fina -->
+          <circle cx="74" cy="24" r="8" fill="#fcf0c7" />
+          <circle cx="77" cy="21" r="7" fill="#0d1e34" />
+          <!-- Marco interior -->
+          <line x1="48" y1="0" x2="48" y2="106" stroke="#684831" stroke-width="4" />
+          <line x1="0" y1="54" x2="96" y2="54" stroke="#684831" stroke-width="4" />
+          <rect x="-8" y="102" width="112" height="8" rx="3" fill="#523725" />
+        </g>
+
+        <!-- Decoración natural discreta en la pared (ramita de pino y bayas) -->
+        <g transform="translate(178, 72)">
+          <path d="M-28 0 Q0 -8 28 0" fill="none" stroke="#315e43" stroke-width="3" stroke-linecap="round" />
+          <path d="M-18 -2 L-24 -9 M-18 -2 L-22 6 M0 -4 L-6 -12 M0 -4 L6 -12 M18 -2 L24 -9 M18 -2 L22 6" stroke="#3c7252" stroke-width="2" stroke-linecap="round" />
+          <circle cx="-4" cy="2" r="2.6" fill="#9a273c" />
+          <circle cx="4" cy="2" r="2.6" fill="#9a273c" />
+          <circle cx="0" cy="-2" r="2.3" fill="#b43248" />
+        </g>
+
+        <!-- Resplandor del árbol (3ra vela) -->
+        <rect class="day21-tree-glow" width="380" height="286" fill="url(#d21TreeGlow)" />
+
+        <!-- Árbol de Navidad al fondo -->
+        <g transform="translate(290, 58)">
+          <rect x="-8" y="138" width="16" height="22" fill="#4f3321" />
+          <polygon points="0,16 -32,60 32,60" fill="#1e4b36" />
+          <polygon points="0,42 -42,96 42,96" fill="#19422f" />
+          <polygon points="0,72 -52,138 52,138" fill="#153827" />
+
+          <!-- Lucecitas y adornos discretos del árbol (se encienden con la 3ra vela) -->
+          <g class="day21-tree-lights">
+            <circle cx="-8" cy="48" r="2.8" fill="#f8dc91" />
+            <circle cx="12" cy="52" r="2.6" fill="#c9465b" />
+            <circle cx="-20" cy="82" r="3" fill="#f8dc91" />
+            <circle cx="2" cy="76" r="2.8" fill="#fdf2d6" />
+            <circle cx="22" cy="86" r="2.8" fill="#f8dc91" />
+            <circle cx="-30" cy="118" r="3.1" fill="#c9465b" />
+            <circle cx="-8" cy="114" r="2.8" fill="#f8dc91" />
+            <circle cx="14" cy="122" r="2.8" fill="#fdf2d6" />
+            <circle cx="32" cy="116" r="2.9" fill="#f8dc91" />
+          </g>
+
+          <!-- Estrella del árbol (se enciende al completar la 4ta vela) -->
+          <g class="day21-tree-star">
+            <circle cx="0" cy="13" r="14" fill="#ffe69e" opacity="0" class="day21-star-halo" />
+            <path d="M0 3 L2.8 9.2 L9.5 10 L4.5 14.5 L5.9 21 L0 17.6 L-5.9 21 L-4.5 14.5 L-9.5 10 L-2.8 9.2 Z" />
+          </g>
+        </g>
+
+        <!-- Iluminación general de la habitación (4ta vela) -->
+        <rect class="day21-room-warmth" width="380" height="286" fill="url(#d21RoomWarmth)" />
+
+        <!-- Iluminación cálida de la mesa (1ra vela) -->
+        <rect class="day21-table-glow" width="380" height="286" fill="url(#d21TableGlow)" />
+
+        <!-- Mesa de madera -->
+        <rect x="0" y="210" width="380" height="76" fill="url(#d21Wood)" />
+        <line x1="0" y1="211" x2="380" y2="211" stroke="#966a4b" stroke-width="2.2" />
+        <!-- Ramita decorativa discreta en la esquina de la mesa -->
+        <path d="M18 228 Q38 222 56 232" fill="none" stroke="#2d5b41" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="32" cy="226" r="2.4" fill="#99263a" />
+        <circle cx="38" cy="228" r="2.1" fill="#99263a" />
+        <path d="M324 232 Q342 222 362 228" fill="none" stroke="#2d5b41" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="344" cy="226" r="2.3" fill="#99263a" />
+      </svg>
+
+      <!-- Capa interactiva de las cuatro velitas sobre la mesa -->
+      <div class="day21-candles-row" role="group" aria-label="Cuatro velitas interactivas">
+        <!-- Velita 1: Alegría (rojo vino) -->
+        <button type="button" class="day21-candle day21-candle--wine" data-day21-candle="1" aria-pressed="false" aria-controls="day21-wish-panel">
+          <span class="day21-flame-wrap" aria-hidden="true">
+            <span class="day21-flame-halo"></span>
+            <svg viewBox="0 0 28 38" class="day21-flame-svg">
+              <path class="day21-flame-outer" d="M14 2 C19 11 23 18 23 25 C23 31 19 36 14 36 C9 36 5 31 5 25 C5 18 9 11 14 2 Z" />
+              <path class="day21-flame-inner" d="M14 14 C16.8 19 18.6 23 18.6 26.8 C18.6 30.2 16.6 32.8 14 32.8 C11.4 32.8 9.4 30.2 9.4 26.8 C9.4 23 11.2 19 14 14 Z" />
+            </svg>
+          </span>
+          <span class="day21-wick" aria-hidden="true"></span>
+          <span class="day21-wax day21-wax--1" aria-hidden="true"></span>
+          <span class="day21-holder" aria-hidden="true"></span>
+          <span class="day21-candle-label">Alegría</span>
+        </button>
+
+        <!-- Velita 2: Tranquilidad (verde salvia) -->
+        <button type="button" class="day21-candle day21-candle--sage" data-day21-candle="2" aria-pressed="false" aria-controls="day21-wish-panel">
+          <span class="day21-flame-wrap" aria-hidden="true">
+            <span class="day21-flame-halo"></span>
+            <svg viewBox="0 0 28 38" class="day21-flame-svg">
+              <path class="day21-flame-outer" d="M14 2 C19 11 23 18 23 25 C23 31 19 36 14 36 C9 36 5 31 5 25 C5 18 9 11 14 2 Z" />
+              <path class="day21-flame-inner" d="M14 14 C16.8 19 18.6 23 18.6 26.8 C18.6 30.2 16.6 32.8 14 32.8 C11.4 32.8 9.4 30.2 9.4 26.8 C9.4 23 11.2 19 14 14 Z" />
+            </svg>
+          </span>
+          <span class="day21-wick" aria-hidden="true"></span>
+          <span class="day21-wax day21-wax--2" aria-hidden="true"></span>
+          <span class="day21-holder" aria-hidden="true"></span>
+          <span class="day21-candle-label">Tranquilidad</span>
+        </button>
+
+        <!-- Velita 3: Sueños (lavanda) -->
+        <button type="button" class="day21-candle day21-candle--lavender" data-day21-candle="3" aria-pressed="false" aria-controls="day21-wish-panel">
+          <span class="day21-flame-wrap" aria-hidden="true">
+            <span class="day21-flame-halo"></span>
+            <svg viewBox="0 0 28 38" class="day21-flame-svg">
+              <path class="day21-flame-outer" d="M14 2 C19 11 23 18 23 25 C23 31 19 36 14 36 C9 36 5 31 5 25 C5 18 9 11 14 2 Z" />
+              <path class="day21-flame-inner" d="M14 14 C16.8 19 18.6 23 18.6 26.8 C18.6 30.2 16.6 32.8 14 32.8 C11.4 32.8 9.4 30.2 9.4 26.8 C9.4 23 11.2 19 14 14 Z" />
+            </svg>
+          </span>
+          <span class="day21-wick" aria-hidden="true"></span>
+          <span class="day21-wax day21-wax--3" aria-hidden="true"></span>
+          <span class="day21-holder" aria-hidden="true"></span>
+          <span class="day21-candle-label">Sueños</span>
+        </button>
+
+        <!-- Velita 4: Amor (dorado) -->
+        <button type="button" class="day21-candle day21-candle--gold" data-day21-candle="4" aria-pressed="false" aria-controls="day21-wish-panel">
+          <span class="day21-flame-wrap" aria-hidden="true">
+            <span class="day21-flame-halo"></span>
+            <svg viewBox="0 0 28 38" class="day21-flame-svg">
+              <path class="day21-flame-outer" d="M14 2 C19 11 23 18 23 25 C23 31 19 36 14 36 C9 36 5 31 5 25 C5 18 9 11 14 2 Z" />
+              <path class="day21-flame-inner" d="M14 14 C16.8 19 18.6 23 18.6 26.8 C18.6 30.2 16.6 32.8 14 32.8 C11.4 32.8 9.4 30.2 9.4 26.8 C9.4 23 11.2 19 14 14 Z" />
+            </svg>
+          </span>
+          <span class="day21-wick" aria-hidden="true"></span>
+          <span class="day21-wax day21-wax--4" aria-hidden="true"></span>
+          <span class="day21-holder" aria-hidden="true"></span>
+          <span class="day21-candle-label">Amor</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="day21-hint" data-day21-hint>Toca cada velita para encenderla</p>
+
+    <!-- Dedicatoria de la vela seleccionada -->
+    <article class="day21-wish-panel" id="day21-wish-panel" data-day21-wish-panel aria-live="polite" hidden>
+      <p class="day21-wish-tag" data-day21-wish-tag></p>
+      <div class="day21-wish-body" data-day21-wish-body></div>
+    </article>
+
+    <!-- Opción discreta para reiniciar únicamente el estado del día 21 -->
+    <button type="button" class="day21-reset-btn" data-day21-reset hidden>
+      Volver a encender nuestras velitas
+    </button>
+  </div>
+</section>

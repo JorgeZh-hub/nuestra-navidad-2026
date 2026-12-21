@@ -169,6 +169,14 @@ export const SURPRISES = {
     html: 'days/day-20/content.html',
     css: 'days/day-20/style.css',
     script: 'days/day-20/script.js'
+  },
+  21: {
+    id: 'day-21',
+    title: 'Cuatro deseos para tu Navidad',
+    theme: 'modal--day-21',
+    html: 'days/day-21/content.html',
+    css: 'days/day-21/style.css',
+    script: 'days/day-21/script.js'
   }
 };
 

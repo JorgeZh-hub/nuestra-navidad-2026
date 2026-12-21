@@ -1,0 +1,519 @@
+/* ==========================================================================
+   DAY-21/STYLE.CSS — "Cuatro deseos para tu Navidad"
+   Aislado a .day-21 y dialog.modal--day-21 · keyframes prefijo day21
+   Paleta: verde bosque, rojo vino, crema, dorado cálido y marrón madera
+   ========================================================================== */
+
+dialog.modal--day-21 {
+  max-width: 540px;
+  padding: 24px 16px 24px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(233, 196, 114, 0.45);
+  background: linear-gradient(172deg, #0d1d18 0%, #152b22 52%, #1d1a16 100%);
+  color: #fbf3e3;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.8s ease, box-shadow 0.8s ease;
+}
+
+dialog.modal--day-21 #close {
+  margin-top: 20px;
+  background: linear-gradient(145deg, #8e2337, #641624);
+  border: 1px solid rgba(233, 196, 114, 0.6);
+  color: #fffaf0;
+}
+
+.day-21 {
+  position: relative;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.day-21 *,
+.day-21 *::before,
+.day-21 *::after {
+  box-sizing: border-box;
+}
+
+.day-21 [hidden] {
+  display: none !important;
+}
+
+.day-21 button:focus-visible {
+  outline: 2.5px solid #f7dc92;
+  outline-offset: 2px;
+}
+
+/* ================= MENSAJE INICIAL ================= */
+.day-21 .day21-intro {
+  animation: day21FadeIn 0.5s ease;
+}
+
+.day-21 .day21-intro-art {
+  max-width: 340px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(233, 196, 114, 0.36);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.day-21 .day21-intro-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.day-21 .day21-intro-copy {
+  text-align: left;
+  max-width: 420px;
+  margin: 0 auto 20px;
+  padding: 18px 18px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(212, 171, 92, 0.55);
+  background: linear-gradient(180deg, #fcf6e9 0%, #f4e8d2 100%);
+  color: #2f231b;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.day-21 .day21-intro-copy p {
+  margin: 0 0 12px;
+  font: 400 15.5px/1.64 var(--font-serif);
+}
+
+.day-21 .day21-intro-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.day-21 .day21-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(250, 224, 152, 0.85);
+  background: linear-gradient(145deg, #d7a94d, #a67827);
+  color: #181108;
+  font: 600 14.5px/1.2 var(--font-ui);
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(215, 169, 77, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.day-21 .day21-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* ================= ESCENA DE LA HABITACIÓN ================= */
+.day-21 .day21-scene-view {
+  animation: day21FadeIn 0.55s ease;
+}
+
+@keyframes day21FadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.day-21 .day21-header {
+  margin-bottom: 14px;
+}
+
+.day-21 .day21-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(26px, 6.8vw, 33px);
+  line-height: 1.2;
+  color: #fce5a8;
+}
+
+.day-21 .day21-room {
+  position: relative;
+  margin: 0 auto 12px;
+  max-width: 440px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(233, 196, 114, 0.4);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+  transition: border-color 0.8s ease, box-shadow 0.8s ease;
+}
+
+.day-21 .day21-room-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Iluminación progresiva según cantidad de velas encendidas ---- */
+.day-21 .day21-table-glow,
+.day-21 .day21-tree-glow,
+.day-21 .day21-room-warmth {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+
+.day-21 .day21-garland-lights {
+  opacity: 0.16;
+  transition: opacity 0.9s ease, filter 0.9s ease;
+}
+
+.day-21 .day21-tree-lights {
+  opacity: 0.12;
+  transition: opacity 0.9s ease, filter 0.9s ease;
+}
+
+.day-21 .day21-tree-star {
+  fill: #8d7441;
+  transition: fill 0.85s ease, filter 0.85s ease;
+}
+
+.day-21 .day21-tree-star .day21-star-halo {
+  transition: opacity 0.9s ease;
+}
+
+/* 1ra vela: ilumina suavemente la mesa */
+.day-21[data-lit-count="1"] .day21-table-glow,
+.day-21[data-lit-count="2"] .day21-table-glow,
+.day-21[data-lit-count="3"] .day21-table-glow,
+.day-21[data-lit-count="4"] .day21-table-glow {
+  opacity: 0.65;
+}
+
+.day-21[data-lit-count="1"] .day21-room {
+  border-color: rgba(233, 196, 114, 0.52);
+}
+
+/* 2da vela: enciende las luces de la habitación */
+.day-21[data-lit-count="2"] .day21-garland-lights,
+.day-21[data-lit-count="3"] .day21-garland-lights,
+.day-21[data-lit-count="4"] .day21-garland-lights {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(249, 224, 155, 0.82));
+  animation: day21LightsTwinkle 3.4s ease-in-out infinite;
+}
+
+.day-21[data-lit-count="2"] .day21-table-glow {
+  opacity: 0.82;
+}
+
+/* 3ra vela: ilumina el árbol de Navidad */
+.day-21[data-lit-count="3"] .day21-tree-glow,
+.day-21[data-lit-count="4"] .day21-tree-glow {
+  opacity: 1;
+}
+
+.day-21[data-lit-count="3"] .day21-tree-lights,
+.day-21[data-lit-count="4"] .day21-tree-lights {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(248, 220, 145, 0.9));
+  animation: day21LightsTwinkle 3s ease-in-out infinite 0.5s;
+}
+
+/* 4ta vela: ilumina toda la habitación y enciende la estrella del árbol */
+.day-21[data-lit-count="4"] .day21-room-warmth {
+  opacity: 0.62;
+}
+
+.day-21[data-lit-count="4"] .day21-table-glow {
+  opacity: 1;
+}
+
+.day-21[data-lit-count="4"] .day21-room {
+  border-color: rgba(249, 220, 142, 0.82);
+  box-shadow: 0 0 28px rgba(242, 200, 102, 0.25), 0 18px 40px rgba(0, 0, 0, 0.44);
+}
+
+.day-21[data-lit-count="4"] .day21-tree-star {
+  fill: #fff0b3;
+  filter: drop-shadow(0 0 10px rgba(255, 232, 152, 0.96));
+}
+
+.day-21[data-lit-count="4"] .day21-tree-star .day21-star-halo {
+  opacity: 0.5;
+  animation: day21StarGlow 2.6s ease-in-out infinite;
+}
+
+@keyframes day21LightsTwinkle {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+
+@keyframes day21StarGlow {
+  0%, 100% { opacity: 0.36; }
+  50% { opacity: 0.68; }
+}
+
+/* ================= CUATRO VELITAS SOBRE LA MESA ================= */
+.day-21 .day21-candles-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px;
+  padding: 0 10px;
+  z-index: 3;
+}
+
+.day-21 .day21-candle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 18px 2px 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+.day-21 .day21-candle:hover {
+  transform: translateY(-2px);
+}
+
+.day-21 .day21-candle.is-selected .day21-candle-label {
+  color: #fff4cf;
+  text-shadow: 0 0 10px rgba(250, 224, 148, 0.8);
+}
+
+.day-21 .day21-flame-wrap {
+  position: relative;
+  width: 24px;
+  height: 30px;
+  margin-bottom: -3px;
+  opacity: 0;
+  transform: scale(0.4) translateY(8px);
+  transform-origin: center bottom;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.day-21 .day21-candle.is-lit .day21-flame-wrap {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.day-21 .day21-flame-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 130, 0.65) 0%, rgba(242, 165, 62, 0.2) 48%, transparent 74%);
+  pointer-events: none;
+}
+
+.day-21 .day21-candle.is-lit .day21-flame-halo {
+  animation: day21HaloFlicker 2.2s ease-in-out infinite;
+}
+
+.day-21 .day21-flame-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+}
+
+.day-21 .day21-candle.is-lit .day21-flame-svg {
+  animation: day21FlameFlicker 1.9s ease-in-out infinite;
+}
+
+.day-21 .day21-candle:nth-child(2).is-lit .day21-flame-svg { animation-delay: 0.35s; }
+.day-21 .day21-candle:nth-child(3).is-lit .day21-flame-svg { animation-delay: 0.7s; }
+.day-21 .day21-candle:nth-child(4).is-lit .day21-flame-svg { animation-delay: 1.05s; }
+
+.day-21 .day21-flame-outer {
+  fill: #f5a638;
+}
+
+.day-21 .day21-flame-inner {
+  fill: #fff3c0;
+}
+
+@keyframes day21FlameFlicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1.5deg); }
+  25% { transform: scale(0.95, 1.06) rotate(2deg); }
+  50% { transform: scale(1.04, 0.96) rotate(-1deg); }
+  75% { transform: scale(0.97, 1.05) rotate(1.5deg); }
+}
+
+@keyframes day21HaloFlicker {
+  0%, 100% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.94); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.day-21 .day21-wick {
+  width: 2px;
+  height: 6px;
+  border-radius: 1px;
+  background: #241b16;
+}
+
+.day-21 .day21-wax {
+  width: 28px;
+  border-radius: 5px 5px 2px 2px;
+  box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.28), inset 3px 0 6px rgba(255, 255, 255, 0.16);
+}
+
+.day-21 .day21-wax--1 {
+  height: 44px;
+  background: linear-gradient(180deg, #aa334a 0%, #831f33 100%);
+}
+
+.day-21 .day21-wax--2 {
+  height: 52px;
+  background: linear-gradient(180deg, #98b89b 0%, #6f8f72 100%);
+}
+
+.day-21 .day21-wax--3 {
+  height: 48px;
+  background: linear-gradient(180deg, #b5a1cf 0%, #8972a6 100%);
+}
+
+.day-21 .day21-wax--4 {
+  height: 56px;
+  background: linear-gradient(180deg, #edd082 0%, #c89639 100%);
+}
+
+.day-21 .day21-candle.is-lit .day21-wax {
+  box-shadow:
+    inset -5px 0 10px rgba(0, 0, 0, 0.22),
+    inset 0 8px 12px rgba(255, 232, 165, 0.48),
+    0 0 12px rgba(248, 208, 118, 0.26);
+}
+
+.day-21 .day21-holder {
+  width: 38px;
+  height: 7px;
+  border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(180deg, #e5be6b 0%, #9f742a 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+.day-21 .day21-candle-label {
+  margin-top: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 24, 19, 0.72);
+  font: 600 10.5px/1.2 var(--font-ui);
+  letter-spacing: 0.02em;
+  color: #f3e4c3;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.day-21 .day21-hint {
+  margin: 0 0 12px;
+  font: italic 13.5px/1.4 var(--font-serif);
+  color: #d6c8ad;
+}
+
+/* ================= TARJETA DE DEDICATORIA ================= */
+.day-21 .day21-wish-panel {
+  text-align: left;
+  margin: 0 auto 14px;
+  padding: 16px 17px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(212, 171, 92, 0.65);
+  background: linear-gradient(180deg, #fcf6e9 0%, #f5ead4 100%);
+  color: #2f231b;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+  animation: day21FadeIn 0.4s ease;
+}
+
+.day-21 .day21-wish-tag {
+  margin: 0 0 8px;
+  font-family: var(--font-hand);
+  font-size: 24px;
+  line-height: 1.2;
+  color: #7d1f30;
+}
+
+.day-21 .day21-wish-panel[data-wish-theme="sage"] .day21-wish-tag { color: #365e41; }
+.day-21 .day21-wish-panel[data-wish-theme="lavender"] .day21-wish-tag { color: #5b4379; }
+.day-21 .day21-wish-panel[data-wish-theme="gold"] .day21-wish-tag { color: #8c6119; }
+
+.day-21 .day21-wish-body p {
+  margin: 0 0 10px;
+  font: 400 15.5px/1.62 var(--font-serif);
+  color: #2f231b;
+}
+
+.day-21 .day21-wish-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================= REINICIO DISCRETO ================= */
+.day-21 .day21-reset-btn {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid rgba(233, 196, 114, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: #d6c5a3;
+  font: 500 12px/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.day-21 .day21-reset-btn:hover {
+  color: #fce5a8;
+  border-color: rgba(248, 224, 152, 0.65);
+}
+
+/* ================= MÓVIL ESTRECHO ================= */
+@media (max-width: 380px) {
+  dialog.modal--day-21 {
+    padding: 20px 12px 22px;
+  }
+
+  .day-21 .day21-candles-row {
+    padding: 0 4px;
+    bottom: 2%;
+  }
+
+  .day-21 .day21-wax {
+    width: 24px;
+  }
+
+  .day-21 .day21-wax--1 { height: 34px; }
+  .day-21 .day21-wax--2 { height: 40px; }
+  .day-21 .day21-wax--3 { height: 37px; }
+  .day-21 .day21-wax--4 { height: 44px; }
+
+  .day-21 .day21-holder {
+    width: 32px;
+    height: 6px;
+  }
+
+  .day-21 .day21-candle-label {
+    font-size: 9.5px;
+    padding: 2px 4px;
+  }
+}
+
+/* ================= PREFERS-REDUCED-MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+  .day-21 .day21-intro,
+  .day-21 .day21-scene-view,
+  .day-21 .day21-wish-panel,
+  .day-21 .day21-garland-lights,
+  .day-21 .day21-tree-lights,
+  .day-21 .day21-star-halo,
+  .day-21 .day21-flame-halo,
+  .day-21 .day21-flame-svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
