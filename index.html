@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./css/animations.css">
   <link rel="stylesheet" href="./css/access.css">
   <link rel="stylesheet" href="./css/calendar.css">
+  <link rel="stylesheet" href="./css/christmas-countdown.css">
 </head>
 <body>
   <!-- ================= PANTALLA DE ACCESO ROMÁNTICA ================= -->
@@ -91,6 +92,68 @@ Todas estas sorpresas son para ti.</p>
       <p>24 pequeñas sorpresas para sentirnos un poquito más cerca, incluso cuando no podemos estar juntos.</p>
       <p class="header-hint">Abre una casita cada día, mi amor.</p>
     </header>
+    <section class="christmas-countdown" id="christmas-countdown" aria-label="Cuenta regresiva para Navidad">
+      <svg class="cc-sprig cc-sprig--left" viewBox="0 0 36 22" aria-hidden="true">
+        <path d="M2 18 Q14 10 34 6" fill="none" stroke="#4c8c67" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10 13 L8 5 M10 13 L17 17 M20 9 L19 2 M20 9 L26 14" stroke="#5da37b" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="8" cy="14" r="2.2" fill="#b43248"/>
+        <circle cx="12" cy="16" r="1.9" fill="#c9465b"/>
+      </svg>
+      <svg class="cc-sprig cc-sprig--right" viewBox="0 0 36 22" aria-hidden="true">
+        <path d="M2 18 Q14 10 34 6" fill="none" stroke="#4c8c67" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10 13 L8 5 M10 13 L17 17 M20 9 L19 2 M20 9 L26 14" stroke="#5da37b" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="8" cy="14" r="2.2" fill="#b43248"/>
+        <circle cx="12" cy="16" r="1.9" fill="#c9465b"/>
+      </svg>
+      <div class="cc-sparkles" aria-hidden="true">
+        <span class="cc-spark cc-spark--1"></span>
+        <span class="cc-spark cc-spark--2"></span>
+        <span class="cc-spark cc-spark--3"></span>
+        <span class="cc-spark cc-spark--4"></span>
+      </div>
+
+      <div class="cc-head" data-cc-head>
+        <svg class="cc-tree" viewBox="0 0 28 32" aria-hidden="true">
+          <rect x="12" y="25" width="4" height="5" fill="#6d482f"/>
+          <polygon points="14,5 6,15 22,15" fill="#2d6e4e"/>
+          <polygon points="14,11 4,21 24,21" fill="#245d42"/>
+          <polygon points="14,16 2,26 26,26" fill="#1e4d37"/>
+          <circle class="cc-tree-light" cx="11" cy="14" r="1.4" fill="#fae29a"/>
+          <circle class="cc-tree-light" cx="17" cy="19" r="1.4" fill="#e5667a"/>
+          <circle class="cc-tree-light" cx="9" cy="23" r="1.4" fill="#fae29a"/>
+          <circle class="cc-tree-light" cx="19" cy="24" r="1.4" fill="#fff3ce"/>
+          <path class="cc-tree-star" d="M14 0.8 L15.2 3.3 L17.9 3.6 L15.9 5.5 L16.4 8.2 L14 6.9 L11.6 8.2 L12.1 5.5 L10.1 3.6 L12.8 3.3 Z"/>
+        </svg>
+        <h2 class="cc-title">Ya casi es Navidad, mi amor</h2>
+      </div>
+
+      <div class="cc-grid" data-cc-timer role="timer" aria-live="off">
+        <div class="cc-unit">
+          <span class="cc-num" data-cc-days>00</span>
+          <span class="cc-label">Días</span>
+        </div>
+        <div class="cc-unit">
+          <span class="cc-num" data-cc-hours>00</span>
+          <span class="cc-label">Horas</span>
+        </div>
+        <div class="cc-unit">
+          <span class="cc-num" data-cc-minutes>00</span>
+          <span class="cc-label">Minutos</span>
+        </div>
+        <div class="cc-unit">
+          <span class="cc-num" data-cc-seconds>00</span>
+          <span class="cc-label">Segundos</span>
+        </div>
+      </div>
+
+      <p class="cc-foot" data-cc-foot>Qué bonito compartir esta Navidad contigo.</p>
+
+      <div class="cc-celebration" data-cc-celebration hidden aria-live="polite">
+        <p class="cc-cel-title">¡Feliz Navidad, mi amor!</p>
+        <p class="cc-cel-mono">K &amp; J</p>
+        <p class="cc-cel-year">Navidad 2026</p>
+      </div>
+    </section>
     <div class="grid" id="grid"></div>
     <footer>
       <div>Hecho con amor, especialmente para ti. ♡</div>

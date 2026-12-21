@@ -1,0 +1,272 @@
+/* ==========================================================================
+   CHRISTMAS-COUNTDOWN.CSS — Cuenta regresiva compacta para Navidad
+   Totalmente aislado bajo .christmas-countdown
+   ========================================================================== */
+
+.christmas-countdown {
+  position: relative;
+  margin: 0 auto 22px;
+  padding: 20px 16px 15px;
+  max-width: 560px;
+  border-radius: 18px;
+  border: 1px solid rgba(233, 196, 114, 0.48);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(233, 196, 114, 0.14), transparent 62%),
+    linear-gradient(160deg, #163d31 0%, #102e25 62%, #132821 100%);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 240, 196, 0.14);
+  overflow: hidden;
+  text-align: center;
+  color: #fbf3e1;
+}
+
+.christmas-countdown *,
+.christmas-countdown *::before,
+.christmas-countdown *::after {
+  box-sizing: border-box;
+}
+
+.christmas-countdown [hidden] {
+  display: none !important;
+}
+
+/* Ramitas de pino sutiles en las esquinas */
+.christmas-countdown .cc-sprig {
+  position: absolute;
+  top: 8px;
+  width: 34px;
+  height: 22px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.christmas-countdown .cc-sprig--left {
+  left: 8px;
+}
+
+.christmas-countdown .cc-sprig--right {
+  right: 8px;
+  transform: scaleX(-1);
+}
+
+/* Destellos dorados discretos */
+.christmas-countdown .cc-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.christmas-countdown .cc-spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fbe3a2;
+  box-shadow: 0 0 8px rgba(251, 227, 162, 0.85);
+  opacity: 0.42;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.christmas-countdown .cc-spark--1 { top: 18%; left: 16%; }
+.christmas-countdown .cc-spark--2 { top: 22%; right: 17%; }
+.christmas-countdown .cc-spark--3 { bottom: 20%; left: 10%; }
+.christmas-countdown .cc-spark--4 { bottom: 18%; right: 11%; }
+
+.christmas-countdown.is-christmas .cc-spark {
+  opacity: 0.95;
+  animation: ccSparklePulse 2.1s ease-in-out infinite;
+}
+
+.christmas-countdown.is-christmas .cc-spark--2 { animation-delay: 0.4s; }
+.christmas-countdown.is-christmas .cc-spark--3 { animation-delay: 0.8s; }
+.christmas-countdown.is-christmas .cc-spark--4 { animation-delay: 1.2s; }
+
+@keyframes ccSparklePulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Cabecera compacta con arbolito */
+.christmas-countdown .cc-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 28px;
+}
+
+.christmas-countdown .cc-tree {
+  width: 24px;
+  height: 28px;
+  flex: 0 0 24px;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+}
+
+.christmas-countdown .cc-tree-star {
+  fill: #e8bd5d;
+  transition: fill 0.6s ease, filter 0.6s ease;
+}
+
+.christmas-countdown .cc-tree-light {
+  opacity: 0.72;
+  transition: opacity 0.6s ease;
+}
+
+.christmas-countdown.is-christmas .cc-tree-star {
+  fill: #fff3b8;
+  filter: drop-shadow(0 0 6px rgba(255, 236, 152, 0.98));
+}
+
+.christmas-countdown.is-christmas .cc-tree-light {
+  opacity: 1;
+}
+
+.christmas-countdown .cc-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(19px, 4.6vw, 24px);
+  line-height: 1.15;
+  color: #f8dfa0;
+  font-weight: 700;
+}
+
+/* Cuadrícula de 4 unidades */
+.christmas-countdown .cc-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 440px;
+  margin: 0 auto 10px;
+}
+
+.christmas-countdown .cc-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 4px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(233, 196, 114, 0.36);
+  background: rgba(8, 25, 20, 0.62);
+}
+
+.christmas-countdown .cc-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-size: clamp(22px, 6.2vw, 31px);
+  font-weight: 700;
+  line-height: 1.05;
+  min-width: 2ch;
+  color: #fff7e4;
+  transition: opacity 0.2s ease;
+}
+
+.christmas-countdown .cc-num.is-ticking {
+  animation: ccDigitTick 0.28s ease;
+}
+
+@keyframes ccDigitTick {
+  0% { opacity: 0.55; transform: translateY(-2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.christmas-countdown .cc-label {
+  margin-top: 4px;
+  font: 600 9.5px/1.1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4c174;
+}
+
+.christmas-countdown .cc-foot {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font: italic 14px/1.35 var(--font-serif);
+  color: #e6dac2;
+}
+
+/* ================= ESTADO DE NAVIDAD (25 DIC 00:00+) ================= */
+.christmas-countdown.is-christmas {
+  border-color: rgba(250, 224, 150, 0.8);
+  background:
+    radial-gradient(circle at 50% 24%, rgba(252, 224, 142, 0.24), transparent 58%),
+    linear-gradient(160deg, #1b4a3a 0%, #123328 58%, #211f1d 100%);
+  box-shadow:
+    0 0 24px rgba(240, 200, 108, 0.22),
+    0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+.christmas-countdown .cc-celebration {
+  position: relative;
+  z-index: 1;
+  padding: 6px 8px 4px;
+  animation: ccCelebrateIn 0.6s ease;
+}
+
+@keyframes ccCelebrateIn {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.christmas-countdown .cc-cel-title {
+  margin: 0 0 6px;
+  font-family: var(--font-hand);
+  font-size: clamp(25px, 6.4vw, 31px);
+  line-height: 1.15;
+  color: #ffeab0;
+}
+
+.christmas-countdown .cc-cel-mono {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff8e6;
+}
+
+.christmas-countdown .cc-cel-year {
+  margin: 0;
+  font: 600 12px/1.3 var(--font-ui);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e9c472;
+}
+
+/* Móvil estrecho */
+@media (max-width: 360px) {
+  .christmas-countdown {
+    padding: 14px 10px 13px;
+  }
+
+  .christmas-countdown .cc-grid {
+    gap: 5px;
+  }
+
+  .christmas-countdown .cc-unit {
+    padding: 8px 2px 7px;
+  }
+
+  .christmas-countdown .cc-label {
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Respeto por prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-countdown .cc-num.is-ticking,
+  .christmas-countdown .cc-spark,
+  .christmas-countdown .cc-celebration {
+    animation: none !important;
+    transition: none !important;
+  }
+}
