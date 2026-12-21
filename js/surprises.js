@@ -161,6 +161,14 @@ export const SURPRISES = {
     html: 'days/day-19/content.html',
     css: 'days/day-19/style.css',
     script: 'days/day-19/script.js'
+  },
+  20: {
+    id: 'day-20',
+    title: '?',
+    theme: 'modal--day-20',
+    html: 'days/day-20/content.html',
+    css: 'days/day-20/style.css',
+    script: 'days/day-20/script.js'
   }
 };
 

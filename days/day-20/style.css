@@ -1,0 +1,222 @@
+/* ==========================================================================
+   DAY-20/STYLE.CSS — Sorpresa misteriosa (estado provisional)
+   Aislado a .day-20 y dialog.modal--day-20 · keyframes prefijo day20
+   Paleta: azul nocturno, verde bosque profundo y dorado cálido
+   ========================================================================== */
+
+dialog.modal--day-20 {
+  max-width: 460px;
+  padding: 26px 20px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(233, 196, 114, 0.48);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(233, 196, 114, 0.14), transparent 54%),
+    radial-gradient(circle at 20% 85%, rgba(20, 62, 46, 0.42), transparent 56%),
+    linear-gradient(170deg, #0b1626 0%, #102428 48%, #0d221b 100%);
+  color: #fbf3e3;
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.68),
+    inset 0 0 40px rgba(233, 196, 114, 0.06);
+}
+
+dialog.modal--day-20 #close {
+  margin-top: 18px;
+  background: linear-gradient(145deg, #8e2135, #631422);
+  border: 1px solid rgba(233, 196, 114, 0.62);
+  color: #fffaf0;
+}
+
+.day-20 {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.day-20 *,
+.day-20 *::before,
+.day-20 *::after {
+  box-sizing: border-box;
+}
+
+.day-20 .day20-mystery {
+  position: relative;
+  min-height: clamp(290px, 50vh, 380px);
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  overflow: hidden;
+}
+
+.day-20 .day20-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.day-20 .day20-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(260px, 78%);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(248, 222, 152, 0.24) 0%,
+    rgba(218, 168, 72, 0.1) 42%,
+    transparent 72%
+  );
+  animation: day20HaloPulse 4.6s ease-in-out infinite;
+}
+
+.day-20 .day20-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(226px, 68%);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(238, 200, 118, 0.26);
+  box-shadow:
+    inset 0 0 28px rgba(238, 200, 118, 0.08),
+    0 0 24px rgba(238, 200, 118, 0.08);
+  animation: day20RingBreath 5.2s ease-in-out infinite;
+}
+
+@keyframes day20HaloPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes day20RingBreath {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+/* Destellos dorados suaves */
+.day-20 .day20-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9de 0%, #f2cb6e 56%, transparent 100%);
+  box-shadow: 0 0 10px rgba(247, 217, 136, 0.85);
+  opacity: 0;
+  animation: day20SparkleTwinkle 3.8s ease-in-out infinite;
+}
+
+.day-20 .day20-sparkle--1 { top: 14%; left: 22%; width: 7px; height: 7px; animation-delay: 0s; }
+.day-20 .day20-sparkle--2 { top: 20%; right: 20%; width: 5px; height: 5px; animation-delay: 0.7s; }
+.day-20 .day20-sparkle--3 { top: 44%; left: 12%; width: 5px; height: 5px; animation-delay: 1.4s; }
+.day-20 .day20-sparkle--4 { top: 48%; right: 13%; width: 7px; height: 7px; animation-delay: 2.1s; }
+.day-20 .day20-sparkle--5 { bottom: 22%; left: 24%; width: 6px; height: 6px; animation-delay: 2.7s; }
+.day-20 .day20-sparkle--6 { bottom: 16%; right: 24%; width: 5px; height: 5px; animation-delay: 0.4s; }
+.day-20 .day20-sparkle--7 { top: 10%; left: 52%; width: 4px; height: 4px; animation-delay: 1.8s; }
+.day-20 .day20-sparkle--8 { bottom: 11%; left: 48%; width: 4px; height: 4px; animation-delay: 3.1s; }
+
+@keyframes day20SparkleTwinkle {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.3);
+  }
+}
+
+/* Signo de interrogación dorado */
+.day-20 .day20-mark-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(210px, 72%);
+  margin: 0 auto;
+}
+
+.day-20 .day20-mark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.day-20 .day20-question-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: day20QuestionFloat 4.2s ease-in-out infinite;
+}
+
+.day-20 .day20-question-text {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 204px;
+  font-weight: 700;
+  filter: drop-shadow(0 0 18px rgba(242, 203, 108, 0.48)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
+  animation: day20GoldShimmer 4.2s ease-in-out infinite;
+}
+
+@keyframes day20QuestionFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.03);
+  }
+}
+
+@keyframes day20GoldShimmer {
+  0%, 100% {
+    filter: drop-shadow(0 0 14px rgba(242, 203, 108, 0.4)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(255, 229, 152, 0.78)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.34));
+  }
+}
+
+.day-20 .day20-final {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ajuste para celulares muy estrechos */
+@media (max-width: 360px) {
+  dialog.modal--day-20 {
+    padding: 20px 14px 22px;
+  }
+
+  .day-20 .day20-mystery {
+    min-height: 260px;
+  }
+
+  .day-20 .day20-mark-wrap {
+    width: min(176px, 68%);
+  }
+}
+
+/* Respeto por prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .day-20 .day20-halo,
+  .day-20 .day20-ring,
+  .day-20 .day20-sparkle,
+  .day-20 .day20-question-group,
+  .day-20 .day20-question-text {
+    animation: none !important;
+  }
+
+  .day-20 .day20-sparkle {
+    opacity: 0.72;
+  }
+}
