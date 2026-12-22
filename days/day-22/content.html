@@ -1,0 +1,104 @@
+<section class="day-22" data-day22-root aria-label="Sorpresa del día 22: Nuestra pequeña pastelería navideña">
+  <div class="day22-view day22-intro" data-day22-view="intro">
+    <div class="day22-kitchen" aria-hidden="true">
+      <div class="day22-window"><span></span><span></span><span></span></div>
+      <div class="day22-shelf"><i></i><i></i><i></i></div>
+      <div class="day22-oven-mini"><span></span></div>
+      <div class="day22-table"><b></b><i></i><em></em></div>
+    </div>
+    <div class="day22-letter">
+      <p>Buenos días, mi amor.</p>
+      <p>Hoy vamos a dejar descansar un poquito las cartitas y vamos a preparar unas galletitas de Navidad.</p>
+      <p>Veamos qué tan buena es mi doctorita en la cocina, jjjjj.</p>
+      <p>Te he preparado una pequeña pastelería para que hagas tus propias creaciones.</p>
+      <p>Espero que te diviertas un ratito, mi reina.</p>
+    </div>
+    <button type="button" class="day22-btn day22-btn--primary" data-day22-start>Preparar mis galletitas</button>
+  </div>
+
+  <div class="day22-view" data-day22-view="choose" hidden>
+    <header class="day22-heading">
+      <span class="day22-kicker">Nuestra pequeña pastelería navideña</span>
+      <h2>A ver, señorita, ¿qué galletita vamos a preparar primero?</h2>
+    </header>
+    <div class="day22-cookie-grid" data-day22-cookie-grid></div>
+    <button type="button" class="day22-btn day22-btn--primary" data-day22-to-oven hidden>Ver mi bandeja</button>
+  </div>
+
+  <div class="day22-view" data-day22-view="decorate" hidden>
+    <header class="day22-heading">
+      <span class="day22-kicker" data-day22-cookie-name></span>
+      <h2>Ahora sí, amor, quiero ver esa creatividad.</h2>
+      <p>Eso sí, no te comas los ingredientes antes de terminar, jjjjj.</p>
+    </header>
+    <div class="day22-editor-shell">
+      <canvas class="day22-editor" data-day22-editor width="600" height="460" aria-label="Editor para decorar la galleta"></canvas>
+    </div>
+    <p class="day22-editor-hint" data-day22-tool-hint>Toca o dibuja directamente sobre la galletita.</p>
+    <div class="day22-tools" data-day22-tools role="toolbar" aria-label="Ingredientes para decorar"></div>
+    <div class="day22-actions">
+      <button type="button" class="day22-btn day22-btn--quiet" data-day22-undo>Deshacer</button>
+      <button type="button" class="day22-btn day22-btn--quiet" data-day22-clear>Limpiar</button>
+    </div>
+    <div class="day22-actions day22-actions--stack">
+      <button type="button" class="day22-btn day22-btn--quiet" data-day22-back>Volver a los moldes</button>
+      <button type="button" class="day22-btn day22-btn--primary" data-day22-save>Guardar mi galletita</button>
+    </div>
+  </div>
+
+  <div class="day22-view" data-day22-view="oven" hidden>
+    <header class="day22-heading">
+      <span class="day22-kicker">La bandeja está lista</span>
+      <h2>Muy bien, mi amor, ahora toca esperar un ratito.</h2>
+      <p>No se nos vayan a quemar las galletitas, jjjjj.</p>
+    </header>
+    <div class="day22-tray" data-day22-tray aria-label="Bandeja con las cuatro galletas"></div>
+    <div class="day22-oven" data-day22-oven aria-hidden="true">
+      <div class="day22-oven-panel"><i></i><i></i><b></b></div>
+      <div class="day22-oven-cavity"><div class="day22-oven-rack"></div><div class="day22-oven-glow"></div></div>
+      <div class="day22-oven-door"><span></span></div>
+    </div>
+    <p class="day22-bake-status" data-day22-bake-status aria-live="polite"></p>
+    <div class="day22-actions day22-actions--stack">
+      <button type="button" class="day22-btn day22-btn--quiet" data-day22-edit-all>Editar galletitas</button>
+      <button type="button" class="day22-btn day22-btn--primary" data-day22-bake>Al horno</button>
+    </div>
+  </div>
+
+  <div class="day22-view" data-day22-view="box" hidden>
+    <header class="day22-heading">
+      <span class="day22-kicker">¡Listas las galletitas de mi doctorita!</span>
+      <h2>Preparemos nuestra cajita</h2>
+    </header>
+    <div class="day22-gift" data-day22-gift data-ribbon="red">
+      <div class="day22-box-lid" data-day22-box-lid><span class="day22-lid-ribbon"></span><b></b></div>
+      <div class="day22-box-base">
+        <div class="day22-box-cookies" data-day22-box-cookies></div>
+        <div class="day22-box-tag"><strong>K &amp; J</strong><span>Navidad 2026</span></div>
+      </div>
+    </div>
+    <fieldset class="day22-ribbons">
+      <legend>Elige el lazo</legend>
+      <div data-day22-ribbons></div>
+    </fieldset>
+    <div class="day22-actions day22-actions--stack">
+      <button type="button" class="day22-btn day22-btn--quiet" data-day22-toggle-box>Cerrar la caja</button>
+      <button type="button" class="day22-btn day22-btn--primary" data-day22-download>Guardar mis galletitas</button>
+    </div>
+    <button type="button" class="day22-btn day22-btn--quiet day22-finish" data-day22-finish>Ver mi dedicatoria</button>
+  </div>
+
+  <div class="day22-view" data-day22-view="final" hidden>
+    <div class="day22-final-mark" aria-hidden="true">K &amp; J</div>
+    <div class="day22-letter day22-letter--final">
+      <p>Qué lindas te quedaron tus galletitas, amor.</p>
+      <p>Por ahora nos tocó prepararlas de esta manera, pero me gustaría mucho que algún día preparemos unas de verdad.</p>
+      <p>Aunque seguramente terminemos haciendo más relajo que galletas, jjjjj.</p>
+      <p>Me hace ilusión pensar en todas esas pequeñas actividades que podemos compartir algún día. No necesitamos hacer grandes cosas para pasarla bien juntos.</p>
+      <p>Espero que te hayas divertido un ratito, mi reina.<br>Ya faltan poquitos días para Navidad.</p>
+      <p>Te quiero mucho, mi preciosa. &lt;3</p>
+      <p class="day22-signature">Con mucho amor,<br>Sr. Inge Jorge.</p>
+    </div>
+    <button type="button" class="day22-btn day22-btn--primary" data-day22-replay>Volver a jugar</button>
+  </div>
+</section>

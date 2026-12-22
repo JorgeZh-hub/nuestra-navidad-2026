@@ -1,0 +1,125 @@
+/* DAY 22 — estilos aislados para la pastelería navideña */
+dialog.modal--day-22 {
+  width: min(94vw, 590px);
+  max-width: 590px;
+  max-height: 92dvh;
+  padding: 20px 14px 24px;
+  overflow-x: hidden;
+  border: 1px solid rgba(224, 188, 115, .66);
+  border-radius: 26px;
+  color: #38271d;
+  background: #f3e4c9;
+  box-shadow: 0 28px 72px rgba(20, 12, 8, .58);
+}
+
+dialog.modal--day-22 #close {
+  margin-top: 20px;
+  color: #fff8e9;
+  border: 1px solid #c99b52;
+  background: #193e30;
+}
+
+.day-22,
+.day-22 *,
+.day-22 *::before,
+.day-22 *::after { box-sizing: border-box; }
+
+.day-22 { width: 100%; overflow-x: hidden; text-align: center; color: #38271d; }
+.day-22 [hidden] { display: none !important; }
+.day-22 button { font-family: var(--font-ui); }
+.day-22 button:focus-visible { outline: 3px solid #b62e43; outline-offset: 3px; }
+.day-22 .day22-view { animation: day22Rise .42s ease both; }
+
+.day-22 .day22-kitchen {
+  position: relative;
+  height: 180px;
+  margin: 0 auto 18px;
+  overflow: hidden;
+  border: 2px solid #d3a85f;
+  border-radius: 19px;
+  background: linear-gradient(#f6d9ad 0 67%, #ad7048 67%);
+  box-shadow: inset 0 0 42px rgba(255, 228, 166, .45), 0 13px 25px rgba(83, 48, 25, .2);
+}
+.day-22 .day22-window { position: absolute; left: 24px; top: 18px; width: 83px; height: 68px; border: 7px solid #704b36; background: #173a4a; box-shadow: inset 0 0 20px #071a24; }
+.day-22 .day22-window::before, .day-22 .day22-window::after { content: ""; position: absolute; background: #704b36; }
+.day-22 .day22-window::before { width: 5px; height: 100%; left: 33px; }
+.day-22 .day22-window::after { height: 5px; width: 100%; top: 27px; left: 0; }
+.day-22 .day22-window span { position: absolute; z-index: 1; width: 4px; height: 4px; border-radius: 50%; background: #f8db86; box-shadow: 20px 12px #f8db86, 43px -3px #f8db86; }
+.day-22 .day22-shelf { position: absolute; right: 20px; top: 26px; width: 155px; height: 8px; border-radius: 5px; background: #72482f; box-shadow: 0 62px #72482f; }
+.day-22 .day22-shelf i { position: absolute; bottom: 6px; width: 25px; height: 31px; border-radius: 6px 6px 3px 3px; background: #f7eee0; border: 2px solid #a45146; }
+.day-22 .day22-shelf i:nth-child(1) { left: 15px; }.day-22 .day22-shelf i:nth-child(2) { left: 62px; background: #c9dfbf; border-color: #32664d; }.day-22 .day22-shelf i:nth-child(3) { left: 108px; background: #f5c7ce; }
+.day-22 .day22-oven-mini { position: absolute; right: 26px; bottom: 1px; width: 105px; height: 62px; border-radius: 8px 8px 0 0; background: #294d3e; border: 3px solid #17382c; }
+.day-22 .day22-oven-mini span { display: block; width: 70px; height: 34px; margin: 15px auto; border: 3px solid #151a16; border-radius: 5px; background: #34261f; }
+.day-22 .day22-table { position: absolute; left: 15px; bottom: 14px; width: 210px; height: 18px; border-radius: 5px; background: #70452d; box-shadow: 0 7px 0 #4c2e20; }
+.day-22 .day22-table b { position: absolute; left: 65px; bottom: 15px; width: 60px; height: 19px; border-radius: 50%; background: #e5b76e; box-shadow: -28px 4px 0 -4px #eee5d3; }
+.day-22 .day22-table i, .day-22 .day22-table em { position: absolute; bottom: 17px; width: 12px; height: 34px; border-radius: 5px; background: #b62e43; }
+.day-22 .day22-table i { left: 151px; }.day-22 .day22-table em { left: 170px; height: 27px; background: #315e47; }
+
+.day-22 .day22-letter { max-width: 460px; margin: 0 auto 20px; padding: 18px; text-align: left; border: 1px solid #d6b476; border-radius: 17px; background: #fffaf0; box-shadow: 0 9px 22px rgba(91, 54, 29, .14); }
+.day-22 .day22-letter p { margin: 0 0 12px; font: 400 15.5px/1.62 var(--font-serif); }
+.day-22 .day22-letter p:last-child { margin-bottom: 0; }
+.day-22 .day22-btn { min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; font-size: 14px; font-weight: 700; transition: transform .18s ease, filter .18s ease, opacity .18s ease; }
+.day-22 .day22-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.day-22 .day22-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.day-22 .day22-btn--primary { color: #fff9ec; border-color: #d7b16e; background: linear-gradient(145deg, #9e293d, #741a2b); box-shadow: 0 7px 17px rgba(115, 26, 43, .2); }
+.day-22 .day22-btn--quiet { color: #24372e; border-color: #b58c55; background: #fff8e9; }
+
+.day-22 .day22-heading { max-width: 480px; margin: 0 auto 17px; }
+.day-22 .day22-kicker { display: block; margin-bottom: 5px; color: #8c2335; font: 700 13px/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
+.day-22 .day22-heading h2 { margin: 0; color: #1e4938; font: 700 clamp(23px, 6vw, 31px)/1.15 var(--font-hand); }
+.day-22 .day22-heading p { margin: 9px 0 0; font: 400 14.5px/1.5 var(--font-serif); }
+
+.day-22 .day22-cookie-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 0 auto 18px; }
+.day-22 .day22-cookie-card { position: relative; min-width: 0; min-height: 164px; padding: 10px 8px; border: 2px solid #d3b173; border-radius: 17px; color: #3b2a20; background: #fff8e9; cursor: pointer; }
+.day-22 .day22-cookie-card.is-ready { border-color: #397055; background: #edf5eb; }
+.day-22 .day22-cookie-card canvas { display: block; width: 100%; height: 112px; }
+.day-22 .day22-cookie-card strong { display: block; font: 700 14px/1.2 var(--font-ui); }
+.day-22 .day22-cookie-card span { display: block; margin-top: 4px; color: #795f4a; font: 600 11.5px/1.2 var(--font-ui); }
+
+.day-22 .day22-editor-shell { position: relative; width: 100%; max-width: 520px; aspect-ratio: 600/460; margin: 0 auto; overflow: hidden; border: 2px solid #c69b5e; border-radius: 19px; background: radial-gradient(circle at 50% 38%, #c68a58, #815234 75%); box-shadow: inset 0 0 38px rgba(49, 26, 13, .27); }
+.day-22 .day22-editor { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.day-22 .day22-editor-hint { min-height: 18px; margin: 8px 0 10px; color: #674d39; font: 600 12px/1.4 var(--font-ui); }
+.day-22 .day22-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.day-22 .day22-tool { min-width: 0; min-height: 52px; padding: 5px 3px; border: 1px solid #c8a66c; border-radius: 11px; color: #402d21; background: #fffaf0; cursor: pointer; font: 700 10.5px/1.15 var(--font-ui); }
+.day-22 .day22-tool.is-active { border: 2px solid #8f2437; background: #f9e2df; box-shadow: 0 0 0 2px rgba(143, 36, 55, .12); }
+.day-22 .day22-swatch { display: block; width: 20px; height: 20px; margin: 0 auto 4px; border: 1px solid rgba(50,30,20,.24); border-radius: 50%; background: var(--day22-swatch); }
+.day-22 .day22-actions { display: flex; justify-content: center; gap: 9px; margin-top: 12px; }
+.day-22 .day22-actions--stack { flex-wrap: wrap; }
+
+.day-22 .day22-tray { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; max-width: 430px; margin: 0 auto 15px; padding: 12px; border: 7px double #ac7445; border-radius: 20px; background: #d7ab72; box-shadow: inset 0 0 25px rgba(70, 35, 16, .25), 0 10px 23px rgba(71, 39, 19, .2); transition: transform .8s ease, opacity .6s ease; }
+.day-22 .day22-tray canvas, .day-22 .day22-box-cookies canvas { display: block; width: 100%; aspect-ratio: 4/3; }
+.day-22 .day22-oven { position: relative; display: none; max-width: 390px; height: 252px; margin: 0 auto 10px; border: 5px solid #17372b; border-radius: 18px; background: #28503f; box-shadow: 0 15px 30px rgba(33, 25, 17, .3); }
+.day-22 .day22-oven-panel { height: 57px; padding: 16px; border-bottom: 4px solid #17372b; }.day-22 .day22-oven-panel i { float: left; width: 24px; height: 24px; margin-right: 13px; border: 4px solid #c8a45e; border-radius: 50%; background: #1b2a24; }.day-22 .day22-oven-panel b { float: right; width: 72px; height: 22px; border: 2px solid #111; border-radius: 4px; background: #311f19; }
+.day-22 .day22-oven-cavity { position: absolute; left: 35px; right: 35px; top: 75px; height: 142px; overflow: hidden; border: 8px solid #17231e; border-radius: 8px; background: #221914; }.day-22 .day22-oven-rack { position: absolute; left: 8px; right: 8px; top: 84px; height: 4px; background: repeating-linear-gradient(90deg,#777 0 3px,transparent 3px 12px); }.day-22 .day22-oven-glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle,#f7b64f 0,#a94d25 42%,transparent 75%); transition: opacity .4s; }
+.day-22 .day22-oven-door { position: absolute; z-index: 2; left: 27px; right: 27px; top: 66px; height: 166px; border: 10px solid #153327; border-radius: 10px; background: rgba(21, 27, 24, .84); transform-origin: bottom; transition: transform .6s ease; }.day-22 .day22-oven-door span { display: block; height: 12px; width: 72%; margin: 12px auto; border-radius: 9px; background: #c6a25f; }
+.day-22 .day22-oven.is-open .day22-oven-door { transform: perspective(300px) rotateX(-72deg); }.day-22 .day22-oven.is-hot .day22-oven-glow { opacity: .82; animation: day22OvenGlow 1s ease-in-out infinite alternate; }
+.day-22 .day22-bake-status { min-height: 23px; color: #7b2335; font: 700 14px/1.4 var(--font-ui); }
+.day-22 .day22-view.is-baking .day22-tray { opacity: 0; transform: translateY(110px) scale(.7); }.day-22 .day22-view.is-baking .day22-oven { display: block; }
+
+.day-22 .day22-gift { --day22-ribbon: #a7273c; position: relative; max-width: 465px; min-height: 340px; margin: 28px auto 12px; perspective: 800px; }
+.day-22 .day22-gift[data-ribbon="green"] { --day22-ribbon: #286149; }.day-22 .day22-gift[data-ribbon="gold"] { --day22-ribbon: #c18d2e; }.day-22 .day22-gift[data-ribbon="pink"] { --day22-ribbon: #d78394; }
+.day-22 .day22-box-base { position: absolute; inset: 24px 4px 0; padding: 24px 18px 48px; border: 8px solid #a86c3e; border-radius: 22px; background: #f5dfb5; box-shadow: inset 0 0 34px rgba(111, 64, 29, .24), 0 17px 30px rgba(77, 43, 24, .2); }
+.day-22 .day22-box-cookies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.day-22 .day22-box-tag { position: absolute; right: 15px; bottom: 10px; padding: 5px 12px; border: 2px solid #c59c58; border-radius: 8px; background: #fffaf0; transform: rotate(-2deg); }.day-22 .day22-box-tag strong, .day-22 .day22-box-tag span { display: block; }.day-22 .day22-box-tag strong { color: #8d2437; font: 700 16px var(--font-serif); }.day-22 .day22-box-tag span { color: #315b47; font: 700 10px var(--font-ui); }
+.day-22 .day22-box-lid { position: absolute; z-index: 4; inset: 3px 0 auto; height: 326px; border: 9px solid #8d5b37; border-radius: 24px; background: #e9c890; transform: translateY(-92%) rotateX(16deg); transform-origin: top; transition: transform .75s ease; box-shadow: 0 15px 26px rgba(72, 41, 23, .25); }.day-22 .day22-box-lid::before { content: ""; position: absolute; left: calc(50% - 25px); top: 0; bottom: 0; width: 50px; background: var(--day22-ribbon); }.day-22 .day22-box-lid::after { content: ""; position: absolute; top: calc(50% - 22px); left: 0; right: 0; height: 44px; background: var(--day22-ribbon); }.day-22 .day22-box-lid b { position: absolute; z-index: 2; left: 50%; top: 45%; width: 70px; height: 45px; border: 15px solid var(--day22-ribbon); border-radius: 50%; transform: translate(-50%,-50%) rotate(8deg); }
+.day-22 .day22-gift.is-closed .day22-box-lid { transform: translateY(0) rotateX(0); }
+.day-22 .day22-ribbons { margin: 12px auto 0; padding: 8px 12px 12px; border: 1px solid #c9a66a; border-radius: 14px; }.day-22 .day22-ribbons legend { padding: 0 8px; font: 700 12px var(--font-ui); }.day-22 .day22-ribbons div { display: flex; justify-content: center; gap: 10px; }.day-22 .day22-ribbon { width: 38px; height: 38px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--day22-ribbon-color); box-shadow: 0 0 0 1px #aa8452; cursor: pointer; }.day-22 .day22-ribbon.is-active { box-shadow: 0 0 0 3px #7f2334; }
+.day-22 .day22-finish { margin-top: 12px; }
+.day-22 .day22-final-mark { width: 92px; height: 92px; margin: 0 auto 17px; padding-top: 32px; border: 3px double #c99c4f; border-radius: 50%; color: #f8df9a; background: #204b39; font: 700 22px var(--font-serif); box-shadow: 0 8px 20px rgba(30,60,45,.25); }
+.day-22 .day22-letter--final { border-color: #bf9251; }.day-22 .day22-signature { margin-top: 20px !important; color: #7d2435; font-family: var(--font-hand) !important; font-size: 19px !important; }
+
+@keyframes day22Rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes day22OvenGlow { from { filter: brightness(.82); } to { filter: brightness(1.18); } }
+
+@media (max-width: 390px) {
+  dialog.modal--day-22 { width: 96vw; padding-inline: 10px; }
+  .day-22 .day22-tools { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
+  .day-22 .day22-tool { font-size: 9.5px; }
+  .day-22 .day22-cookie-card { min-height: 148px; }.day-22 .day22-cookie-card canvas { height: 98px; }
+  .day-22 .day22-gift { min-height: 310px; }.day-22 .day22-box-lid { height: 296px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-22 .day22-view, .day-22 .day22-oven.is-hot .day22-oven-glow { animation: none !important; }
+  .day-22 .day22-btn, .day-22 .day22-tray, .day-22 .day22-oven-door, .day-22 .day22-box-lid { transition-duration: .01ms !important; }
+}

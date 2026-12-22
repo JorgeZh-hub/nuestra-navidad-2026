@@ -177,6 +177,14 @@ export const SURPRISES = {
     html: 'days/day-21/content.html',
     css: 'days/day-21/style.css',
     script: 'days/day-21/script.js'
+  },
+  22: {
+    id: 'day-22',
+    title: 'Nuestra pequeña pastelería navideña',
+    theme: 'modal--day-22',
+    html: 'days/day-22/content.html',
+    css: 'days/day-22/style.css',
+    script: 'days/day-22/script.js'
   }
 };
 
