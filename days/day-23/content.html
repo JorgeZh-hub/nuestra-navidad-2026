@@ -1,0 +1,149 @@
+<section class="day-23" data-day23-root aria-label="Sorpresa del día 23: Mi cartita a Papá Noel">
+  <div class="day23-view day23-intro" data-day23-view="intro">
+    <div class="day23-post-office" aria-hidden="true">
+      <svg viewBox="0 0 520 250">
+        <defs>
+          <linearGradient id="day23Wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#18382d"/><stop offset="1" stop-color="#285140"/></linearGradient>
+          <linearGradient id="day23Desk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#925b36"/><stop offset="1" stop-color="#5b3523"/></linearGradient>
+          <radialGradient id="day23Lamp" cx="64%" cy="46%" r="38%"><stop stop-color="#ffe2a1" stop-opacity=".68"/><stop offset="1" stop-color="#ffe2a1" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="520" height="250" rx="20" fill="url(#day23Wall)"/>
+        <rect width="520" height="250" rx="20" fill="url(#day23Lamp)"/>
+        <rect x="25" y="30" width="130" height="95" rx="5" fill="#11243b" stroke="#754b31" stroke-width="9"/>
+        <path d="M90 30v95M25 77h130" stroke="#754b31" stroke-width="5"/>
+        <g fill="#f8dfa0"><circle cx="49" cy="52" r="2"/><circle cx="124" cy="64" r="2.5"/><circle cx="65" cy="103" r="1.8"/></g>
+        <path d="M216 44h182" stroke="#875738" stroke-width="10" stroke-linecap="round"/>
+        <rect x="237" y="18" width="37" height="27" rx="4" fill="#f4e7cd"/><rect x="302" y="12" width="34" height="33" rx="4" fill="#a82d42"/><rect x="362" y="21" width="22" height="24" rx="4" fill="#d6ad5e"/>
+        <rect y="163" width="520" height="87" fill="url(#day23Desk)"/>
+        <path d="M0 170h520" stroke="#bb8153" stroke-width="5"/>
+        <g transform="translate(150 125) rotate(-4)"><rect width="225" height="99" rx="6" fill="#fff5dc" stroke="#d6ae67" stroke-width="3"/><path d="M18 25h150M18 43h184M18 61h166" stroke="#c7a77d" stroke-width="3" opacity=".65"/></g>
+        <path d="M404 119l-66 105" stroke="#ead49e" stroke-width="7" stroke-linecap="round"/><path d="M408 112l11 11-15 4z" fill="#bd8c39"/>
+        <circle cx="434" cy="196" r="24" fill="#9f263b" stroke="#e1b868" stroke-width="4"/><text x="434" y="202" text-anchor="middle" fill="#f9df9f" font-family="Georgia" font-size="15" font-weight="700">KJ</text>
+      </svg>
+    </div>
+    <div class="day23-note">
+      <p>Hola, mi amor.</p>
+      <p>Hoy quiero escribirle una cartita a Papá Noel.<br>Hace muchos añitos que no lo hago, pero bueno,<br>veamos si todavía me hace caso, jjjjj.</p>
+      <p>Antes de enviarla, quiero que la leas.</p>
+    </div>
+    <button type="button" class="day23-btn day23-btn--primary" data-day23-read>Leer la cartita</button>
+  </div>
+
+  <div class="day23-view" data-day23-view="letter" hidden>
+    <header class="day23-heading">
+      <span>23 de diciembre de 2026</span>
+      <h2>Mi cartita a Papá Noel</h2>
+    </header>
+    <article class="day23-letter" data-day23-letter tabindex="0" aria-label="Carta a Papá Noel">
+      <p>Querido Papá Noel:</p>
+      <p>Este año no tengo una lista muy larga de regalos que pedirte. Resulta que hace unos mesecitos recibí uno que ni siquiera esperaba.</p>
+      <p>Quién iba a pensar que aquella niña que conocí en la escuela, la que no me dejaba copiar los deberes, terminaría siendo mi novia tantos años después, jjjjj.</p>
+      <p>Así que este año quisiera pedirte unas cositas para ella.</p>
+      <p>Quisiera que le vaya muy bien en su carrera, que todo el esfuerzo que hace tenga su recompensa y que pueda cumplir todos esos sueños que tiene. Es una chica muy inteligente y responsable, y me hace mucha ilusión verla conseguir las cosas que se propone.</p>
+      <p>También quisiera pedirte que la cuides mucho, que tenga salud, que nunca le falten motivos para sonreír y que pueda disfrutar de las cositas que tanto le gustan.</p>
+      <p>Y bueno, si no es mucho pedir, también quisiera un poquito más de tiempo para compartir con ella. Tiempo para conversar tranquilamente, conocer algún lugarcito nuevo, reírnos de nuestras ocurrencias y disfrutar de nuestra compañía sin preocupaciones.</p>
+      <p>Quisiera seguir aprendiendo a ser un buen novio, conocerla mucho más y poder acompañarla en las diferentes etapas de su vida.</p>
+      <p>Ah, y si puedes, regálame un poquito más de valor para que deje de ponerme tan nervioso cada vez que la veo. Aunque a estas alturas creo que ya no tiene remedio, jjjjj.</p>
+      <p>Por último, quisiera tener la oportunidad de celebrar tantas Navidades a su lado que algún día perdamos la cuenta.</p>
+      <p>Creo que eso sería todo por este año.</p>
+      <p>Atentamente,</p>
+      <p class="day23-signature">Jorge.</p>
+    </article>
+    <button type="button" class="day23-btn day23-btn--primary" data-day23-to-wish>Continuar</button>
+  </div>
+
+  <div class="day23-view" data-day23-view="wish" hidden>
+    <div class="day23-inkwell" aria-hidden="true"><span></span></div>
+    <header class="day23-heading">
+      <span>Una hojita más</span>
+      <h2>¿Y tú, mi amor? ¿Quieres pedirle alguna cosita a Papá Noel?</h2>
+    </header>
+    <div class="day23-wish-sheet">
+      <label for="day23-wish-input">Mi deseo para esta Navidad</label>
+      <textarea id="day23-wish-input" data-day23-wish maxlength="600" rows="7" placeholder="Escribe aquí si deseas agregar algo…"></textarea>
+      <div class="day23-wish-sign">Karina</div>
+      <p class="day23-private">Se guarda únicamente en este dispositivo.</p>
+    </div>
+    <p class="day23-status" data-day23-wish-status role="status" aria-live="polite"></p>
+    <div class="day23-actions">
+      <button type="button" class="day23-btn day23-btn--primary" data-day23-add-wish>Agregar mi deseo</button>
+      <button type="button" class="day23-btn day23-btn--quiet" data-day23-no-wish>Continuar sin agregar</button>
+    </div>
+    <div class="day23-actions" data-day23-wish-controls hidden>
+      <button type="button" class="day23-btn day23-btn--quiet" data-day23-edit-wish>Editar deseo</button>
+      <button type="button" class="day23-btn day23-btn--danger" data-day23-delete-wish>Eliminar deseo</button>
+      <button type="button" class="day23-btn day23-btn--primary" data-day23-continue-wish>Preparar el sobre</button>
+    </div>
+  </div>
+
+  <div class="day23-view" data-day23-view="prepare" hidden>
+    <header class="day23-heading">
+      <span>Correo navideño</span>
+      <h2>Preparemos nuestra cartita</h2>
+    </header>
+    <div class="day23-desk">
+      <div class="day23-paper-stack" data-day23-paper-stack><span class="day23-paper-main">Carta de Jorge</span><span class="day23-paper-wish" data-day23-paper-wish>Deseo de Karina</span></div>
+      <div class="day23-envelope" data-day23-envelope tabindex="0" role="img" aria-label="Sobre navideño para el Polo Norte">
+        <div class="day23-envelope-front">
+          <span class="day23-destination">Destino: <strong>Polo Norte</strong></span>
+          <span class="day23-sender" data-day23-sender></span>
+          <span class="day23-stamp" aria-hidden="true">✦</span>
+        </div>
+        <div class="day23-envelope-flap"></div>
+        <button type="button" class="day23-wax" data-day23-wax aria-label="Aplicar sello de cera con las iniciales K y J">K &amp; J</button>
+      </div>
+    </div>
+    <p class="day23-instruction" data-day23-instruction aria-live="polite"></p>
+    <div class="day23-actions">
+      <button type="button" class="day23-btn day23-btn--primary" data-day23-fold>Doblar e introducir la carta</button>
+      <button type="button" class="day23-btn day23-btn--primary" data-day23-seal hidden>Sellar el sobre</button>
+      <button type="button" class="day23-btn day23-btn--quiet" data-day23-reread>Volver a leer la carta</button>
+    </div>
+    <div class="day23-mailbox-stage" data-day23-mailbox-stage hidden>
+      <div class="day23-mailbox" data-day23-mailbox aria-label="Buzón navideño con destino al Polo Norte">
+        <span class="day23-mailbox-slot"></span><strong>POLO NORTE</strong><i></i>
+      </div>
+      <p>Arrastra el sobre hasta el buzón o utiliza el botón.</p>
+      <button type="button" class="day23-btn day23-btn--primary" data-day23-send>Enviar nuestra cartita</button>
+    </div>
+  </div>
+
+  <div class="day23-view" data-day23-view="sending" hidden>
+    <div class="day23-night" data-day23-night aria-label="La carta viaja hacia el Polo Norte">
+      <div class="day23-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="day23-moon" aria-hidden="true"></div>
+      <div class="day23-sleigh" aria-hidden="true">
+        <svg viewBox="0 0 180 70"><path d="M54 43c25-1 45-8 61-24 6 18-2 31-17 36H55zM39 40h20l-4 18H32zM25 59c28 10 82 11 127-7" fill="#111b25" stroke="#111b25" stroke-width="6" stroke-linecap="round"/><circle cx="126" cy="28" r="8" fill="#111b25"/><path d="M139 27l17-12-7 18z" fill="#111b25"/></svg>
+      </div>
+      <div class="day23-flying-letter" aria-hidden="true"></div>
+      <div class="day23-horizon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="day23-send-status" data-day23-send-status role="status" aria-live="polite">La cartita va rumbo al Polo Norte…</p>
+    <button type="button" class="day23-btn day23-btn--quiet" data-day23-skip>Omitir animación</button>
+  </div>
+
+  <div class="day23-view" data-day23-view="result" hidden>
+    <article class="day23-postcard">
+      <div class="day23-postmark" aria-hidden="true"><strong>23</strong><span>DIC<br>2026</span></div>
+      <p class="day23-postcard-head">CORREO DEL POLO NORTE</p>
+      <dl>
+        <div><dt>Destino:</dt><dd>Polo Norte.</dd></div>
+        <div><dt>Remitente:</dt><dd data-day23-confirm-sender></dd></div>
+        <div><dt>Estado:</dt><dd>Carta enviada.</dd></div>
+        <div><dt>Entrega prevista:</dt><dd>Nochebuena.</dd></div>
+      </dl>
+      <p class="day23-postcard-date">23 de diciembre de 2026.</p>
+    </article>
+    <div class="day23-final-landscape" aria-hidden="true"><span class="day23-final-moon"></span><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="day23-final-message">
+      <p>Y bueno, mi amor, esos son mis deseos para esta Navidad.</p>
+      <p>Espero que Papá Noel me haga caso, jjjjj.<br>Yo también pondré de mi parte para que podamos seguir<br>construyendo cositas bonitas juntos.</p>
+      <p>Espero que tengas un día muy lindo, mi reina.<br>Ya falta poquito.</p>
+      <p>Te amo, mi Karina. ♡</p>
+    </div>
+    <div class="day23-actions">
+      <button type="button" class="day23-btn day23-btn--quiet" data-day23-read-again>Volver a leer la carta</button>
+      <button type="button" class="day23-btn day23-btn--primary" data-day23-replay-send>Repetir el envío</button>
+    </div>
+  </div>
+</section>

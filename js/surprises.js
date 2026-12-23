@@ -185,6 +185,14 @@ export const SURPRISES = {
     html: 'days/day-22/content.html',
     css: 'days/day-22/style.css',
     script: 'days/day-22/script.js'
+  },
+  23: {
+    id: 'day-23',
+    title: 'Mi cartita a Papá Noel',
+    theme: 'modal--day-23',
+    html: 'days/day-23/content.html',
+    css: 'days/day-23/style.css',
+    script: 'days/day-23/script.js'
   }
 };
 
