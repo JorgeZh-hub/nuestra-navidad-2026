@@ -5,9 +5,16 @@
 // ==========================================================================
 
 import { getAppNowMs, getEcuadorParts } from './app-time.js';
+import { initPermanentHome } from './permanent-home.js';
 
 export const CHRISTMAS_TARGET_ISO = '2026-12-25T00:00:00-05:00';
 const CHRISTMAS_TARGET_MS = Date.parse(CHRISTMAS_TARGET_ISO);
+
+export function getChristmasState(nowMs) {
+  if (nowMs < CHRISTMAS_TARGET_MS) return 'countdown';
+  const parts = getEcuadorParts(nowMs);
+  return parts.year === 2026 && parts.month === 12 && parts.day === 25 ? 'christmas-day' : 'memory';
+}
 
 function pad2(value) {
   return String(Math.max(0, Math.floor(value))).padStart(2, '0');
@@ -30,6 +37,7 @@ export function initChristmasCountdown() {
   const secondsEl = section.querySelector('[data-cc-seconds]');
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const permanentHome = initPermanentHome();
 
   let intervalId = null;
   let isActive = false;
@@ -57,8 +65,7 @@ export function initChristmasCountdown() {
   }
 
   function showChristmasState(nowMs) {
-    const parts = getEcuadorParts(nowMs);
-    const state = parts.year === 2026 && parts.month === 12 && parts.day === 25 ? 'christmas-day' : 'memory';
+    const state = getChristmasState(nowMs);
     christmasState = state;
     section.classList.add('is-christmas');
     section.classList.toggle('is-christmas-day', state === 'christmas-day');
@@ -87,6 +94,7 @@ export function initChristmasCountdown() {
 
     if (remainingMs <= 0) {
       showChristmasState(nowMs);
+      permanentHome.update(nowMs);
       return;
     }
 

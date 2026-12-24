@@ -1,0 +1,66 @@
+.permanent-brand, .permanent-home, .archive-heading, .archive-inscription { display: none; }
+
+.post-christmas #calendar-app > header { padding-bottom: 14px; }
+.post-christmas #calendar-app > header .eyebrow,
+.post-christmas #calendar-app > header .header-ornament,
+.post-christmas #calendar-app > header > p { display: none; }
+.post-christmas #calendar-app > header h1 { margin: .25rem 0 0; font-size: clamp(2rem, 8vw, 3rem); }
+.post-christmas .permanent-brand { display: block; color: var(--gold); font: 700 1rem/1 var(--font-serif); letter-spacing: .2em; }
+.post-christmas .permanent-brand span { color: #d16778; }
+.post-christmas .permanent-home { display: block; width: min(calc(100% - 24px), 900px); margin: 0 auto 28px; }
+.post-christmas .permanent-home[hidden] { display: none; }
+
+.relationship-card, .special-dates {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(232, 195, 111, .42);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(27, 70, 55, .98), rgba(13, 42, 34, .98));
+  box-shadow: 0 14px 32px rgba(0,0,0,.28);
+  color: #fff7e6;
+}
+.relationship-card { padding: 30px 18px 24px; text-align: center; }
+.relationship-card::before, .relationship-card::after { content: '✦'; position: absolute; color: rgba(235, 201, 124, .55); font-size: 22px; }
+.relationship-card::before { left: 18px; top: 15px; }.relationship-card::after { right: 18px; bottom: 15px; }
+.relationship-flourish { margin: 0 auto 7px; color: #e5b9bd; font-size: 25px; }
+.relationship-card h2, .special-dates h2, .archive-heading h2 { margin: 0; color: #f7d889; font-family: var(--font-hand); font-size: clamp(1.8rem, 7vw, 2.5rem); }
+.relationship-intro { margin: 14px auto 0; max-width: 610px; font: 1rem/1.58 var(--font-serif); }
+.relationship-counter { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 25px auto 20px; max-width: 720px; }
+.relationship-counter div { min-width: 0; padding: 12px 3px 10px; border: 1px solid rgba(235, 200, 118, .32); border-radius: 13px; background: rgba(3, 20, 15, .34); }
+.relationship-counter strong { display: block; color: #fff8e7; font: 700 clamp(1.35rem, 5.2vw, 2.15rem)/1 var(--font-serif); font-variant-numeric: tabular-nums; }
+.relationship-counter span { display: block; margin-top: 6px; overflow: hidden; color: #dfbd6c; font: 600 clamp(.48rem, 1.8vw, .7rem)/1 var(--font-ui); letter-spacing: .04em; text-transform: uppercase; }
+.relationship-origin { margin: 0; color: #eee2c9; font: italic .95rem/1.5 var(--font-serif); }
+.relationship-monogram { margin: 16px 0 0; color: #f4d37e; font: 700 1.25rem/1 var(--font-serif); letter-spacing: .17em; }.relationship-monogram span { color: #dfaeb5; }
+
+.special-dates { margin-top: 22px; padding: 26px 16px 20px; background: linear-gradient(155deg, #fdf4dc, #f5e3b9); color: #3f3428; }
+.special-dates-head { text-align: center; }.special-dates-head > span { color: #9e3046; }.special-dates-head h2 { color: #7f283b; }.special-dates-head p { margin: 5px 0 18px; font: italic .94rem/1.4 var(--font-serif); }
+.featured-events { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 10px; }
+.event-card { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 11px; border: 1px solid rgba(116, 78, 40, .19); border-radius: 15px; background: rgba(255,255,255,.52); }
+.event-card--main { border-color: rgba(132, 40, 60, .32); background: #fffaf0; box-shadow: 0 7px 18px rgba(91, 55, 25, .1); }
+.event-icon { flex: 0 0 38px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #1e513d; color: #f6d778; font-size: 19px; }
+.event-card time { color: #8a6b48; font: 600 .68rem/1.25 var(--font-ui); text-transform: capitalize; }.event-card h3 { margin: 3px 0 0; color: #672839; font: 700 .92rem/1.25 var(--font-serif); }.event-countdown { margin: 7px 0 0; color: #20503e; font: 700 .75rem/1.2 var(--font-ui); font-variant-numeric: tabular-nums; }
+.dates-yearbook { margin-top: 15px; border-top: 1px solid rgba(112, 75, 38, .2); }.dates-yearbook summary { padding: 15px 4px 2px; color: #6e2b3b; font: 700 .9rem var(--font-ui); cursor: pointer; }.dates-yearbook > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding-top: 13px; }
+.event-month { padding: 10px; border-radius: 12px; background: rgba(255,255,255,.43); }.event-month h3 { margin: 0 0 7px; color: #23513f; font: 700 .82rem var(--font-ui); }.event-month ul { margin: 0; padding: 0; list-style: none; }.event-month li { display: grid; grid-template-columns: 18px 20px 1fr; gap: 3px; align-items: start; padding: 4px 0; border-top: 1px solid rgba(80,60,35,.09); }.event-month time { font: 700 .7rem var(--font-ui); }.event-month p { margin: 0; font: .72rem/1.25 var(--font-serif); }
+
+.post-christmas .archive { width: min(calc(100% - 24px), 1000px); margin: 0 auto; }
+.post-christmas .archive-heading { display: block; margin: 0 auto 14px; text-align: center; }.archive-heading span { color: #d9bd79; font: 600 .7rem var(--font-ui); letter-spacing: .12em; text-transform: uppercase; }.archive-heading h2 { margin-top: 5px; color: #f5db99; }
+.post-christmas .archive-inscription { display: block; margin: 22px auto 8px; color: #dfcfad; font: italic .9rem/1.55 var(--font-serif); text-align: center; }
+.post-christmas footer { margin-top: 10px; }
+
+@media (max-width: 650px) {
+  .relationship-counter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .featured-events { grid-template-columns: 1fr; }
+  .dates-yearbook > div { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 390px) {
+  .post-christmas .permanent-home, .post-christmas .archive { width: min(calc(100% - 16px), 900px); }
+  .relationship-card, .special-dates { border-radius: 17px; }
+  .relationship-card { padding-inline: 11px; }
+  .relationship-intro br, .relationship-origin br { display: none; }
+  .relationship-counter { gap: 5px; }
+  .relationship-counter div { padding-inline: 1px; }
+  .dates-yearbook > div { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .permanent-home *, .permanent-home *::before, .permanent-home *::after { animation: none !important; scroll-behavior: auto !important; }
+}

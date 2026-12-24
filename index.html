@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10382e">
   <title>Nuestra Navidad ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310382e'/%3E%3Cpath d='M32 8 18 30h8L14 46h36L38 30h8z' fill='%23e9c66f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
@@ -13,6 +14,7 @@
   <link rel="stylesheet" href="./css/access.css">
   <link rel="stylesheet" href="./css/calendar.css">
   <link rel="stylesheet" href="./css/christmas-countdown.css">
+  <link rel="stylesheet" href="./css/permanent-home.css">
 </head>
 <body>
   <!-- ================= PANTALLA DE ACCESO ROMÁNTICA ================= -->
@@ -86,6 +88,7 @@ Todas estas sorpresas son para ti.</p>
   <!-- ================= CALENDARIO DE ADVIENTO ================= -->
   <main id="calendar-app" hidden>
     <header>
+      <div class="permanent-brand" aria-hidden="true">K <span>♡</span> J</div>
       <div class="eyebrow">✦ DICIEMBRE 2026 ✦</div>
       <h1>Nuestra Navidad</h1>
       <div class="header-ornament">🎄 ♡ ✨</div>
@@ -159,7 +162,53 @@ Te amo, mi Karina. ♡</p>
         <p class="cc-cel-memory">Nuestra primera Navidad · K &amp; J · 2026</p>
       </div>
     </section>
-    <div class="grid" id="grid"></div>
+    <section class="permanent-home" id="permanent-home" hidden aria-label="Nuestro tiempo juntos">
+      <section class="relationship-card">
+        <div class="relationship-flourish" aria-hidden="true">♡</div>
+        <h2>Nuestro tiempo juntos</h2>
+        <p class="relationship-intro">Y bueno, mi amor, como ya terminó nuestro calendario<br>
+de Adviento, pensé que sería bonito dejarte una cosita más.</p>
+        <p class="relationship-intro">Un contador del tiempo que llevamos oficialmente siendo<br>
+novios, ya que no quieres contar el tiempo desde antes,<br>
+jjjjj.</p>
+        <p class="relationship-intro">Y de paso, para que no se nos olviden nuestras fechitas<br>
+importantes.</p>
+        <div class="relationship-counter" data-relationship-counter aria-live="off">
+          <div><strong data-relationship-years>0</strong><span>Años</span></div>
+          <div><strong data-relationship-months>0</strong><span>Meses</span></div>
+          <div><strong data-relationship-days>0</strong><span>Días</span></div>
+          <div><strong data-relationship-hours>0</strong><span>Horas</span></div>
+          <div><strong data-relationship-minutes>0</strong><span>Minutos</span></div>
+          <div><strong data-relationship-seconds>0</strong><span>Segundos</span></div>
+        </div>
+        <p class="relationship-origin">Desde aquel 19 de septiembre, a las 11 de la mañana,<br>
+en el Jardín Botánico de Cuenca.</p>
+        <p class="relationship-monogram">K <span>♡</span> J</p>
+      </section>
+
+      <section class="special-dates" aria-label="Nuestras fechas importantes">
+        <header class="special-dates-head">
+          <span aria-hidden="true">✦</span>
+          <h2>Nuestras fechitas importantes</h2>
+          <p>Pequeños días para recordar y celebrar juntos.</p>
+        </header>
+        <div class="featured-events" data-featured-events></div>
+        <details class="dates-yearbook">
+          <summary>Ver los próximos 12 meses</summary>
+          <div data-events-yearbook></div>
+        </details>
+      </section>
+    </section>
+    <section class="archive" id="archive">
+      <div class="archive-heading">
+        <span>24 recuerdos para volver a abrir</span>
+        <h2>Nuestro calendario de Adviento</h2>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="archive-inscription">Nuestra Navidad 2026<br>
+Del 1 al 24 de diciembre.<br>
+Hecho con mucho cariño por Jorge, para Karina.</p>
+    </section>
     <footer>
       <div>Hecho con amor, especialmente para ti. ♡</div>
       <button type="button" class="logout-btn" id="logout-btn">Cerrar sesión</button>
