@@ -4,6 +4,8 @@
 // Equivalente UTC: 2026-12-25T05:00:00Z
 // ==========================================================================
 
+import { getAppNowMs, getEcuadorParts } from './app-time.js';
+
 export const CHRISTMAS_TARGET_ISO = '2026-12-25T00:00:00-05:00';
 const CHRISTMAS_TARGET_MS = Date.parse(CHRISTMAS_TARGET_ISO);
 
@@ -31,7 +33,7 @@ export function initChristmasCountdown() {
 
   let intervalId = null;
   let isActive = false;
-  let isChristmas = false;
+  let christmasState = 'countdown';
   let lastTotalSeconds = null;
   const lastRendered = { d: null, h: null, m: null, s: null };
 
@@ -54,10 +56,15 @@ export function initChristmasCountdown() {
     }
   }
 
-  function showChristmasState() {
-    isChristmas = true;
-    stopInterval();
+  function showChristmasState(nowMs) {
+    const parts = getEcuadorParts(nowMs);
+    const state = parts.year === 2026 && parts.month === 12 && parts.day === 25 ? 'christmas-day' : 'memory';
+    christmasState = state;
     section.classList.add('is-christmas');
+    section.classList.toggle('is-christmas-day', state === 'christmas-day');
+    section.classList.toggle('is-memory', state === 'memory');
+    document.body.classList.add('post-christmas');
+    document.body.classList.toggle('after-christmas-memory', state === 'memory');
     if (headEl) headEl.hidden = true;
     if (timerView) timerView.hidden = true;
     if (footEl) footEl.hidden = true;
@@ -65,8 +72,9 @@ export function initChristmasCountdown() {
   }
 
   function showCountdownState() {
-    isChristmas = false;
-    section.classList.remove('is-christmas');
+    christmasState = 'countdown';
+    section.classList.remove('is-christmas', 'is-christmas-day', 'is-memory');
+    document.body.classList.remove('post-christmas', 'after-christmas-memory');
     if (headEl) headEl.hidden = false;
     if (timerView) timerView.hidden = false;
     if (footEl) footEl.hidden = false;
@@ -74,14 +82,15 @@ export function initChristmasCountdown() {
   }
 
   function render(force = false) {
-    const remainingMs = CHRISTMAS_TARGET_MS - Date.now();
+    const nowMs = getAppNowMs();
+    const remainingMs = CHRISTMAS_TARGET_MS - nowMs;
 
     if (remainingMs <= 0) {
-      showChristmasState();
+      showChristmasState(nowMs);
       return;
     }
 
-    if (isChristmas) {
+    if (christmasState !== 'countdown') {
       showCountdownState();
     }
 
@@ -104,8 +113,6 @@ export function initChristmasCountdown() {
     isActive = true;
     render(true);
     stopInterval();
-    if (isChristmas) return;
-
     intervalId = window.setInterval(() => {
       if (!isActive) return;
       render(false);
@@ -120,7 +127,7 @@ export function initChristmasCountdown() {
   function sync() {
     if (!isActive) return;
     render(true);
-    if (!isChristmas && intervalId === null) {
+    if (intervalId === null) {
       start();
     }
   }

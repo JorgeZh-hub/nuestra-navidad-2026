@@ -224,6 +224,39 @@
   color: #ffeab0;
 }
 
+.christmas-countdown .cc-cel-icon {
+  margin: 2px auto 8px;
+  color: #ffe08a;
+  font-size: 32px;
+  filter: drop-shadow(0 0 9px rgba(255, 224, 138, .8));
+}
+
+.christmas-countdown .cc-cel-message {
+  margin: 0 auto 10px;
+  font: 16px/1.55 var(--font-serif);
+  color: #fff8e8;
+}
+
+.christmas-countdown .cc-cel-memory {
+  margin: 0;
+  font: 600 11px/1.4 var(--font-ui);
+  letter-spacing: .08em;
+  color: #e9c472;
+}
+
+.christmas-countdown.is-memory {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.christmas-countdown.is-memory .cc-cel-title,
+.christmas-countdown.is-memory .cc-cel-icon,
+.christmas-countdown.is-memory .cc-cel-message {
+  display: none;
+}
+
+.after-christmas-memory .snow { opacity: .2; }
+
 .christmas-countdown .cc-cel-mono {
   margin: 0 0 2px;
   font-family: var(--font-serif);
