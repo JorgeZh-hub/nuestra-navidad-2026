@@ -193,6 +193,14 @@ export const SURPRISES = {
     html: 'days/day-23/content.html',
     css: 'days/day-23/style.css',
     script: 'days/day-23/script.js'
+  },
+  24: {
+    id: 'day-24',
+    title: 'Nuestra primera Navidad',
+    theme: 'modal--day-24',
+    html: 'days/day-24/content.html',
+    css: 'days/day-24/style.css',
+    script: 'days/day-24/script.js'
   }
 };
 
